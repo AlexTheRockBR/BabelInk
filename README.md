@@ -15,3 +15,6 @@ Contornos aproximados por componentes claros, classificação heurística, numer
 
 ## 0.5.0 — Text Replacement
 Prévia local não destrutiva: Original / Ver traduzida. Usa contornos detectados, cor clara estimada e ajuste de texto. Regiões manuais sem contorno, irregulares ou sem espaço suficiente são preservadas. A ordem de leitura agrupa regiões com sobreposição vertical. Não exporta imagens traduzidas. Teste visual em Safari ainda necessário.
+
+## 0.6.0 — Editorial Quality
+Estilos de lettering com fontes do dispositivo (fallback Arial), caixa alta opcional, limite de tamanho global e por região, entrelinha compacta e prompt de fidelidade semântica. O ajuste nunca força texto fora do contorno. A fonte especializada depende do dispositivo; nenhuma fonte é distribuída. Exportação ainda não implementada.
