@@ -77,3 +77,6 @@ Fallback lettering for adaptive coverage masks: polygon row spans, independent l
 - Validação do estado salvo antes de restaurar; bloqueio de gravação em caso de falha.
 - Mensagens explícitas para ausência de estado ou auditoria e isolamento da interface de propostas.
 - Restauração do idioma da página quando disponível.
+
+## 0.9.15 — Spatial Balloon Mapping & Recovery
+Independent contour matching; legacy adaptive masks disabled until manually repositioned.
