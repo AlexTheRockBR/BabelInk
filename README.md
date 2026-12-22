@@ -93,3 +93,7 @@ Editor de precisão para traduções recuperadas: recorte ampliado, zoom, desloc
 - Interface em três etapas; opções técnicas recolhidas em seções expansíveis.
 - Separação experimental: tenta partição geométrica quando não encontra contornos independentes; mantém validação de pixels, renderização e sobreposição.
 - Persistência e editor manual mantidos.
+
+
+## 0.9.19 — Smart Review Center
+Central de progresso e fila de páginas com pendências, propostas ou reposicionamentos. Atalhos para tradução, revisão e exportação. Cobertura auditada separada da conclusão da tradução. Motor e armazenamento mantidos.
