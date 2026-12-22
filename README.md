@@ -80,3 +80,8 @@ Fallback lettering for adaptive coverage masks: polygon row spans, independent l
 
 ## 0.9.15 — Spatial Balloon Mapping & Recovery
 Independent contour matching; legacy adaptive masks disabled until manually repositioned.
+
+## 0.9.16 — State Recovery & Persistence Fix
+- Recuperação individual de registros válidos e diagnóstico de assinatura.
+- Bloqueio de gravação durante restauração ou quando páginas anteriores estão ausentes.
+- Nenhuma alteração na segmentação.
