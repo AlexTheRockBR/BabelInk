@@ -22,14 +22,17 @@ Estilos de lettering com fontes do dispositivo (fallback Arial), caixa alta opci
 ## 0.7.0 — Batch Translation
 Processamento sequencial por intervalo, pausa após página, cancelamento, retomada por reimportação do mesmo arquivo e cache local de OCR/traduções. A chave Gemini não é salva. Páginas sem texto confiável exigem revisão. Mantenha o Safari em primeiro plano; armazenamento local pode ser removido pelo navegador.
 
-## 0.9.0 — Translation resilience
+## 0.9.1 — Translation resilience
 Structured JSON, partial results, smaller fallback groups, diagnostic messages and batch continuation. Existing translations are preserved. Authentication, quota and incompatible model errors stop the batch.
 
-### 0.9.0
+### 0.9.1
 Status por página, diagnóstico de regiões, prévia no lote e ajuste de layout para balões com cauda. Sem texto detectado não significa ausência confirmada de texto. Máscaras continuam experimentais.
 
-## 0.9.0
+## 0.9.1
 Exportação CBZ com páginas numeradas, originais intactos quando não substituídos, PNG na resolução original para páginas alteradas. Seletor Original/Traduzida com estado ativo. Exportação usa memória do navegador; arquivos grandes podem exceder limites do iOS.
 
-## Revisão 0.9.0
+## Revisão 0.9.1
 Revisão seletiva multimodal de OCR, perfis de tradução e contexto das quatro páginas anteriores. Confirmações por IA não equivalem a validação humana. Recortes são enviados ao Gemini.
+
+## 0.9.1
+Screen Wake Lock durante lote, revisão e exportação; histórico local por quadrinho com checkpoints, pendências antes/depois e resultados por região. Retomada manual após suspensão; exportação reinicia se interrompida. Histórico limitado a 30 execuções.
