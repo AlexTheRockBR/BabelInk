@@ -1,4 +1,4 @@
-# BabelInk 0.9.9 — Text-Driven Balloon Segmentation
+# BabelInk 0.9.10 — Adaptive Balloon Segmentation
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
 
@@ -59,3 +59,6 @@ Máscaras retangulares internas orientadas por pixels escuros, validação de fu
 
 ### 0.9.9 — Adaptive Text Masking
 Interior por linhas, com erosão do contorno e validação de fundo; limpeza seletiva de pixels escuros e lettering adaptado ao polígono. Mantém validação conjunta das propostas.
+
+## 0.9.10
+Independent row spans, verified short-gap bridging and text coverage validation. Saved proposals remain compatible.
