@@ -88,3 +88,8 @@ Independent contour matching; legacy adaptive masks disabled until manually repo
 
 ## 0.9.17
 Editor de precisão para traduções recuperadas: recorte ampliado, zoom, deslocamento, alças, prévia e confirmação. Persistência mantida.
+
+## 0.9.18
+- Interface em três etapas; opções técnicas recolhidas em seções expansíveis.
+- Separação experimental: tenta partição geométrica quando não encontra contornos independentes; mantém validação de pixels, renderização e sobreposição.
+- Persistência e editor manual mantidos.
