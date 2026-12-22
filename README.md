@@ -1,4 +1,4 @@
-# BabelInk 0.9.10 — Adaptive Balloon Segmentation
+# BabelInk 0.9.11 — Mask Conflict Diagnostics
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
 
@@ -62,3 +62,7 @@ Interior por linhas, com erosão do contorno e validação de fundo; limpeza sel
 
 ## 0.9.10
 Independent row spans, verified short-gap bridging and text coverage validation. Saved proposals remain compatible.
+
+## 0.9.11
+- Actual contour overlap validation with conservative rectangle fallback.
+- Explicit group conflict diagnostics and immediate translated preview refresh.
