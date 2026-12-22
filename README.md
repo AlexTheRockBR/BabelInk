@@ -39,3 +39,6 @@ Screen Wake Lock durante lote, revisão e exportação; histórico local por qua
 
 ### 0.9.2
 Armazenamento opcional da chave e modelo no navegador (sem criptografia); revisão inclui falhas de máscara, tentativa conservadora de redetecção de contorno e recorte com contraste adicional. Diagnóstico por região no status por página. Não garante recuperação de todos os balões.
+
+## 0.9.3 — Smart Lettering & Recovery
+Quebras balanceadas por largura de cada linha; revalidação antes de chamar Gemini; recorte original e alternativa com contraste; tradução concisa para regiões sem espaço; diagnóstico por região. Teste no Safari necessário.
