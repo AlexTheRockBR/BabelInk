@@ -106,3 +106,6 @@ Checkpoint independente em IndexedDB, exportação/importação JSON vinculada �
 
 ## 0.9.25 — Guided Review
 Revisão assistida em destaque, ações claras, ferramentas de cobertura recolhidas e aviso de aplicação insegura. Ajuste manual mantém a prévia existente e verifica conflitos com regiões ativas. Persistência mantida.
+
+## 0.9.26
+Experimental touch-based contour selection, automatic preview and expanded precision editor. Manual fallback retained.
