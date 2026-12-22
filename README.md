@@ -4,11 +4,14 @@ Importação CBZ e CBR experimental. OCR local Tesseract 5.1.1. Detecção heur�
 
 0.2.2: versioned script URL and explicit OCR panel visibility after page decode.
 
-## 0.4.0 — Gemini
+## 0.5.0 — Gemini
 Teste pessoal: crie uma chave em https://aistudio.google.com/apikey, informe no painel Gemini, liste modelos e escolha um Flash. A chave não é persistida nem incluída no código; permanece no navegador durante a sessão. Não é uma arquitetura segura para produção: use backend autenticado antes de distribuir. Textos OCR são enviados ao Google, sujeitos aos termos e limites da API. Traduções ficam na memória enquanto o quadrinho estiver aberto. Não há exportação traduzida nesta versão.
 
-### 0.4.0
+### 0.5.0
 Modelo preferencial Gemini 3.5 Flash Lite, três tentativas para falhas temporárias, cancelamento, mensagens em português, campos expansíveis e instrução conservadora de correção OCR. Sem troca automática de modelo ou migração de API.
 
-## 0.4.0
+## 0.5.0
 Contornos aproximados por componentes claros, classificação heurística, numeração, seleção, redefinição manual, prévia de máscaras e ajuste de altura dos textos. Máscaras não removem texto; contornos podem incluir arte. Ordem de leitura aproximada.
+
+## 0.5.0 — Text Replacement
+Prévia local não destrutiva: Original / Ver traduzida. Usa contornos detectados, cor clara estimada e ajuste de texto. Regiões manuais sem contorno, irregulares ou sem espaço suficiente são preservadas. A ordem de leitura agrupa regiões com sobreposição vertical. Não exporta imagens traduzidas. Teste visual em Safari ainda necessário.
