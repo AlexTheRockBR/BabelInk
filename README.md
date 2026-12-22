@@ -85,3 +85,6 @@ Independent contour matching; legacy adaptive masks disabled until manually repo
 - Recuperação individual de registros válidos e diagnóstico de assinatura.
 - Bloqueio de gravação durante restauração ou quando páginas anteriores estão ausentes.
 - Nenhuma alteração na segmentação.
+
+## 0.9.17
+Editor de precisão para traduções recuperadas: recorte ampliado, zoom, deslocamento, alças, prévia e confirmação. Persistência mantida.
