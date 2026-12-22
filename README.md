@@ -1,4 +1,4 @@
-# BabelInk 0.9.12 — Connected Balloon Partitioning
+# BabelInk 0.9.13 — Adaptive Balloon Text Fitting
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
 
@@ -69,3 +69,6 @@ Independent row spans, verified short-gap bridging and text coverage validation.
 
 ## 0.9.12
 Partition shared contours by proposal centers in pixel space, with a safety gap and existing mask validation.
+
+## 0.9.13
+Fallback lettering for adaptive coverage masks: polygon row spans, independent line centers, vertical offsets and a bounded smaller font. Original translations and mask safety checks retained.
