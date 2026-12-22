@@ -104,5 +104,5 @@ Revisão guiada, feedback de ações e zoom independente do leitor. Mantém arma
 ## 0.9.22 — Progress Recovery
 Checkpoint independente em IndexedDB, exportação/importação JSON vinculada à assinatura do arquivo e confirmação explícita antes de gravar após abertura. Não recupera dados já ausentes de todos os checkpoints.
 
-## 0.9.23 — Guided Review
+## 0.9.24 — Guided Review
 Revisão assistida em destaque, ações claras, ferramentas de cobertura recolhidas e aviso de aplicação insegura. Ajuste manual mantém a prévia existente e verifica conflitos com regiões ativas. Persistência mantida.
