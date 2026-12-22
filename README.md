@@ -21,3 +21,6 @@ Estilos de lettering com fontes do dispositivo (fallback Arial), caixa alta opci
 
 ## 0.7.0 — Batch Translation
 Processamento sequencial por intervalo, pausa após página, cancelamento, retomada por reimportação do mesmo arquivo e cache local de OCR/traduções. A chave Gemini não é salva. Páginas sem texto confiável exigem revisão. Mantenha o Safari em primeiro plano; armazenamento local pode ser removido pelo navegador.
+
+## 0.7.1 — Translation resilience
+Structured JSON, partial results, smaller fallback groups, diagnostic messages and batch continuation. Existing translations are preserved. Authentication, quota and incompatible model errors stop the batch.
