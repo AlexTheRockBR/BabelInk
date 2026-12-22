@@ -98,5 +98,8 @@ Editor de precisão para traduções recuperadas: recorte ampliado, zoom, desloc
 ## 0.9.19 — Smart Review Center
 Central de progresso e fila de páginas com pendências, propostas ou reposicionamentos. Atalhos para tradução, revisão e exportação. Cobertura auditada separada da conclusão da tradução. Motor e armazenamento mantidos.
 
-## 0.9.20
+## 0.9.21
 Revisão guiada, feedback de ações e zoom independente do leitor. Mantém armazenamento anterior.
+
+## 0.9.21 — Progress Recovery
+Checkpoint independente em IndexedDB, exportação/importação JSON vinculada à assinatura do arquivo e confirmação explícita antes de gravar após abertura. Não recupera dados já ausentes de todos os checkpoints.
