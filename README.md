@@ -1,4 +1,4 @@
-# BabelInk 0.9.13 — Adaptive Balloon Text Fitting
+# BabelInk 0.9.14 — Adaptive Balloon Text Fitting
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
 
@@ -70,5 +70,10 @@ Independent row spans, verified short-gap bridging and text coverage validation.
 ## 0.9.12
 Partition shared contours by proposal centers in pixel space, with a safety gap and existing mask validation.
 
-## 0.9.13
+## 0.9.14
 Fallback lettering for adaptive coverage masks: polygon row spans, independent line centers, vertical offsets and a bounded smaller font. Original translations and mask safety checks retained.
+
+## 0.9.14 — State Recovery & Rendering Stability
+- Validação do estado salvo antes de restaurar; bloqueio de gravação em caso de falha.
+- Mensagens explícitas para ausência de estado ou auditoria e isolamento da interface de propostas.
+- Restauração do idioma da página quando disponível.
