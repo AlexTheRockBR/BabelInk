@@ -97,3 +97,6 @@ Editor de precisão para traduções recuperadas: recorte ampliado, zoom, desloc
 
 ## 0.9.19 — Smart Review Center
 Central de progresso e fila de páginas com pendências, propostas ou reposicionamentos. Atalhos para tradução, revisão e exportação. Cobertura auditada separada da conclusão da tradução. Motor e armazenamento mantidos.
+
+## 0.9.20
+Revisão guiada, feedback de ações e zoom independente do leitor. Mantém armazenamento anterior.
