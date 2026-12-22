@@ -1,4 +1,4 @@
-# BabelInk 0.9.8 — Text-Driven Balloon Segmentation
+# BabelInk 0.9.9 — Text-Driven Balloon Segmentation
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
 
@@ -54,5 +54,8 @@ Quebras balanceadas por largura de cada linha; revalidação antes de chamar Gem
 ## 0.9.5
 Classificação visual conservadora de regiões pendentes com OCR baixo; regiões ignoradas são reversíveis e excluídas das pendências e renderização. Preservação manual de páginas inteiras, inclusive capas. O estilo Clássico itálico permanece disponível nos ajustes de lettering. Não há detecção automática de estilo tipográfico.
 
-## 0.9.8
+## 0.9.9
 Máscaras retangulares internas orientadas por pixels escuros, validação de fundo e diagnóstico por proposta. Separação continua atômica. Teste Safari pendente.
+
+### 0.9.9 — Adaptive Text Masking
+Interior por linhas, com erosão do contorno e validação de fundo; limpeza seletiva de pixels escuros e lettering adaptado ao polígono. Mantém validação conjunta das propostas.
