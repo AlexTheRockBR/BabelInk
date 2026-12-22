@@ -1,3 +1,7 @@
+# BabelInk 0.9.6 — Intelligent Region Recovery & Visual Review
+
+Recuperação local orientada pelas propostas, revisão manual, identificação da página e reaproveitamento das propostas salvas. Falsos positivos exigem confirmação manual.
+
 # BabelInk 0.2.2 — Smart OCR
 
 Importação CBZ e CBR experimental. OCR local Tesseract 5.1.1. Detecção heurística de regiões claras, recorte e contraste, OCR por região (PSM 6). Marcação manual por arraste; limpar regiões para voltar ao automático. Resultados editáveis e descartáveis. Detecção não é um modelo treinado e pode omitir balões ou confundir arte. Tradução ainda não implementada. Requer internet para carregar dependências. Testar no Safari.
