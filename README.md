@@ -1,3 +1,7 @@
+# BabelInk 0.9.7 — Connected Balloon Segmentation
+
+Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
+
 # BabelInk 0.9.6 — Intelligent Region Recovery & Visual Review
 
 Recuperação local orientada pelas propostas, revisão manual, identificação da página e reaproveitamento das propostas salvas. Falsos positivos exigem confirmação manual.
