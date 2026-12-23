@@ -1,3 +1,9 @@
+# BabelInk 0.9.47 — Recuperação e teste sem gravação
+
+Para diagnosticar a separação sem aplicar alterações, informe o número da página e toque em **Testar separação sem salvar**. O teste usa as propostas já disponíveis e executa cada grupo isoladamente em uma cópia. Não reconstrói grupos pela API nem altera a prévia, os registros ou os checkpoints. Baixe o TXT para conferir o estado da recuperação e os resultados simulados.
+
+A revisão normal indica o motivo do bloqueio e direciona à recuperação quando necessário. A confirmação verifica a leitura do progresso gravado e da cópia protegida no armazenamento independente. A reserva mantém a versão anterior. Se a confirmação falhar, confira a mensagem e os checkpoints antes de prosseguir. Salve um backup JSON antes de atualizar.
+
 # BabelInk 0.9.46 — Connected Balloon Detection
 
 A revisão automática procura dois balões interligados, um acima do outro, antes de tentar separar os contornos individualmente. Compara os contornos em diferentes níveis de luminosidade, verifica a presença de texto e fundo claro e deixa a ligação fora das máscaras. As duas traduções precisam caber e passar nas verificações de conflito para que o grupo seja substituído. A ordem das propostas pode estar invertida.
