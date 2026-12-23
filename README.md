@@ -118,3 +118,6 @@ Adaptive local balloon selection: multiple brightness thresholds, row contour, t
 - Recovery prioritizes translated records, then registered pages and timestamp. Existing downgrade guard and JSON format retained.
 - Service worker registration and cache version aligned.
 - Browser migration requires device validation; missing checkpoints cannot be reconstructed automatically.
+
+## 0.9.29
+Expanded balloon search, contiguous body selection, tolerant touch, deferred feedback, compact editor and original preview reset. Persistence logic unchanged.
