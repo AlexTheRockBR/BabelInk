@@ -152,3 +152,8 @@ Read-only comparison of current page geometry, restored checkpoint, renderer inp
 
 - Nome do JSON inclui título da obra, data e hora locais, segundos e milissegundos.
 - Formato interno e restauração de backups anteriores permanecem inalterados.
+
+## 0.9.37
+- Atalho para auditar páginas restantes, preservando auditorias anteriores.
+- Fallback conservador de contornos para propostas de texto ausente confirmadas pela IA; conflitos continuam pendentes.
+- Verificação de gravação por página e progresso da auditoria.
