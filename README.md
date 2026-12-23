@@ -1,3 +1,17 @@
+# BabelInk 0.9.48 — Intelligent Review & False Positive Detection
+
+## Primeiro teste
+
+Em Seu progresso, deixe Página de teste vazia para examinar todas as pendências de ruído ou informe uma página. Toque em Analisar ruídos do OCR sem salvar e depois em Baixar relatório TXT. A triagem usa o texto e os dados da auditoria que já estão na memória. Não grava mudanças, não examina imagens e não chama a IA. O relatório substitui o anterior na tela. Os nomes dos arquivos TXT incluem data e hora UTC.
+
+## Revisão automática
+
+Resolver pendências automaticamente continua aplicando alterações e pode chamar a IA configurada. Salve um backup JSON atualizado antes de executar. Propostas de ruído com uma mesma chave de região são avaliadas juntas. As regiões já ignoradas mantêm a decisão anterior. O app protege traduções, marcações manuais, textos reconhecíveis, possíveis onomatopeias e regiões com separação pendente. Confira os casos incertos no recorte da revisão assistida.
+
+Para candidatos sem proteção, o app só considera vazia uma área clara e praticamente uniforme após verificar os pixels originais. Nos demais casos é necessária confirmação visual pela IA ou pelo usuário. O app mantém os registros ignorados para que seja possível reativá-los. O diagnóstico é conservador e pode manter ruído na fila de revisão.
+
+O formato dos backups e o mecanismo de separação da 0.9.47 permanecem compatíveis.
+
 # BabelInk 0.9.47 — Recuperação e teste sem gravação
 
 Para diagnosticar a separação sem aplicar alterações, informe o número da página e toque em **Testar separação sem salvar**. O teste usa as propostas já disponíveis e executa cada grupo isoladamente em uma cópia. Não reconstrói grupos pela API nem altera a prévia, os registros ou os checkpoints. Baixe o TXT para conferir o estado da recuperação e os resultados simulados.

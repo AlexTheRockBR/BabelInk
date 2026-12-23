@@ -223,7 +223,6 @@ function coverageResolve(d,p,manual=false){const ps=d.coverage.proposals,old=p.k
 function autoText(s){return String(s||'').normalize('NFKD').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
 function autoSimilarity(a,b){if(!a||!b)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));prev=row;}return 1-prev[b.length]/Math.max(a.length,b.length);}
 function autoDuplicate(d,p){const b=coverageBox(p.box),t=autoText(p.original);return p.kind==='missing'&&p.certain&&b&&t.length>=2&&d.lines.some(l=>!l.ignored&&!l.renderIssue&&l.translation?.trim()&&l.bbox.contour&&autoText(l.text)===t&&coverageOverlap(b,l.bbox)/Math.max(1,Math.min(coverageArea(b),coverageArea(l.bbox)))>=.85);}
-function autoNontext(d,p){const l=proposalTarget(d,p);return p.kind==='nontext'&&p.certain&&l&&!l.ignored&&!l.translation?.trim()&&!l.spatialValidated&&l.confidence<50&&!autoText(p.original)&&autoText(l.text).length<=1;}
 function splitPhase(phase){self.postMessage({phase});}
 // Sample only the interior of the recovered rows, away from the outline.
 function pairHasText(mask){
