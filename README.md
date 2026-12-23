@@ -131,3 +131,6 @@ Expanded balloon search, contiguous body selection, tolerant touch, deferred fee
 - Revisão guiada exige prévia para propostas textuais. Regiões já traduzidas podem ser reparadas nas ferramentas avançadas.
 - Renderização em resolução original também na prévia, para alinhar com exportação. Pode aumentar consumo de memória.
 - Botões e seções expansíveis com contornos explícitos. Formato de backup inalterado.
+
+## 0.9.32
+Editor inicia no original; seleção explícita de balão ou caixa, contorno verde antes da prévia e máscara oval manual com validação de margem. Backup e armazenamento mantidos.
