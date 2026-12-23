@@ -140,3 +140,10 @@ Confirmation waits for checkpoint writes and verifies the approved polygon and s
 
 ## 0.9.34 — Geometry Persistence Diagnostics
 Read-only comparison of current page geometry, restored checkpoint, renderer input and stored checkpoints. Last repair stage is recorded separately in local storage. Download a TXT report. Detection and checkpoint selection unchanged.
+
+## 0.9.35 — Caption Detection & Touch Improvements
+
+- Conservative caption fallback with stronger interior brightness requirement.
+- Prevent native text selection and context menus inside precision editor.
+- Fit detected captions to viewport and indicate active editing mode.
+- Preserve oval detection and checkpoint logic.
