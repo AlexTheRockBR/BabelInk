@@ -157,3 +157,8 @@ Read-only comparison of current page geometry, restored checkpoint, renderer inp
 - Atalho para auditar páginas restantes, preservando auditorias anteriores.
 - Fallback conservador de contornos para propostas de texto ausente confirmadas pela IA; conflitos continuam pendentes.
 - Verificação de gravação por página e progresso da auditoria.
+
+## 0.9.38
+- Auditoria: mensagens de bloqueio, configuração e progresso no painel principal; acionamento direto e retomada por páginas não auditadas.
+- Recuperação: timestamp monotônico e sincronização da reserva após confirmação explícita.
+- Mantém motor de OCR, tradução e renderização.
