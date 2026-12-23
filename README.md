@@ -171,3 +171,9 @@ Revisão automática local das propostas existentes, sem repetir a auditoria Gem
 
 ## 0.9.41
 Diagnóstico por proposta, relatório TXT, progresso e pausa entre páginas. Ignora regiões já descartadas na verificação de conflito e testa também contornos ovais em regiões largas. Não faz novas chamadas Gemini nesta versão.
+
+## 0.9.42
+- Corrige validação espacial de novas máscaras antes do teste de renderização.
+- Segunda busca de contornos com sementes alternativas e caixas de contraste relaxado.
+- Comparação OCR normalizada com tolerância limitada; reconstrução de grupos via Gemini e classificação visual de regiões não protegidas quando conectado.
+- Mantém renderizador, checkpoints e exportação.
