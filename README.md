@@ -1,3 +1,13 @@
+# BabelInk 0.9.46 — Connected Balloon Detection
+
+A revisão automática procura dois balões interligados, um acima do outro, antes de tentar separar os contornos individualmente. Compara os contornos em diferentes níveis de luminosidade, verifica a presença de texto e fundo claro e deixa a ligação fora das máscaras. As duas traduções precisam caber e passar nas verificações de conflito para que o grupo seja substituído. A ordem das propostas pode estar invertida.
+
+O detector novo cobre pares verticais com estreitamento claro. Pares horizontais, grupos maiores ou formas sem evidência suficiente seguem a análise individual anterior. Uma falha na validação do fundo ou do texto da dupla deixa o grupo pendente. A revisão continua em Worker com pausa e limite de tempo. O formato dos backups permanece igual.
+
+## Teste no Safari
+
+Confirme a versão no rodapé e mantenha um backup JSON atualizado. Informe 22 em Página de teste e toque em Resolver pendências automaticamente. Se o detector novo concluir a divisão, procure “Balões interligados separados” no TXT. Confira a ordem, as bordas, a ligação e o encaixe das duas falas na prévia traduzida antes de avançar.
+
 # BabelInk 0.9.45 — Split Engine Optimization
 
 A revisão automática avalia cada grupo de separação uma vez por página e execução. O TXT mantém uma linha por fala e informa a etapa em caso de tempo limite. A pausa interrompe o Worker e mantém as propostas pendentes.

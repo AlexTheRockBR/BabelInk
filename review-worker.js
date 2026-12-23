@@ -225,10 +225,90 @@ function autoSimilarity(a,b){if(!a||!b)return 0;let prev=Array.from({length:b.le
 function autoDuplicate(d,p){const b=coverageBox(p.box),t=autoText(p.original);return p.kind==='missing'&&p.certain&&b&&t.length>=2&&d.lines.some(l=>!l.ignored&&!l.renderIssue&&l.translation?.trim()&&l.bbox.contour&&autoText(l.text)===t&&coverageOverlap(b,l.bbox)/Math.max(1,Math.min(coverageArea(b),coverageArea(l.bbox)))>=.85);}
 function autoNontext(d,p){const l=proposalTarget(d,p);return p.kind==='nontext'&&p.certain&&l&&!l.ignored&&!l.translation?.trim()&&!l.spatialValidated&&l.confidence<50&&!autoText(p.original)&&autoText(l.text).length<=1;}
 function splitPhase(phase){self.postMessage({phase});}
+// Sample only the interior of the recovered rows, away from the outline.
+function pairHasText(mask){
+ const img=$('page'),c=document.createElement('canvas'),p=mask.contour;
+ const sx=mask.x0*img.naturalWidth/1000,sy=mask.y0*img.naturalHeight/1000;
+ const sw=(mask.x1-mask.x0)*img.naturalWidth/1000,sh=(mask.y1-mask.y0)*img.naturalHeight/1000;
+ const w=c.width=Math.max(1,Math.min(640,Math.round(sw))),h=c.height=p.length/2;
+ try{
+  const ctx=c.getContext('2d');ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+  const pixels=ctx.getImageData(0,0,w,h).data;
+  const X=x=>w*(x-mask.x0)/(mask.x1-mask.x0);
+  let n=0,ink=0,light=0,inkRows=0;
+  for(let j=Math.ceil(h*.10);j<h*.90;j++){
+   const left=Math.ceil(X(p[j][0])+w*.05),right=Math.floor(X(p[p.length-1-j][0])-w*.05);
+   let dark=0;
+   for(let i=left;i<right;i++){
+    const k=(j*w+i)*4,r=pixels[k],g=pixels[k+1],b=pixels[k+2];
+    n++;
+    if(Math.max(r,g,b)<165)dark++;
+    if(Math.min(r,g,b)>185&&Math.max(r,g,b)-Math.min(r,g,b)<55)light++;
+   }
+   ink+=dark;if(dark>=2)inkRows++;
+  }
+  return n>=50&&inkRows>=2&&ink/n>=.005&&ink/n<.38&&light/n>=.56;
+ }finally{c.width=c.height=1;}
+}
+// Two stacked utterances may share a single light background. Recover the
+// narrow bridge from paired scanlines, never drawing across the bridge.
+function connectedPair(group){
+ if(group.length!==2)return null;
+ const boxes=group.map(p=>coverageBox(p.box));
+ if(boxes.some(b=>!b))return null;
+ const cy=b=>(b.y0+b.y1)/2,cx=b=>(b.x0+b.x1)/2;
+ const [a,b]=boxes.slice().sort((x,y)=>cy(x)-cy(y));
+ const gap=cy(b)-cy(a);
+ if(gap<.38*((a.y1-a.y0)+(b.y1-b.y0))||a.y1>b.y0+.25*gap||
+    Math.min(a.x1,b.x1)<=Math.max(a.x0,b.x0))return null;
+ splitPhase('verificando ligação entre balões');
+ const region={x0:Math.min(a.x0,b.x0),x1:Math.max(a.x1,b.x1),y0:a.y0,y1:b.y1};
+ const iou=(p,q)=>{const n=coverageOverlap(p,q);return n/Math.max(1,coverageArea(p)+coverageArea(q)-n);};
+ const matches=[];
+ for(const {q} of smartBalloonCandidates($('page'),region,[cx(a),cy(a)])){
+  if(q.y0>=cy(a)||q.y1<=cy(b))continue;
+  const rows=[],c=q.contour;
+  for(let i=0;i<c.length/2;i++){
+   const [l,y]=c[i],r=c[c.length-1-i][0];
+   rows.push({l,r,y,w:r-l});
+  }
+  const top=rows.filter(t=>Math.abs(t.y-cy(a))<gap*.23);
+  const bottom=rows.filter(t=>Math.abs(t.y-cy(b))<gap*.23);
+  if(top.length<3||bottom.length<3)continue;
+  const peak=rs=>Math.max(...rs.map(t=>t.w));
+  const narrow=.30*Math.min(peak(top),peak(bottom));
+  const neck=rows.filter(t=>t.y>cy(a)+gap*.23&&t.y<cy(b)-gap*.23&&t.w<narrow);
+  if(neck.length<2||neck.at(-1).y-neck[0].y>gap*.38)continue;
+  const first=rows.indexOf(neck[0]),last=rows.indexOf(neck.at(-1));
+  if(last-first+1!==neck.length)continue;
+  function body(rs,proposal){
+   if(rs.length<8||!rs.some(t=>Math.abs(t.y-cy(proposal))<gap*.08&&t.l<cx(proposal)&&cx(proposal)<t.r))return null;
+   const width=peak(rs);
+   if(rs.filter(t=>t.w>=width*.55).length<rs.length*.45)return null;
+   const mask={x0:Math.min(...rs.map(t=>t.l)),x1:Math.max(...rs.map(t=>t.r)),
+    y0:rs[0].y,y1:rs.at(-1).y,kind:'balão provável',adaptive:true,
+    contour:rs.map(t=>[t.l,t.y]).concat(rs.slice().reverse().map(t=>[t.r,t.y]))};
+   const score=iou(mask,proposal);
+   // A proposal may outline just the lettering. Require centered, contained
+   // text when the box does not describe the full balloon.
+   if(score<.65&&(score<.32||coverageOverlap(mask,proposal)/coverageArea(proposal)<.93||
+     Math.abs(cx(proposal)-cx(mask))>width*.13||Math.abs(cy(proposal)-cy(mask))>(mask.y1-mask.y0)*.16))return null;
+   return mask;
+  }
+  const upper=body(rows.slice(0,first),a),lower=body(rows.slice(last+1),b);
+  if(upper&&lower)matches.push(boxes[0]===a?[upper,lower]:[lower,upper]);
+ }
+ if(matches.length<2)return null;
+ const best=matches[0];
+ if(matches.some(pair=>pair.some((m,i)=>iou(m,best[i])<.85)))return null;
+ if(!best.every(pairHasText))throw Error('Texto ou fundo dos balões interligados inconclusivo. Revise manualmente.');
+ return best;
+}
 function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey);const fail=msg=>{for(const q of group)q.diagnostic=msg;return 0;};if(!old)return fail('Região original não localizada');if(old.ignored||old.spatialValidated)return fail('Região original protegida');if(group.length<2)return fail('Grupo incompleto');if(group.some(q=>q.approvedBox))return fail('Grupo com aprovação manual parcial');if(group.some(q=>!q.certain||!autoText(q.original)||!q.translation?.trim()))return fail('Grupo sem confirmação ou texto completo');
  const joined=autoText(group.map(q=>q.original).join('')),reverse=autoText([...group].reverse().map(q=>q.original).join('')),original=autoText(old.text);if(Math.max(autoSimilarity(original,joined),autoSimilarity(original,reverse))<(original.length>=30?.94:1))return fail('Transcrição composta diverge do OCR original');
- const ls=[];
+ const ls=[],pair=connectedPair(group);
  for(const q of group){
+  if(pair){ls.push(splitApprovedLine({...q,approvedBox:pair[ls.length]}));continue;}
   splitPhase('contorno '+(ls.length+1)+'/'+group.length);
   const b=coverageBox(q.box);if(!b)return fail('Coordenadas inválidas');
   const candidate=auditSmartCandidate(b);if(!candidate||!candidate.contour||coverageOverlap(candidate,b)/Math.max(1,coverageArea(candidate)+coverageArea(b)-coverageOverlap(candidate,b))<.65)return fail('Contorno individual não localizado com segurança');
@@ -237,6 +317,7 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  splitPhase('conflitos de máscaras');
  const others=d.lines.filter(l=>l!==old);for(let i=0;i<ls.length;i++){const b=ls[i].bbox;if(coverageOverlap(b,old.bbox)/Math.max(1,coverageArea(b))<.85)return fail('Máscara fora da região original');if(others.some(l=>!l.ignored&&maskOverlap(l.bbox,b)>.02))return fail('Conflito com região existente');if(ls.slice(0,i).some(l=>maskOverlap(l.bbox,b)>.02))return fail('Conflito entre balões compostos');}
  splitPhase('encaixe do texto');const c=document.createElement('canvas');try{renderTranslation($('page'),{...d,lines:ls},c);if(ls.some(l=>l.renderIssue))return fail('Renderização: '+ls.filter(l=>l.renderIssue).map(l=>l.renderIssue).join('; '));}finally{c.width=c.height=1;}
+ if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
 self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};

@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);let pages=[],index=0,url=null,job=0;cons
 function clear(){$('reviewCenter').hidden=true;clearExport();$('exportStatus').textContent='';$('exportProgress').value=0;preferTranslated=false;saveBatch();bookKey=null;restoreBlocked=false;historyRuns=[];activeRun=null;renderHistory();batchStates.clear();resetOCR(true);job++;if(url)URL.revokeObjectURL(url);url=null;pages=[];$('page').removeAttribute('src');$('reader').hidden=true;$('batch').hidden=true;$('importPanel').hidden=false;$('intro').hidden=false;$('ocr').hidden=true;$('file').value='';}
 async function show(i,signal){if(!restoringBook&&!autoRunning&&(ocrCache.size||selections.size||batchStates.size))saveBatch();if(!pages.length)return;resetOCR(false);index=Math.max(0,Math.min(i,pages.length-1));const token=++job;const entry=pages[index];$('analyze').disabled=true;$('count').textContent=`${index+1} / ${pages.length}`;$('seek').value=index+1;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;try{const blob=await entry.get();if(token!==job||signal?.aborted)return;if(autoRunning)autoPageBlob=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('page').src=url;await $('page').decode();if(token!==job||signal?.aborted)return;$('ocr').hidden=false;$('intro').hidden=true;$('analyze').disabled=false;if(!autoRunning)renderOCR();if(preferTranslated&&!batchRunning&&!exportRunning&&!$('translatedView').disabled){try{previewTranslation()}catch{hideTranslated()}}$('status').textContent='Quadrinho aberto · '+pages.length+' páginas';}catch(e){if(token===job)$('status').textContent='Falha ao ler página: '+e.message;}}
 $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;clear();const token=job;$('status').textContent='Abrindo '+file.name+'…';try{let entries=[];const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());if(sig[0]===80&&sig[1]===75&&((sig[2]===3&&sig[3]===4)||(sig[2]===5&&sig[3]===6)||(sig[2]===7&&sig[3]===8))){const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=await JSZip.loadAsync(file);entries=Object.values(zip.files).filter(e=>!e.dir&&isImage(e.name)).map(e=>({name:e.name,get:()=>e.async('blob')}));}else if(sig[0]===82&&sig[1]===97&&sig[2]===114&&sig[3]===33&&sig[4]===26&&sig[5]===7){const mod=await import('https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/+esm');const Archive=mod.Archive||mod.default?.Archive||mod.default;Archive.init({workerUrl:'https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/dist/worker-bundle.js'});const archive=await Archive.open(file);const tree=await archive.extractFiles();function walk(obj,path=''){for(const [name,value] of Object.entries(obj)){const full=path+name;if(value instanceof Blob){if(isImage(full))entries.push({name:full,get:async()=>value});}else if(value&&typeof value==='object')walk(value,full+'/');}}walk(tree);}else throw Error('Selecione um CBZ ou CBR válido (ZIP ou RAR).');if(token!==job)return;pages=entries.sort((a,b)=>collator.compare(a.name,b.name));if(!pages.length)throw Error('Nenhuma imagem compatível encontrada.');$('name').textContent=file.name;$('seek').max=pages.length;$('reader').hidden=false;$('importPanel').hidden=true;$('intro').hidden=true;$('ocr').hidden=false;bookKey=await fingerprint(file);if(token!==job)return;restoringBook=true;await restoreBatch();if(token!==job)return;$('batch').hidden=false;$('reviewCenter').hidden=false;$('batchEnd').value=pages.length;$('batchStart').value=1;try{await show(0);}finally{restoringBook=false;}}catch(e){if(token===job)$('status').textContent='Não foi possível abrir: '+e.message+'\nPara CBR, tente converter para CBZ caso o leitor RAR experimental falhe.';}};
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.45',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.46',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 
 
 const ocrCache=new Map(), selections=new Map();let selected=-1,maskMode=false,ocrRun=0,activeWorker=null,marking=false,start=null,preview=null;
@@ -445,10 +445,90 @@ async function autoVisualNontext(d,p,signal){const l=proposalTarget(d,p),key=$('
 function autoDuplicate(d,p){const b=coverageBox(p.box),t=autoText(p.original);return p.kind==='missing'&&p.certain&&b&&t.length>=2&&d.lines.some(l=>!l.ignored&&!l.renderIssue&&l.translation?.trim()&&l.bbox.contour&&autoText(l.text)===t&&coverageOverlap(b,l.bbox)/Math.max(1,Math.min(coverageArea(b),coverageArea(l.bbox)))>=.85);}
 function autoNontext(d,p){const l=proposalTarget(d,p);return p.kind==='nontext'&&p.certain&&l&&!l.ignored&&!l.translation?.trim()&&!l.spatialValidated&&l.confidence<50&&!autoText(p.original)&&autoText(l.text).length<=1;}
 function splitPhase(phase){}
+// Sample only the interior of the recovered rows, away from the outline.
+function pairHasText(mask){
+ const img=$('page'),c=document.createElement('canvas'),p=mask.contour;
+ const sx=mask.x0*img.naturalWidth/1000,sy=mask.y0*img.naturalHeight/1000;
+ const sw=(mask.x1-mask.x0)*img.naturalWidth/1000,sh=(mask.y1-mask.y0)*img.naturalHeight/1000;
+ const w=c.width=Math.max(1,Math.min(640,Math.round(sw))),h=c.height=p.length/2;
+ try{
+  const ctx=c.getContext('2d');ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+  const pixels=ctx.getImageData(0,0,w,h).data;
+  const X=x=>w*(x-mask.x0)/(mask.x1-mask.x0);
+  let n=0,ink=0,light=0,inkRows=0;
+  for(let j=Math.ceil(h*.10);j<h*.90;j++){
+   const left=Math.ceil(X(p[j][0])+w*.05),right=Math.floor(X(p[p.length-1-j][0])-w*.05);
+   let dark=0;
+   for(let i=left;i<right;i++){
+    const k=(j*w+i)*4,r=pixels[k],g=pixels[k+1],b=pixels[k+2];
+    n++;
+    if(Math.max(r,g,b)<165)dark++;
+    if(Math.min(r,g,b)>185&&Math.max(r,g,b)-Math.min(r,g,b)<55)light++;
+   }
+   ink+=dark;if(dark>=2)inkRows++;
+  }
+  return n>=50&&inkRows>=2&&ink/n>=.005&&ink/n<.38&&light/n>=.56;
+ }finally{c.width=c.height=1;}
+}
+// Two stacked utterances may share a single light background. Recover the
+// narrow bridge from paired scanlines, never drawing across the bridge.
+function connectedPair(group){
+ if(group.length!==2)return null;
+ const boxes=group.map(p=>coverageBox(p.box));
+ if(boxes.some(b=>!b))return null;
+ const cy=b=>(b.y0+b.y1)/2,cx=b=>(b.x0+b.x1)/2;
+ const [a,b]=boxes.slice().sort((x,y)=>cy(x)-cy(y));
+ const gap=cy(b)-cy(a);
+ if(gap<.38*((a.y1-a.y0)+(b.y1-b.y0))||a.y1>b.y0+.25*gap||
+    Math.min(a.x1,b.x1)<=Math.max(a.x0,b.x0))return null;
+ splitPhase('verificando ligação entre balões');
+ const region={x0:Math.min(a.x0,b.x0),x1:Math.max(a.x1,b.x1),y0:a.y0,y1:b.y1};
+ const iou=(p,q)=>{const n=coverageOverlap(p,q);return n/Math.max(1,coverageArea(p)+coverageArea(q)-n);};
+ const matches=[];
+ for(const {q} of smartBalloonCandidates($('page'),region,[cx(a),cy(a)])){
+  if(q.y0>=cy(a)||q.y1<=cy(b))continue;
+  const rows=[],c=q.contour;
+  for(let i=0;i<c.length/2;i++){
+   const [l,y]=c[i],r=c[c.length-1-i][0];
+   rows.push({l,r,y,w:r-l});
+  }
+  const top=rows.filter(t=>Math.abs(t.y-cy(a))<gap*.23);
+  const bottom=rows.filter(t=>Math.abs(t.y-cy(b))<gap*.23);
+  if(top.length<3||bottom.length<3)continue;
+  const peak=rs=>Math.max(...rs.map(t=>t.w));
+  const narrow=.30*Math.min(peak(top),peak(bottom));
+  const neck=rows.filter(t=>t.y>cy(a)+gap*.23&&t.y<cy(b)-gap*.23&&t.w<narrow);
+  if(neck.length<2||neck.at(-1).y-neck[0].y>gap*.38)continue;
+  const first=rows.indexOf(neck[0]),last=rows.indexOf(neck.at(-1));
+  if(last-first+1!==neck.length)continue;
+  function body(rs,proposal){
+   if(rs.length<8||!rs.some(t=>Math.abs(t.y-cy(proposal))<gap*.08&&t.l<cx(proposal)&&cx(proposal)<t.r))return null;
+   const width=peak(rs);
+   if(rs.filter(t=>t.w>=width*.55).length<rs.length*.45)return null;
+   const mask={x0:Math.min(...rs.map(t=>t.l)),x1:Math.max(...rs.map(t=>t.r)),
+    y0:rs[0].y,y1:rs.at(-1).y,kind:'balão provável',adaptive:true,
+    contour:rs.map(t=>[t.l,t.y]).concat(rs.slice().reverse().map(t=>[t.r,t.y]))};
+   const score=iou(mask,proposal);
+   // A proposal may outline just the lettering. Require centered, contained
+   // text when the box does not describe the full balloon.
+   if(score<.65&&(score<.32||coverageOverlap(mask,proposal)/coverageArea(proposal)<.93||
+     Math.abs(cx(proposal)-cx(mask))>width*.13||Math.abs(cy(proposal)-cy(mask))>(mask.y1-mask.y0)*.16))return null;
+   return mask;
+  }
+  const upper=body(rows.slice(0,first),a),lower=body(rows.slice(last+1),b);
+  if(upper&&lower)matches.push(boxes[0]===a?[upper,lower]:[lower,upper]);
+ }
+ if(matches.length<2)return null;
+ const best=matches[0];
+ if(matches.some(pair=>pair.some((m,i)=>iou(m,best[i])<.85)))return null;
+ if(!best.every(pairHasText))throw Error('Texto ou fundo dos balões interligados inconclusivo. Revise manualmente.');
+ return best;
+}
 function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey);const fail=msg=>{for(const q of group)q.diagnostic=msg;return 0;};if(!old)return fail('Região original não localizada');if(old.ignored||old.spatialValidated)return fail('Região original protegida');if(group.length<2)return fail('Grupo incompleto');if(group.some(q=>q.approvedBox))return fail('Grupo com aprovação manual parcial');if(group.some(q=>!q.certain||!autoText(q.original)||!q.translation?.trim()))return fail('Grupo sem confirmação ou texto completo');
  const joined=autoText(group.map(q=>q.original).join('')),reverse=autoText([...group].reverse().map(q=>q.original).join('')),original=autoText(old.text);if(Math.max(autoSimilarity(original,joined),autoSimilarity(original,reverse))<(original.length>=30?.94:1))return fail('Transcrição composta diverge do OCR original');
- const ls=[];
+ const ls=[],pair=connectedPair(group);
  for(const q of group){
+  if(pair){ls.push(splitApprovedLine({...q,approvedBox:pair[ls.length]}));continue;}
   splitPhase('contorno '+(ls.length+1)+'/'+group.length);
   const b=coverageBox(q.box);if(!b)return fail('Coordenadas inválidas');
   const candidate=auditSmartCandidate(b);if(!candidate||!candidate.contour||coverageOverlap(candidate,b)/Math.max(1,coverageArea(candidate)+coverageArea(b)-coverageOverlap(candidate,b))<.65)return fail('Contorno individual não localizado com segurança');
@@ -457,6 +537,7 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  splitPhase('conflitos de máscaras');
  const others=d.lines.filter(l=>l!==old);for(let i=0;i<ls.length;i++){const b=ls[i].bbox;if(coverageOverlap(b,old.bbox)/Math.max(1,coverageArea(b))<.85)return fail('Máscara fora da região original');if(others.some(l=>!l.ignored&&maskOverlap(l.bbox,b)>.02))return fail('Conflito com região existente');if(ls.slice(0,i).some(l=>maskOverlap(l.bbox,b)>.02))return fail('Conflito entre balões compostos');}
  splitPhase('encaixe do texto');const c=document.createElement('canvas');try{renderTranslation($('page'),{...d,lines:ls},c);if(ls.some(l=>l.renderIssue))return fail('Renderização: '+ls.filter(l=>l.renderIssue).map(l=>l.renderIssue).join('; '));}finally{c.width=c.height=1;}
+ if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
 async function autoRepairGroups(d,signal){const key=$('apiKey').value.trim(),model=$('model').value;if(!key||!model)return;const ps=d.coverage.proposals;const singles=ps.filter(p=>p.kind==='split'&&!p.approvedBox&&ps.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey).length===1);if(!singles.length)return;const fresh=await coveragePage(d,model,key,signal);if(signal.aborted)return;prepareProposals(d,fresh);for(const p of singles){const old=proposalTarget(d,p);if(!old||old.spatialValidated||old.ignored)continue;const group=fresh.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey&&q.certain&&coverageBox(q.box)&&q.translation?.trim());if(group.length<2||!group.some(q=>autoSimilarity(autoText(q.original),autoText(p.original))>=.94))continue;const joined=autoText(group.map(q=>q.original).join(''));if(autoSimilarity(autoText(old.text),joined)<.94)continue;d.coverage.proposals=d.coverage.proposals.filter(q=>q!==p).concat(group);}}
@@ -465,14 +546,14 @@ let workerPhase='';let autoPageBlob=null;let autoReport=[];let autoRunning=false
 const autoYield=()=>new Promise(r=>setTimeout(r,0));
 async function autoStep(label,ms,fn){workerPhase='';const controller=new AbortController();autoController=controller;let timer,abort;try{return await Promise.race([new Promise((_,reject)=>{abort=()=>reject(Error(batchStop?'Pausa solicitada':label+(workerPhase?' · '+workerPhase:'')+' · tempo limite'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>controller.abort(),ms);}),Promise.resolve().then(()=>fn(controller.signal))]);}finally{clearTimeout(timer);controller.signal.removeEventListener('abort',abort);if(autoController===controller)autoController=null;}}
 
-async function isolatedReview(d,p,operation,signal){if(!autoPageBlob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.45');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
+async function isolatedReview(d,p,operation,signal){if(!autoPageBlob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.46');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
  if(e.data.phase){workerPhase=e.data.phase;if(!batchStop)auditNotice('Página '+(index+1)+' · '+workerPhase);return;}
  e.data.error?finish(Error(e.data.error)):finish(null,e.data);
 };try{worker.postMessage({blob:autoPageBlob,data:d,operation,proposalIndex:d.coverage.proposals.indexOf(p),settings:Object.fromEntries(['letterFont','letterScale','letterUpper'].map(id=>[id,{value:$(id).value,checked:$(id).checked}]))});}catch(e){finish(e);}});}
 function mergeIsolated(d,result){const next=result.data;const remaining=next.coverage.proposals.map(q=>{const old=d.coverage.proposals.find(p=>p.kind===q.kind&&p.id===q.id&&p.targetKey===q.targetKey&&JSON.stringify(p.box)===JSON.stringify(q.box)&&p.original===q.original);if(old){Object.assign(old,q);return old;}return q;});d.lines=next.lines;d.coverage={...next.coverage,proposals:remaining};d.renderChecked=next.renderChecked;return result.resolved;}
 $('autoStop').onclick=()=>{if(autoRunning){batchStop='pause';$('autoStop').disabled=true;$('autoStop').textContent='Interrompendo…';auditNotice('Interrompendo revisão…');autoController?.abort();}};
-$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-revisao-0.9.45.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
-$('autoReview').onclick=async()=>{if(restoreBlocked||batchRunning||exportRunning||translationController||activeWorker){auditNotice('Confirme a recuperação ou aguarde a operação atual.');return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.45 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set();
+$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-revisao-0.9.46.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+$('autoReview').onclick=async()=>{if(restoreBlocked||batchRunning||exportRunning||translationController||activeWorker){auditNotice('Confirme a recuperação ou aguarde a operação atual.');return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.46 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set();
  for(const p of initial)delete p.diagnostic;
  for(const p of initial){await autoYield();if(batchStop)break;auditNotice(`Página ${i+1} · ${p.kind} ${p.id} · ${done}/${targets.length}`);if(!d.coverage.proposals.includes(p))continue;
  if(p.kind==='split'){
@@ -483,7 +564,11 @@ $('autoReview').onclick=async()=>{if(restoreBlocked||batchRunning||exportRunning
   for(const q of group)delete q.diagnostic;
   if(group.some(q=>q.approvedBox)){for(const q of group)q.diagnostic='Grupo com aprovação manual protegida';continue;}
  }
- delete p.diagnostic;try{if(p.approvedBox){p.diagnostic='Aprovação manual protegida';}else if(autoDuplicate(d,p)){d.coverage.proposals=d.coverage.proposals.filter(q=>q!==p);resolved++;}else if(autoNontext(d,p)){resolved+=coverageResolve(d,p,true);}else if(p.kind==='split'){resolved+=mergeIsolated(d,await autoStep('Worker: separação',30000,signal=>isolatedReview(d,p,'split',signal)));}else if(p.kind==='missing'&&p.certain){resolved+=mergeIsolated(d,await autoStep('Worker: máscara',30000,signal=>isolatedReview(d,p,'missing',signal)));}else if(p.kind==='nontext'){resolved+=await autoStep('Classificação visual',45000,signal=>autoVisualNontext(d,p,signal));if(d.coverage.proposals.includes(p))p.diagnostic ||= 'Não texto: evidência local insuficiente ou região protegida';}else{p.diagnostic='Proposta sem confirmação suficiente';}}catch(e){
+ delete p.diagnostic;try{if(p.approvedBox){p.diagnostic='Aprovação manual protegida';}else if(autoDuplicate(d,p)){d.coverage.proposals=d.coverage.proposals.filter(q=>q!==p);resolved++;}else if(autoNontext(d,p)){resolved+=coverageResolve(d,p,true);}else if(p.kind==='split'){
+ const result=await autoStep('Worker: separação',30000,signal=>isolatedReview(d,p,'split',signal));
+ resolved+=mergeIsolated(d,result);
+ if(result.resolved&&workerPhase==='balões interligados separados')autoReport.push('Página '+(i+1)+' | Região '+p.id+' | Balões interligados separados');
+ }else if(p.kind==='missing'&&p.certain){resolved+=mergeIsolated(d,await autoStep('Worker: máscara',30000,signal=>isolatedReview(d,p,'missing',signal)));}else if(p.kind==='nontext'){resolved+=await autoStep('Classificação visual',45000,signal=>autoVisualNontext(d,p,signal));if(d.coverage.proposals.includes(p))p.diagnostic ||= 'Não texto: evidência local insuficiente ou região protegida';}else{p.diagnostic='Proposta sem confirmação suficiente';}}catch(e){
  p.diagnostic=batchStop==='pause'?'Pausa solicitada pelo usuário':'Erro de análise: '+e.message;
  if(p.kind==='split')for(const q of initial)if(q.kind==='split'&&q.targetKey===p.targetKey)q.diagnostic=p.diagnostic;
  }}
