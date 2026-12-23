@@ -112,3 +112,9 @@ Experimental touch-based contour selection, automatic preview and expanded preci
 
 ## 0.9.27
 Adaptive local balloon selection: multiple brightness thresholds, row contour, tolerant touch and automatic preview. Existing persistence unchanged. Manual fallback retained.
+
+## 0.9.28 — Protected recovery
+- Additional protected checkpoints in localStorage and IndexedDB, using the existing book fingerprint.
+- Recovery prioritizes translated records, then registered pages and timestamp. Existing downgrade guard and JSON format retained.
+- Service worker registration and cache version aligned.
+- Browser migration requires device validation; missing checkpoints cannot be reconstructed automatically.
