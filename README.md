@@ -147,3 +147,8 @@ Read-only comparison of current page geometry, restored checkpoint, renderer inp
 - Prevent native text selection and context menus inside precision editor.
 - Fit detected captions to viewport and indicate active editing mode.
 - Preserve oval detection and checkpoint logic.
+
+## 0.9.36 — Backup versionado
+
+- Nome do JSON inclui título da obra, data e hora locais, segundos e milissegundos.
+- Formato interno e restauração de backups anteriores permanecem inalterados.
