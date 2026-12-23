@@ -162,3 +162,6 @@ Read-only comparison of current page geometry, restored checkpoint, renderer inp
 - Auditoria: mensagens de bloqueio, configuração e progresso no painel principal; acionamento direto e retomada por páginas não auditadas.
 - Recuperação: timestamp monotônico e sincronização da reserva após confirmação explícita.
 - Mantém motor de OCR, tradução e renderização.
+
+## 0.9.39
+Revisão manual de balões compostos em duas etapas: contornos individuais persistidos, substituição conjunta após validação de todos os membros. A máscara original permanece até a conclusão.
