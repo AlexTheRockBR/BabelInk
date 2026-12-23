@@ -121,3 +121,7 @@ Adaptive local balloon selection: multiple brightness thresholds, row contour, t
 
 ## 0.9.29
 Expanded balloon search, contiguous body selection, tolerant touch, deferred feedback, compact editor and original preview reset. Persistence logic unchanged.
+
+## 0.9.30
+- Detecção de caixas retangulares por bordas e fundo claro na imagem original, independente do zoom. Mantém seleção de balões como fallback.
+- Sem alterações no armazenamento.
