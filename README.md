@@ -125,3 +125,9 @@ Expanded balloon search, contiguous body selection, tolerant touch, deferred fee
 ## 0.9.30
 - Detecção de caixas retangulares por bordas e fundo claro na imagem original, independente do zoom. Mantém seleção de balões como fallback.
 - Sem alterações no armazenamento.
+
+## 0.9.31
+- Prévia de precisão renderiza a página completa com a geometria candidata; confirmação mantém o polígono.
+- Revisão guiada exige prévia para propostas textuais. Regiões já traduzidas podem ser reparadas nas ferramentas avançadas.
+- Renderização em resolução original também na prévia, para alinhar com exportação. Pode aumentar consumo de memória.
+- Botões e seções expansíveis com contornos explícitos. Formato de backup inalterado.
