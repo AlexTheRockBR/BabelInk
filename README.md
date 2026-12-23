@@ -1,3 +1,23 @@
+# BabelInk 0.9.51 — Revisão por região
+
+Salve o progresso em JSON antes da atualização. Publique os sete arquivos na raiz do mesmo site. Reabra o mesmo quadrinho e confira os totais. As novas ações são locais.
+
+## Revisar ruídos por recorte
+
+Deixe Página de teste em branco para listar todos os grupos. A área central rola separadamente. As setas e o botão Salvar ficam na base. Cada região recebe uma ação por vez. Toque na mesma ação para desmarcar. Fechar sem salvar abandona as escolhas.
+
+- Descartar alerta e manter texto conserva OCR e tradução. Uma separação pendente continua na fila.
+- Preservar arte original mantém a tradução guardada e a exclui da renderização, da exportação visual e do contexto das próximas páginas. Para desfazer essa decisão, abra a página, entre em Editar textos e regiões e use Restaurar região. Isso reativa o registro, sem recriar o alerta.
+- Limpar fragmento do OCR altera só a transcrição. Informe um trecho exato que apareça uma única vez, confira a prévia e marque a limpeza. O texto restante deve conter letras. Somente alertas que coincidam integralmente com a remoção são retirados. A tradução não é refeita. Para acessar falas sem alertas, informe a página e use Revisar OCR da página.
+
+Confira o resumo antes de confirmar. Após salvar, gere novamente qualquer CBZ preparado antes da mudança.
+
+## Limites da análise
+
+Repetição é uma indicação baseada em sequências de palavras da mesma página. A análise de posição verifica sobreposição de caixas, presença de contorno e concentração de traços escuros nas bordas. Desenhos também podem causar esses avisos. Não há reposicionamento nem descarte automático. Confira a página inteira antes de ocultar qualquer fala. Algumas interjeições e onomatopeias reconhecidas, seleções manuais e regiões validadas bloqueiam limpeza e preservação por esta janela.
+
+## Histórico
+
 # BabelInk 0.9.50 — Revisão de ruídos por recorte
 
 Antes de atualizar, salve o backup JSON do progresso. Mantenha o mesmo endereço do aplicativo e abra o mesmo arquivo do quadrinho. Confirme a recuperação se solicitado.
