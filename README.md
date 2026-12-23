@@ -1,3 +1,20 @@
+# BabelInk 0.9.49 — Balões diagonais e limpeza de alertas
+
+Salve um backup JSON antes de aplicar mudanças. Os novos comandos funcionam localmente, sem chamadas à IA.
+
+## Balões diagonais
+
+Informe 58 em Página de teste e toque em Analisar balões diagonais. Com o campo vazio, este comando examina apenas a página aberta. A análise usa o contorno salvo e a distribuição dos pixels escuros da imagem original para detectar dois blocos deslocados lateralmente. Funciona mesmo que a auditoria anterior não tenha proposto uma separação.
+
+Escolha a região e confira as divisões sugeridas no original e na tradução. A barra vertical mostra a passagem do primeiro para o segundo balão. Toque no campo para escolher outra divisão entre palavras. Toque em Ver prévia. Se mudar uma divisão, gere novamente a prévia.
+
+Aplicar e salvar divisão substitui o registro anterior pela primeira fala e acrescenta a segunda ao fim da lista para preservar os números das outras regiões. Fechar descarta a sugestão antes da aplicação. Confira a página traduzida após reabrir o quadrinho. As palavras da tradução são reaproveitadas sem revisão linguística.
+
+O detector exige um contorno com dois blocos visuais distintos. Não altera automaticamente áreas preservadas, divisões já validadas ou regiões com propostas conflitantes. Páginas com seleção manual ficam protegidas. O reconhecimento pode falhar ou sugerir uma divisão incorreta. Confira a ordem e o encaixe antes de aplicar. O Safari pode usar fontes diferentes na prévia do Worker.
+
+## Limpeza independente
+
+Deixe Página de teste em branco para abranger o quadrinho inteiro. Use Analisar ruídos do OCR sem salvar para conferir o relatório. Limpar alertas já preservados pede confirmação com o número de alertas e as páginas. Remove somente propostas de ausência de texto em regiões já ignoradas e sem conflito. As regiões, as traduções e as decisões de preservação ficam intactas. Execute novamente a triagem para conferir os totais.
 # BabelInk 0.9.48 — Intelligent Review & False Positive Detection
 
 ## Primeiro teste

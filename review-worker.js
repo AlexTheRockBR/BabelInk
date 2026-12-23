@@ -37,12 +37,25 @@ function adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,pageWidth){
 }
 // A pair of ordered left/right chains has one continuous interval per row.
 // Keep the original pixel walk for freehand and concave masks.
-function spanProbe(ctx,path,poly,x,w){
+function spanProbe(ctx,path,poly,x,w,diagonal=false){
  const center=x+w/2,half=poly.length/2;
  let paired=Number.isInteger(half)&&half>=2;
  for(let i=0;paired&&i<half;i++){
   const a=poly[i],b=poly[poly.length-1-i];
   paired=a[0]<b[0]&&a[1]===b[1]&&(!i||poly[i-1][1]<a[1]);
+ }
+ // A clipped diagonal mask can have unequal vertex counts on its sides.
+ // One rising chain and one falling chain still give a single span.
+ if(diagonal&&!paired){
+  let changes=0,first=0,last=0;
+  for(let i=0;i<poly.length;i++){
+   const sign=Math.sign(poly[(i+1)%poly.length][1]-poly[i][1]);
+   if(!sign)continue;
+   if(last&&last!==sign)changes++;
+   if(!first)first=sign;
+   last=sign;
+  }
+  paired=changes+Number(first!==last)===2;
  }
  return (yy,pad)=>{
   const lo=x+pad,hi=x+w-pad;
@@ -65,7 +78,7 @@ function spanProbe(ctx,path,poly,x,w){
   return [a,b];
  };
 }
-function renderTranslation(img,data,c,full=false){if(!data||!img.naturalWidth)return;const scale=1;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);let done=0,skipped=0;for(const l of (data.preservePage?[]:activeLines(data))){delete l.renderIssue;if(legacySplit(l)){l.renderIssue='Revisão espacial necessária';skipped++;continue;}if(!l.translation?.trim()){l.renderIssue="Tradução pendente";continue;}const b=l.bbox;if(!b.contour){l.renderIssue="Área sem contorno seguro";skipped++;continue;}const X=v=>v*c.width/1000,Y=v=>v*c.height/1000;const x=X(b.x0),y=Y(b.y0),w=X(b.x1-b.x0),h=Y(b.y1-b.y0);if(w<12||h<10){l.renderIssue="Área pequena demais";skipped++;continue;}const poly=b.contour.map(([a,b])=>[X(a),Y(b)]);const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();const rect=b.kind==='caixa provável';const pad=Math.max(2,h*.035);let layout=null;let bodyTop=y,bodyBottom=y+h;const center=x+w/2;const probe=spanProbe(ctx,path,poly,x,w),spans=[];for(let yy=Math.ceil(y);yy<y+h;yy++){const [a,z]=ctx.isPointInPath(path,center,yy)?probe(yy,0):[center,center];spans.push([yy,z-a]);}const wide=spans.filter(v=>v[1]>=w*.55);if(wide.length){bodyTop=wide[0][0];bodyBottom=wide[wide.length-1][0]+1;}const bodyH=bodyBottom-bodyTop;const raw=l.translation.trim();const text=$('letterUpper').checked?raw.toLocaleUpperCase('pt-BR'):raw;for(let size=Math.floor(Math.min(bodyH*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);size>=Math.max(5,c.width*.004);size--){ctx.font=letterFont(size,l);const lh=size*1.06;for(let n=1,maxLines=Math.min(text.split(/\s+/).length,Math.floor((bodyH-2*pad)/lh));n<=maxLines;n++){const top=bodyTop+(bodyH-n*lh)/2;const widths=[];for(let j=0;j<n;j++){let width=w-2*pad;const yy=top+j*lh;for(const py of [yy,yy+lh/2,yy+lh]){const [left,right]=probe(py,pad);width=Math.min(width,2*Math.min(x+w/2-left,right-x-w/2)-2*pad);}widths.push(width);}if(widths.some(v=>v<=0))continue;const lines=balancedLines(ctx,text,widths);if(lines){layout={size,lh,top,lines};break;}}if(layout)break;}if(!layout&&l.coverageAdded&&b.adaptive)layout=adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,c.width);if(!layout){l.renderIssue="Texto não cabe na área segura";skipped++;continue;}const sample=ctx.getImageData(Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),Math.max(1,Math.min(c.width-Math.floor(x),Math.floor(w))),Math.max(1,Math.min(c.height-Math.floor(y),Math.floor(h)))).data;let r=0,g=0,bl=0,count=0;for(let i=0;i<sample.length;i+=4){if(Math.min(sample[i],sample[i+1],sample[i+2])>=190&&Math.max(sample[i],sample[i+1],sample[i+2])-Math.min(sample[i],sample[i+1],sample[i+2])<55){r+=sample[i];g+=sample[i+1];bl+=sample[i+2];count++;}}if(!count){l.renderIssue="Fundo claro não identificado";skipped++;continue;}if(b.kind==='irregular'&&count/(sample.length/4)<.40){l.renderIssue="Contorno irregular sem fundo seguro";skipped++;continue;}ctx.save();ctx.clip(path);ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;if(b.adaptive){const ix=Math.floor(x),iy=Math.floor(y),iw=Math.min(c.width-ix,Math.ceil(x+w)-ix),ih=Math.min(c.height-iy,Math.ceil(y+h)-iy);const pixels=ctx.getImageData(ix,iy,iw,ih).data;for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){const i=(j*iw+k)*4;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<225&&ctx.isPointInPath(path,ix+k+.5,iy+j+.5))ctx.fillRect(ix+k,iy+j,1,1);}}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#171717';ctx.font=letterFont(layout.size,l);ctx.textAlign='center';ctx.textBaseline='middle';layout.lines.forEach((line,i)=>ctx.fillText(line,layout.centers?.[i]??x+w/2,layout.top+(i+.5)*layout.lh));ctx.restore();done++;}return {done,skipped};}
+function renderTranslation(img,data,c,full=false){if(!data||!img.naturalWidth)return;const scale=1;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);let done=0,skipped=0;for(const l of (data.preservePage?[]:activeLines(data))){delete l.renderIssue;if(legacySplit(l)){l.renderIssue='Revisão espacial necessária';skipped++;continue;}if(!l.translation?.trim()){l.renderIssue="Tradução pendente";continue;}const b=l.bbox;if(!b.contour){l.renderIssue="Área sem contorno seguro";skipped++;continue;}const X=v=>v*c.width/1000,Y=v=>v*c.height/1000;const x=X(b.x0),y=Y(b.y0),w=X(b.x1-b.x0),h=Y(b.y1-b.y0);if(w<12||h<10){l.renderIssue="Área pequena demais";skipped++;continue;}const poly=b.contour.map(([a,b])=>[X(a),Y(b)]);const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();const rect=b.kind==='caixa provável';const pad=Math.max(2,h*.035);let layout=null;let bodyTop=y,bodyBottom=y+h;const center=x+w/2;const probe=spanProbe(ctx,path,poly,x,w,b.diagonal),spans=[];for(let yy=Math.ceil(y);yy<y+h;yy++){const [a,z]=ctx.isPointInPath(path,center,yy)?probe(yy,0):[center,center];spans.push([yy,z-a]);}const wide=spans.filter(v=>v[1]>=w*.55);if(wide.length){bodyTop=wide[0][0];bodyBottom=wide[wide.length-1][0]+1;}const bodyH=bodyBottom-bodyTop;const raw=l.translation.trim();const text=$('letterUpper').checked?raw.toLocaleUpperCase('pt-BR'):raw;for(let size=Math.floor(Math.min(bodyH*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);size>=Math.max(5,c.width*.004);size--){ctx.font=letterFont(size,l);const lh=size*1.06;for(let n=1,maxLines=Math.min(text.split(/\s+/).length,Math.floor((bodyH-2*pad)/lh));n<=maxLines;n++){const top=bodyTop+(bodyH-n*lh)/2;const widths=[];for(let j=0;j<n;j++){let width=w-2*pad;const yy=top+j*lh;for(const py of [yy,yy+lh/2,yy+lh]){const [left,right]=probe(py,pad);width=Math.min(width,2*Math.min(x+w/2-left,right-x-w/2)-2*pad);}widths.push(width);}if(widths.some(v=>v<=0))continue;const lines=balancedLines(ctx,text,widths);if(lines){layout={size,lh,top,lines};break;}}if(layout)break;}if(!layout&&l.coverageAdded&&b.adaptive)layout=adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,c.width);if(!layout){l.renderIssue="Texto não cabe na área segura";skipped++;continue;}const sample=ctx.getImageData(Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),Math.max(1,Math.min(c.width-Math.floor(x),Math.floor(w))),Math.max(1,Math.min(c.height-Math.floor(y),Math.floor(h)))).data;let r=0,g=0,bl=0,count=0;for(let i=0;i<sample.length;i+=4){if(Math.min(sample[i],sample[i+1],sample[i+2])>=190&&Math.max(sample[i],sample[i+1],sample[i+2])-Math.min(sample[i],sample[i+1],sample[i+2])<55){r+=sample[i];g+=sample[i+1];bl+=sample[i+2];count++;}}if(!count){l.renderIssue="Fundo claro não identificado";skipped++;continue;}if(b.kind==='irregular'&&count/(sample.length/4)<.40){l.renderIssue="Contorno irregular sem fundo seguro";skipped++;continue;}ctx.save();ctx.clip(path);ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;if(b.adaptive&&!b.diagonal){const ix=Math.floor(x),iy=Math.floor(y),iw=Math.min(c.width-ix,Math.ceil(x+w)-ix),ih=Math.min(c.height-iy,Math.ceil(y+h)-iy);const pixels=ctx.getImageData(ix,iy,iw,ih).data;for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){const i=(j*iw+k)*4;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<225&&ctx.isPointInPath(path,ix+k+.5,iy+j+.5))ctx.fillRect(ix+k,iy+j,1,1);}}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#171717';ctx.font=letterFont(layout.size,l);ctx.textAlign='center';ctx.textBaseline='middle';layout.lines.forEach((line,i)=>ctx.fillText(line,layout.centers?.[i]??x+w/2,layout.top+(i+.5)*layout.lh));ctx.restore();done++;}return {done,skipped};}
 function letterFont(size,l){const style=$('letterFont').value;return (style==='auto'&&l?.italic||style==='classic')?`italic 500 ${size}px Arial, sans-serif`:style==='clean'?`500 ${size}px Arial, sans-serif`:`500 ${size}px "Comic Sans MS", "Chalkboard SE", Arial, sans-serif`;}
 function activeLines(d){return d?.lines.filter(l=>!l.ignored)||[];}
 function legacySplit(l){return l.coverageAdded&&l.bbox?.adaptive&&!l.spatialValidated;}
@@ -319,4 +332,111 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
-self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+
+// Project the dark pixels inside an existing OCR contour onto slanted axes.
+// Accept a gap only when both the text and the envelope shift sideways.
+function diagonalBlocks(img,b){
+ const poly=b?.contour;
+ if(!poly||poly.length<8||poly.length>4096)return null;
+ const dx=b.x1-b.x0,dy=b.y1-b.y0,W=dx*img.naturalWidth/1000,H=dy*img.naturalHeight/1000;
+ if(!(W>=50&&H>=36&&W/H>.65&&W/H<6))return null;
+ const scale=Math.min(2,640/Math.max(W,H)),w=Math.round(W*scale),h=Math.round(H*scale);
+ const canvas=new OffscreenCanvas(w,h);
+ try{
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(img,b.x0*img.naturalWidth/1000,b.y0*img.naturalHeight/1000,W,H,0,0,w,h);
+  const pixels=ctx.getImageData(0,0,w,h).data;
+  const path=new Path2D();
+  poly.forEach(([x,y],j)=>path[j?'lineTo':'moveTo']((x-b.x0)*w/dx,(y-b.y0)*h/dy));path.closePath();
+  ctx.clearRect(0,0,w,h);ctx.fill(path);
+  const mask=ctx.getImageData(0,0,w,h).data;
+  const xs=[],ys=[],rows=[];
+  let light=0,area=0;
+  const pad=Math.max(2,Math.round(Math.min(w,h)*.026));
+  for(let y=pad;y<h-pad;y++){
+   let left=w,right=-1;
+   for(let x=pad;x<w-pad;x++){
+    const k=4*(y*w+x);
+    if(mask[k+3]<200)continue;
+    left=Math.min(x,left);right=x;
+    if([k-4*pad,k+4*pad,k-4*w*pad,k+4*w*pad].some(j=>mask[j+3]<200))continue;
+    area++;
+    if(Math.min(pixels[k],pixels[k+1],pixels[k+2])>=183)light++;
+    if(Math.max(pixels[k],pixels[k+1],pixels[k+2])<149){xs.push((x+.5)/w);ys.push((y+.5)/h);}
+   }
+   if(right-left>w*.26)rows.push({x:(left+right+1)/(2*w),y:(y+.5)/h});
+  }
+  const n=xs.length;
+  if(n<60||n<area*.012||n>area*.36||light<area*.55)return null;
+  const mean=a=>a.reduce((s,r)=>s+r.x,0)/a.length;
+  const shift=mean(rows.filter(r=>r.y>.6&&r.y<.85))-mean(rows.filter(r=>r.y>.15&&r.y<.4));
+  if(!(Math.abs(shift)>.15))return null;
+  let best=null;
+  for(const slope of [.18,.26,.34,.44,.56,.68,.8,1].map(v=>v*Math.sign(shift))){
+   const bins=200,cnt=new Uint32Array(400),sx=new Float64Array(400),sy=new Float64Array(400);
+   let tx=0,ty=0;
+   for(let j=0;j<n;j++){
+    const k=Math.floor((ys[j]+slope*(xs[j]-.5)+.5)*bins);
+    cnt[k]++;sx[k]+=xs[j];sy[k]+=ys[j];tx+=xs[j];ty+=ys[j];
+   }
+   let m=0,x=0,y=0;
+   for(let k=0;k<240;k++){
+    m+=cnt[k];x+=sx[k];y+=sy[k];
+    if(k<160||m<n*.16||n-m<n*.16)continue;
+    const delta=(tx-x)/(n-m)-x/m;
+    if(delta*Math.sign(shift)<.18||(ty-y)/(n-m)-y/m<.24)continue;
+    let radius=0;
+    while(radius<28&&cnt[k-radius]+cnt[k+1+radius]<=n*.00065)radius++;
+    if(radius<3)continue;
+    const score=radius/(1+Math.abs(slope))-.04*Math.abs(k-200);
+    if(!best||score>best.score)best={slope,cut:(k+1)/bins-.5,ratio:m/n,score};
+   }
+  }
+  if(!best)return null;
+  const distance=([x,y])=>(y-b.y0)/dy+best.slope*((x-b.x0)/dx-.5)-best.cut;
+  const halves=[-1,1].map(side=>{
+   const contour=[];
+   let prev=poly.at(-1),a=distance(prev)*side;
+   for(const point of poly){
+    const z=distance(point)*side;
+    if((a>=0)!==(z>=0))contour.push(prev.map((v,i)=>v+(point[i]-v)*a/(a-z)));
+    if(z>=0)contour.push(point);
+    prev=point;a=z;
+   }
+   const X=contour.map(p=>p[0]),Y=contour.map(p=>p[1]);
+   return {contour,x0:Math.min(...X),x1:Math.max(...X),y0:Math.min(...Y),y1:Math.max(...Y),kind:'balão provável',diagonal:true,adaptive:true};
+  });
+  if(halves.some(q=>q.contour.length<5||coverageArea(q)<.15*coverageArea(b)))return null;
+  return {halves,ratio:best.ratio};
+ }finally{canvas.width=canvas.height=1;}
+}
+async function diagonalReview(data,operation){
+ const {lines,slot,pair}=data;
+ if(operation==='diagonal'){
+  const candidates=[];
+  for(let i=0;i<lines.length;i++){
+   const l=lines[i];if(!l||l.ignored||l.spatialValidated||legacySplit(l)||!l.translation?.trim()||!l.text?.trim())continue;
+   const found=diagonalBlocks(page,l.bbox);
+   if(found)candidates.push({slot:i,...found});
+  }
+  return {candidates};
+ }
+ const parent=lines[slot].bbox;
+ for(const l of pair){
+  if(lines.some((other,i)=>i!==slot&&!other.ignored&&maskOverlap(other.bbox,l.bbox)>.02))throw Error('A divisão atingiria outra região. Confira os contornos.');
+ }
+ if(maskOverlap(pair[0].bbox,pair[1].bbox)>.02)throw Error('Contornos sobrepostos.');
+ const drawn=new OffscreenCanvas(1,1),crop=new OffscreenCanvas(1,1);
+ try{
+  const result=renderTranslation(page,{lines:pair},drawn);
+  if(result?.done!==2)throw Error(pair.find(l=>l.renderIssue)?.renderIssue||'Confira o encaixe das duas falas.');
+  const x=Math.max(0,parent.x0-10)*page.width/1000,y=Math.max(0,parent.y0-10)*page.height/1000;
+  const w=Math.min(1000,parent.x1+10)*page.width/1000-x,h=Math.min(1000,parent.y1+10)*page.height/1000-y;
+  const scale=Math.min(1,1080/Math.max(w,h));
+  crop.width=Math.round(w*scale);crop.height=Math.round(h*scale);
+  const ctx=crop.getContext('2d');
+  const shot=async source=>{ctx.drawImage(source,x,y,w,h,0,0,crop.width,crop.height);return crop.convertToBlob({type:'image/png'});};
+  return {before:await shot(page),after:await shot(drawn)};
+ }finally{crop.width=crop.height=drawn.width=drawn.height=1;}
+}
