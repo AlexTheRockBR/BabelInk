@@ -137,3 +137,6 @@ Editor inicia no original; seleção explícita de balão ou caixa, contorno ver
 
 ### 0.9.33 — Geometry persistence
 Confirmation waits for checkpoint writes and verifies the approved polygon and spatial validation in local, independent and reserve storage. Detection unchanged.
+
+## 0.9.34 — Geometry Persistence Diagnostics
+Read-only comparison of current page geometry, restored checkpoint, renderer input and stored checkpoints. Last repair stage is recorded separately in local storage. Download a TXT report. Detection and checkpoint selection unchanged.
