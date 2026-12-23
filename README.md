@@ -168,3 +168,6 @@ Revisão manual de balões compostos em duas etapas: contornos individuais persi
 
 ## 0.9.40
 Revisão automática local das propostas existentes, sem repetir a auditoria Gemini. Duplicatas exigem texto idêntico e forte sobreposição; regiões compostas exigem correspondência integral do texto, contornos independentes e renderização válida. Falsos positivos só são descartados em condições extremamente restritas. Casos ambíguos permanecem para revisão manual. Máscaras aprovadas não são substituídas pelo separador automático. Teste em Safari e exportação ainda necessários.
+
+## 0.9.41
+Diagnóstico por proposta, relatório TXT, progresso e pausa entre páginas. Ignora regiões já descartadas na verificação de conflito e testa também contornos ovais em regiões largas. Não faz novas chamadas Gemini nesta versão.
