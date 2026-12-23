@@ -180,3 +180,6 @@ Diagnóstico por proposta, relatório TXT, progresso e pausa entre páginas. Ign
 
 ## 0.9.43 — Stability & Recovery
 Revisão automática: cancelamento de requisições, limites de 25 s para carregar página, 60 s para reconstrução e 45 s para classificação; páginas com falha de carregamento são puladas e registradas. Feedback por proposta, pausa entre propostas e checkpoint ao sair da página. Operações síncronas de canvas e armazenamento ainda dependem do navegador; não há preempção de código síncrono.
+
+## 0.9.44 — Worker Isolation
+Automatic split, missing-region masks and rendering validation run in a dedicated terminable worker (30 s per operation). Optional single-page test. No synchronous fallback if OffscreenCanvas is unavailable. Existing storage schema unchanged. Worker font metrics may differ from the main renderer; verify exported results.

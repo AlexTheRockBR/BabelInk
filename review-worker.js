@@ -1,0 +1,163 @@
+let page, settings; const $=id=>id==='page'?page:settings[id]; const document={createElement:tag=>{if(tag!=='canvas')throw Error('Unsupported element');return new OffscreenCanvas(1,1);}};
+function orderBoxes(items){const rows=[];for(const b of [...items].sort((a,b)=>a.y0-b.y0)){let row=rows.find(r=>Math.min(r.bottom,b.y1)-Math.max(r.top,b.y0)>=Math.min(r.bottom-r.top,b.y1-b.y0)*.30);if(!row){row={top:b.y0,bottom:b.y1,items:[]};rows.push(row);}row.items.push(b);row.top=Math.min(row.top,b.y0);row.bottom=Math.max(row.bottom,b.y1);}return rows.flatMap(r=>r.items.sort((a,b)=>a.x0-b.x0));}
+function detect(canvas,local=false){const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),d=ctx.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h),q=new Int32Array(w*h);for(let i=0;i<mask.length;i++){const k=i*4;mask[i]=Math.min(d[k],d[k+1],d[k+2])>=190&&Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])<55?1:0;}const out=[];for(let i=0;i<mask.length;i++){if(!mask[i])continue;let head=0,tail=1,minX=w,maxX=0,minY=h,maxY=0;mask[i]=0;q[0]=i;while(head<tail){const j=q[head++],x=j%w,y=Math.floor(j/w);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);for(const n of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(n>=0&&mask[n]){mask[n]=0;q[tail++]=n;}}const bw=maxX-minX+1,bh=maxY-minY+1,area=bw*bh;if(bw<w*.035||bh<h*.012||bw>w*(local?.99:.93)||bh>h*(local?.99:.35)||area<w*h*.0007||tail/area<.40||minX===0||minY===0||maxX===w-1||maxY===h-1)continue;let dark=0;for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){const k=(y*w+x)*4;if(Math.max(d[k],d[k+1],d[k+2])<110)dark++;}if(dark/area<.012||dark/area>.48)continue;const left=new Int32Array(bh).fill(w),right=new Int32Array(bh).fill(-1);for(let z=0;z<tail;z++){const j=q[z],yy=Math.floor(j/w)-minY,xx=j%w;left[yy]=Math.min(left[yy],xx);right[yy]=Math.max(right[yy],xx);}const contour=[];const step=Math.max(1,Math.floor(bh/80));for(let yy=0;yy<bh;yy+=step)if(right[yy]>=0)contour.push([left[yy]/w*1000,(minY+yy)/h*1000]);for(let yy=bh-1;yy>=0;yy-=step)if(right[yy]>=0)contour.push([(right[yy]+1)/w*1000,(minY+yy)/h*1000]);const fill=tail/area;out.push({x0:minX/w*1000,y0:minY/h*1000,x1:(maxX+1)/w*1000,y1:(maxY+1)/h*1000,contour,kind:fill>.82?'caixa provável':fill>.58?'balão provável':'irregular'});}return orderBoxes(out).slice(0,35);}
+function balancedLines(ctx,text,widths){const words=text.split(/\s+/).filter(Boolean), memo=new Map();function solve(i,j){if(j===widths.length)return i===words.length?[]:null;if(words.length-i<widths.length-j)return null;const key=i+':'+j;if(memo.has(key))return memo.get(key);let best=null,cost=Infinity,line='';for(let k=i;k<words.length-(widths.length-j-1);k++){line+=(k===i?'':' ')+words[k];const w=ctx.measureText(line).width;if(w>widths[j])break;const tail=solve(k+1,j+1);if(tail){const score=(1-w/widths[j])**2+tail.reduce((a,t,h)=>a+(1-ctx.measureText(t).width/widths[j+h+1])**2,0);if(score<cost){cost=score;best=[line,...tail];}}}memo.set(key,best);return best;}return solve(0,0);}
+function adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,pageWidth){
+ const pad=Math.max(1.5,h*.025), rows=[];
+ for(let yy=Math.ceil(y);yy<y+h;yy++){
+  let best=null,start=null;
+  for(let xx=Math.ceil(x);xx<=Math.ceil(x+w);xx++){
+   const inside=xx<x+w&&ctx.isPointInPath(path,xx+.5,yy+.5);
+   if(inside&&start===null)start=xx;
+   if(!inside&&start!==null){if(!best||xx-start>best[1]-best[0])best=[start,xx];start=null;}
+  }
+  rows.push(best);
+ }
+ const words=text.split(/\s+/).filter(Boolean);if(!words.length)return null;
+ const maxSize=Math.floor(Math.min(h*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);
+ const minSize=Math.max(5,pageWidth*.0035);
+ for(let size=maxSize;size>=minSize;size--){
+  ctx.font=letterFont(size,l);const lh=size*1.12;
+  for(let n=1;n<=Math.min(words.length,Math.floor((h-2*pad)/lh));n++){
+   const mid=y+h/2, base=mid-n*lh/2;
+   for(const shift of [0,-.08,.08,-.16,.16,-.24,.24]){
+    const top=base+shift*h;if(top<y+pad||top+n*lh>y+h-pad)continue;
+    const widths=[],centers=[];
+    for(let j=0;j<n;j++){
+     let a=-Infinity,b=Infinity;const from=Math.floor(top+j*lh-Math.ceil(y)-pad),to=Math.ceil(top+(j+1)*lh-Math.ceil(y)+pad);
+     for(let k=from;k<=to;k++){const r=rows[k];if(!r){a=Infinity;b=-Infinity;break;}a=Math.max(a,r[0]);b=Math.min(b,r[1]);}
+     widths.push(b-a-2*pad);centers.push((a+b)/2);
+    }
+    if(widths.some(v=>!(v>0)))continue;
+    const lines=balancedLines(ctx,text,widths);if(lines)return {size,lh,top,lines,centers};
+   }
+  }
+ }
+ return null;
+}
+function renderTranslation(img,data,c,full=false){if(!data||!img.naturalWidth)return;const scale=1;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);let done=0,skipped=0;for(const l of (data.preservePage?[]:activeLines(data))){delete l.renderIssue;if(legacySplit(l)){l.renderIssue='Revisão espacial necessária';skipped++;continue;}if(!l.translation?.trim()){l.renderIssue="Tradução pendente";continue;}const b=l.bbox;if(!b.contour){l.renderIssue="Área sem contorno seguro";skipped++;continue;}const X=v=>v*c.width/1000,Y=v=>v*c.height/1000;const x=X(b.x0),y=Y(b.y0),w=X(b.x1-b.x0),h=Y(b.y1-b.y0);if(w<12||h<10){l.renderIssue="Área pequena demais";skipped++;continue;}const poly=b.contour.map(([a,b])=>[X(a),Y(b)]);const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();const rect=b.kind==='caixa provável';const pad=Math.max(2,h*.035);let layout=null;let bodyTop=y,bodyBottom=y+h;const center=x+w/2;const spans=[];for(let yy=Math.ceil(y);yy<y+h;yy++){let a=center,z=center;if(ctx.isPointInPath(path,center,yy)){while(a>x&&ctx.isPointInPath(path,a-1,yy))a--;while(z<x+w&&ctx.isPointInPath(path,z+1,yy))z++;}spans.push([yy,z-a]);}const wide=spans.filter(v=>v[1]>=w*.55);if(wide.length){bodyTop=wide[0][0];bodyBottom=wide[wide.length-1][0]+1;}const bodyH=bodyBottom-bodyTop;const raw=l.translation.trim();const text=$('letterUpper').checked?raw.toLocaleUpperCase('pt-BR'):raw;for(let size=Math.floor(Math.min(bodyH*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);size>=Math.max(5,c.width*.004);size--){ctx.font=letterFont(size,l);const lh=size*1.06;for(let n=1;n<=Math.floor((bodyH-2*pad)/lh);n++){const top=bodyTop+(bodyH-n*lh)/2;const widths=[];for(let j=0;j<n;j++){let width=w-2*pad;const yy=top+j*lh;for(const py of [yy,yy+lh/2,yy+lh]){let left=x+w/2,right=left;while(left>x+pad&&ctx.isPointInPath(path,left-1,py))left--;while(right<x+w-pad&&ctx.isPointInPath(path,right+1,py))right++;width=Math.min(width,2*Math.min(x+w/2-left,right-x-w/2)-2*pad);}widths.push(width);}if(widths.some(v=>v<=0))continue;const lines=balancedLines(ctx,text,widths);if(lines){layout={size,lh,top,lines};break;}}if(layout)break;}if(!layout&&l.coverageAdded&&b.adaptive)layout=adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,c.width);if(!layout){l.renderIssue="Texto não cabe na área segura";skipped++;continue;}const sample=ctx.getImageData(Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),Math.max(1,Math.min(c.width-Math.floor(x),Math.floor(w))),Math.max(1,Math.min(c.height-Math.floor(y),Math.floor(h)))).data;let r=0,g=0,bl=0,count=0;for(let i=0;i<sample.length;i+=4){if(Math.min(sample[i],sample[i+1],sample[i+2])>=190&&Math.max(sample[i],sample[i+1],sample[i+2])-Math.min(sample[i],sample[i+1],sample[i+2])<55){r+=sample[i];g+=sample[i+1];bl+=sample[i+2];count++;}}if(!count){l.renderIssue="Fundo claro não identificado";skipped++;continue;}if(b.kind==='irregular'&&count/(sample.length/4)<.40){l.renderIssue="Contorno irregular sem fundo seguro";skipped++;continue;}ctx.save();ctx.clip(path);ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;if(b.adaptive){const ix=Math.floor(x),iy=Math.floor(y),iw=Math.min(c.width-ix,Math.ceil(x+w)-ix),ih=Math.min(c.height-iy,Math.ceil(y+h)-iy);const pixels=ctx.getImageData(ix,iy,iw,ih).data;for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){const i=(j*iw+k)*4;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<225&&ctx.isPointInPath(path,ix+k+.5,iy+j+.5))ctx.fillRect(ix+k,iy+j,1,1);}}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#171717';ctx.font=letterFont(layout.size,l);ctx.textAlign='center';ctx.textBaseline='middle';layout.lines.forEach((line,i)=>ctx.fillText(line,layout.centers?.[i]??x+w/2,layout.top+(i+.5)*layout.lh));ctx.restore();done++;}return {done,skipped};}
+function letterFont(size,l){const style=$('letterFont').value;return (style==='auto'&&l?.italic||style==='classic')?`italic 500 ${size}px Arial, sans-serif`:style==='clean'?`500 ${size}px Arial, sans-serif`:`500 ${size}px "Comic Sans MS", "Chalkboard SE", Arial, sans-serif`;}
+function activeLines(d){return d?.lines.filter(l=>!l.ignored)||[];}
+function legacySplit(l){return l.coverageAdded&&l.bbox?.adaptive&&!l.spatialValidated;}
+function coverageArea(b){return Math.max(0,b.x1-b.x0)*Math.max(0,b.y1-b.y0)}
+function coverageOverlap(a,b){return Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0))}
+function coverageBox(v){if(!Array.isArray(v)||v.length!==4||!v.every(n=>Number.isFinite(n)&&n>=0&&n<=1000))return null;const [y0,x0,y1,x1]=v;return x1-x0>=8&&y1-y0>=8?{x0,y0,x1,y1}:null;}
+function coverageCandidates(box){const img=$('page'),c=document.createElement('canvas');const padX=Math.max(12,(box.x1-box.x0)*.12),padY=Math.max(12,(box.y1-box.y0)*.35);const x=Math.max(0,box.x0-padX),y=Math.max(0,box.y0-padY),w=Math.min(1000,box.x1+padX)-x,h=Math.min(1000,box.y1+padY)-y;const sw=w*img.naturalWidth/1000,sh=h*img.naturalHeight/1000,scale=Math.min(2,1600/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));try{c.getContext('2d').drawImage(img,x*img.naturalWidth/1000,y*img.naturalHeight/1000,sw,sh,0,0,c.width,c.height);return detect(c,true).map(q=>({...q,x0:x+q.x0*w/1000,x1:x+q.x1*w/1000,y0:y+q.y0*h/1000,y1:y+q.y1*h/1000,contour:q.contour.map(([a,b])=>[x+a*w/1000,y+b*h/1000])}));}finally{c.width=c.height=1;}}
+function splitInterior(b,parent,p){
+ const fail=m=>{p.diagnostic=m;return null;};
+ if(!parent?.contour)return fail('Região original sem contorno');
+ const img=$('page'),c=document.createElement('canvas');
+ const x=Math.max(b.x0,parent.x0),y=Math.max(b.y0,parent.y0),z=Math.min(b.x1,parent.x1),t=Math.min(b.y1,parent.y1);
+ if(z-x<8||t-y<8)return fail('Interseção insuficiente');
+ c.width=Math.max(1,Math.round((z-x)*img.naturalWidth/1000));c.height=Math.max(1,Math.round((t-y)*img.naturalHeight/1000));
+ try{const ctx=c.getContext('2d');ctx.drawImage(img,x*img.naturalWidth/1000,y*img.naturalHeight/1000,(z-x)*img.naturalWidth/1000,(t-y)*img.naturalHeight/1000,0,0,c.width,c.height);
+ const W=c.width,H=c.height,d=ctx.getImageData(0,0,W,H).data,path=new Path2D();parent.contour.forEach(([a,v],i)=>i?path.lineTo((a-x)/(z-x)*W,(v-y)/(t-y)*H):path.moveTo((a-x)/(z-x)*W,(v-y)/(t-y)*H));path.closePath();
+ const inside=(a,j)=>ctx.isPointInPath(path,a,j)&&ctx.isPointInPath(path,a-2,j)&&ctx.isPointInPath(path,a+2,j)&&ctx.isPointInPath(path,a,j-2)&&ctx.isPointInPath(path,a,j+2);
+ const rows=[];for(let j=2;j<H-2;j++){let ink=[];for(let k=2;k<W-2;k++){const i=(j*W+k)*4;if(inside(k,j)&&Math.max(d[i],d[i+1],d[i+2])<145)ink.push(k);}if(ink.length>=Math.max(2,W*.015))rows.push([j,ink[0],ink.at(-1)]);}
+ if(rows.length<3)return fail('Núcleo textual não localizado');
+ const lo=Math.min(...rows.map(r=>r[1])),hi=Math.max(...rows.map(r=>r[2])),top=rows[0][0],bottom=rows.at(-1)[0];
+ // Use a row-wise eroded interior, not a rectangle enclosing every glyph.
+ // Select the local interior span independently on each row; the text center may drift.
+ const mid=(lo+hi)/2, spans=[], inkRows=new Map(rows.map(r=>[r[0],r]));
+ for(let j=2;j<H-2;j++){
+   const candidates=[];let k=2;
+   while(k<W-2){if(!inside(k,j)){k++;continue;}const a=k;while(k<W-2&&inside(k,j))k++;if(k-a>=5)candidates.push([j,a,k-1]);}
+   const ink=inkRows.get(j), center=ink?(ink[1]+ink[2])/2:mid;
+   const valid=candidates.filter(r=>!ink||(r[1]<=ink[1]&&r[2]>=ink[2]));
+   valid.sort((a,b)=>Math.abs((a[1]+a[2])/2-center)-Math.abs((b[1]+b[2])/2-center));
+   if(valid.length)spans.push(valid[0]);
+ }
+ // Bridge only tiny gaps with a verified interior intersection, never across artwork.
+ const joined=[];for(const r of spans){const prev=joined.at(-1);if(prev&&r[0]-prev[0]>1&&r[0]-prev[0]<=3){const a=Math.max(prev[1],r[1]),v=Math.min(prev[2],r[2]);const bridge=[];for(let j=prev[0]+1;j<r[0];j++){if(v-a<4||!Array.from({length:v-a+1},(_,i)=>a+i).every(k=>inside(k,j)))break;bridge.push([j,a,v]);}if(bridge.length===r[0]-prev[0]-1)joined.push(...bridge);}joined.push(r);}
+ const runs=[];for(const r of joined){const last=runs.at(-1)?.at(-1);if(!last||r[0]!==last[0]+1||Math.min(r[2],last[2])-Math.max(r[1],last[1])<2)runs.push([]);runs.at(-1).push(r);}
+ const run=runs.find(r=>rows.every(([j,a,v])=>r.some(([yy,l,h])=>yy===j&&a>=l&&v<=h)));if(!run)return fail('Pixels textuais não cobertos por interior seguro');
+ let light=0,total=0;for(const [j,a,v] of run)for(let k=a;k<=v;k++){const i=(j*W+k)*4;total++;if(Math.min(d[i],d[i+1],d[i+2])>=185&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<55)light++;}
+ if(!total||light/total<.60)return fail('Fundo interno insuficiente: '+Math.round(100*light/Math.max(1,total))+'%');
+ if(rows.some(([j,a,v])=>!run.some(([r,l,h])=>r===j&&a>=l&&v<=h)))return fail('Núcleo ultrapassa interior delimitado');
+ const norm=(u,f)=>[x+u/W*(z-x),y+f/H*(t-y)];
+ const contour=run.flatMap(([j,a,v])=>[norm(a,j-.5),norm(a,j+.5)]).concat([...run].reverse().flatMap(([j,a,v])=>[norm(v,j+.5),norm(v,j-.5)]));
+ return {x0:Math.min(...contour.map(r=>r[0])),y0:contour[0][1],x1:Math.max(...contour.map(r=>r[0])),y1:run.at(-1)[0]/H*(t-y)+y+.5/H*(t-y),contour,kind:'irregular',adaptive:true};
+ }finally{c.width=c.height=1;}
+}
+function partitionParents(parent,group){
+ if(!parent?.contour)return null;
+ const boxes=group.map(q=>coverageBox(q.box));if(boxes.some(b=>!b))return null;
+ const seeds=boxes.map(b=>[(b.x0+b.x1)/2,(b.y0+b.y1)/2]);
+ const img=$('page'),sx=img.naturalWidth/1000,sy=img.naturalHeight/1000;
+ return seeds.map((a,i)=>{
+ let poly=parent.contour.map(v=>[...v]);
+ for(let j=0;j<seeds.length;j++){if(j===i)continue;const b=seeds[j],dx=(b[0]-a[0])*sx*sx,dy=(b[1]-a[1])*sy*sy,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+ const dist=Math.hypot((b[0]-a[0])*sx,(b[1]-a[1])*sy);if(dist<8)return null;
+ const gap=2*dist;const f=v=>dx*(v[0]-mx)+dy*(v[1]-my)+gap;
+ const out=[];for(let k=0;k<poly.length;k++){const u=poly[k],v=poly[(k+1)%poly.length],fu=f(u),fv=f(v);if(fu<=0)out.push(u);if((fu<=0)!==(fv<=0)){const t=fu/(fu-fv);out.push([u[0]+t*(v[0]-u[0]),u[1]+t*(v[1]-u[1])]);}}poly=out;if(poly.length<3)return null;
+ }
+ return {...parent,partitionFallback:true,contour:poly,x0:Math.min(...poly.map(v=>v[0])),x1:Math.max(...poly.map(v=>v[0])),y0:Math.min(...poly.map(v=>v[1])),y1:Math.max(...poly.map(v=>v[1]))};
+ });
+}
+function independentBalloonParents(parent,group){
+ const boxes=group.map(q=>coverageBox(q.box));if(boxes.some(b=>!b))return null;
+ const candidates=coverageCandidates(parent).filter(q=>q.kind!=='irregular');
+ const chosen=boxes.map(b=>{const ranked=candidates.map(q=>({q,v:coverageOverlap(q,b)/Math.max(1,coverageArea(q)+coverageArea(b)-coverageOverlap(q,b))})).sort((a,b)=>b.v-a.v);return ranked[0]?.v>=.35&&(!ranked[1]||ranked[0].v-ranked[1].v>=.12)?ranked[0].q:null;});
+ if(chosen.some(q=>!q)||new Set(chosen).size!==chosen.length)return null;
+ return chosen;
+}
+function smartCaptionCandidates(img,old,point,relaxed=false){
+ const c=document.createElement('canvas'),ow=old.x1-old.x0,oh=old.y1-old.y0;
+ const x=Math.max(0,old.x0-Math.max(25,ow*.25)),y=Math.max(0,old.y0-Math.max(20,oh*2)),rw=Math.min(1000,old.x1+Math.max(25,ow*.25))-x,rh=Math.min(1000,old.y1+Math.max(20,oh*2))-y;
+ const sw=rw*img.naturalWidth/1000,sh=rh*img.naturalHeight/1000,scale=Math.min(2,1800/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));const w=c.width,h=c.height,ctx=c.getContext('2d');
+ try{ctx.drawImage(img,x*img.naturalWidth/1000,y*img.naturalHeight/1000,sw,sh,0,0,w,h);const d=ctx.getImageData(0,0,w,h).data, X=a=>x+a/w*rw,Y=b=>y+b/h*rh,px=(point[0]-x)/rw*w,py=(point[1]-y)/rh*h,out=[];
+ const dark=(a,b)=>{const k=(b*w+a)*4;return Math.max(d[k],d[k+1],d[k+2])<(relaxed?175:145);};
+ const light=(a,b)=>{const k=(b*w+a)*4;return Math.min(d[k],d[k+1],d[k+2])>185&&Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])<55;};
+ const a0=Math.max(1,Math.floor((old.x0-x)/rw*w)),a1=Math.min(w-2,Math.ceil((old.x1-x)/rw*w)),b0=(old.y0-y)/rh*h,b1=(old.y1-y)/rh*h;
+ const lo=Math.round(a0+(a1-a0)*.12),hi=Math.round(a1-(a1-a0)*.12);if(hi-lo<12)return [];
+ const rows=[];for(let b=1;b<h-1;b++){let n=0;for(let a=lo;a<=hi;a++)if(dark(a,b))n++;if(n/(hi-lo+1)>(relaxed?.55:.72))rows.push(b);}
+ for(const t of rows)for(const bot of rows){if(bot-t<8||bot-t>Math.max(12,(b1-b0)*3)||t>py+3||bot<py-3)continue;
+ const sides=[];for(let a=1;a<w-1;a++){let n=0;for(let b=t;b<=bot;b++)if(dark(a,b))n++;if(n/(bot-t+1)>(relaxed?.65:.78))sides.push(a);}
+ for(const L of sides.filter(a=>a<=lo&&a<px))for(const R of sides.filter(a=>a>=hi&&a>px)){if(R-L<(bot-t)*2)continue;let edge=0;for(let a=L;a<=R;a++)if(dark(a,t)&&dark(a,bot))edge++;if(edge/(R-L+1)<(relaxed?.48:.72))continue;
+ const inset=Math.max(2,Math.round((bot-t)*.045)),l=L+inset,r=R-inset,u=t+inset,v=bot-inset;if(r<=l||v<=u)continue;let white=0,total=0;for(let b=u;b<=v;b+=2)for(let a=l;a<=r;a+=2){total++;if(light(a,b))white++;}if(white/total<(relaxed?.72:.60))continue;
+ const q={x0:X(l),x1:X(r),y0:Y(u),y1:Y(v),kind:'caixa provável',adaptive:true,contour:[[X(l),Y(u)],[X(r),Y(u)],[X(r),Y(v)],[X(l),Y(v)]]};const ov=coverageOverlap(q,old),score=ov/Math.max(1,coverageArea(q)+coverageArea(old)-ov);if(score<.15||ov/Math.max(1,coverageArea(old))<.4||coverageArea(q)>coverageArea(old)*3)continue;out.push({q,score});}}
+ return out.sort((a,b)=>b.score-a.score).slice(0,8);
+ }finally{c.width=c.height=1;}
+}
+function smartBalloonCandidates(img,old,point){
+ const c=document.createElement('canvas'),padX=Math.max(45,(old.x1-old.x0)*.85),padY=Math.max(45,(old.y1-old.y0)*1.6),x=Math.max(0,old.x0-padX),y=Math.max(0,old.y0-padY),rw=Math.min(1000,old.x1+padX)-x,rh=Math.min(1000,old.y1+padY)-y;
+ const sw=rw*img.naturalWidth/1000,sh=rh*img.naturalHeight/1000,scale=Math.min(2,900/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));const w=c.width,h=c.height,ctx=c.getContext('2d');ctx.drawImage(img,x*img.naturalWidth/1000,y*img.naturalHeight/1000,sw,sh,0,0,w,h);const pixels=ctx.getImageData(0,0,w,h).data;const out=[];
+ try{for(const threshold of [245,235,225,215,205,185,165]){const mask=new Uint8Array(w*h),queue=new Int32Array(w*h);for(let i=0;i<mask.length;i++){const k=i*4,a=pixels[k],b=pixels[k+1],z=pixels[k+2];mask[i]=Math.min(a,b,z)>=threshold&&Math.max(a,b,z)-Math.min(a,b,z)<48?1:0;}for(let i=0;i<mask.length;i++){if(!mask[i])continue;let head=0,tail=1,L=w,R=0,T=h,B=0;queue[0]=i;mask[i]=0;while(head<tail){const j=queue[head++],a=j%w,b=Math.floor(j/w);L=Math.min(L,a);R=Math.max(R,a);T=Math.min(T,b);B=Math.max(B,b);for(const n of [a?j-1:-1,a<w-1?j+1:-1,b?j-w:-1,b<h-1?j+w:-1])if(n>=0&&mask[n]){mask[n]=0;queue[tail++]=n;}}const bw=R-L+1,bh=B-T+1;if(L===0||T===0||R===w-1||B===h-1||bw<12||bh<8||tail/(bw*bh)<.30)continue;
+ const left=new Int32Array(bh).fill(w),right=new Int32Array(bh).fill(-1);for(let k=0;k<tail;k++){const j=queue[k],a=j%w,b=Math.floor(j/w)-T;left[b]=Math.min(left[b],a);right[b]=Math.max(right[b],a);}const rows=[];for(let b=0;b<bh;b++){if(right[b]-left[b]<4)continue;const a=left[b]+1,z=right[b]-1;let neutral=0;for(let k=a;k<=z;k++){const j=((T+b)*w+k)*4;if(Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2])<65)neutral++;}if(neutral/(z-a+1)<.94)continue;rows.push([b,a,z]);}const runs=[];for(const row of rows){const last=runs.at(-1);if(!last||row[0]!==last.at(-1)[0]+1)runs.push([row]);else last.push(row);}const body=runs.sort((a,b)=>b.reduce((n,r)=>n+r[2]-r[1],0)-a.reduce((n,r)=>n+r[2]-r[1],0))[0];if(!body||body.length<Math.max(8,bh*.35)||body.reduce((n,r)=>n+r[2]-r[1],0)<tail*.55)continue;rows.splice(0,rows.length,...body);
+ const X=a=>x+a/w*rw,Y=b=>y+b/h*rh;const contour=rows.map(([b,a])=>[X(a),Y(T+b)]).concat(rows.slice().reverse().map(([b,a,z])=>[X(z),Y(T+b)]));const q={x0:X(Math.min(...rows.map(r=>r[1]))),x1:X(Math.max(...rows.map(r=>r[2]))),y0:Y(T+rows[0][0]),y1:Y(T+rows.at(-1)[0]),contour,kind:'balão provável',adaptive:true};const overlap=coverageOverlap(q,old),score=overlap/Math.max(1,coverageArea(q)+coverageArea(old)-overlap);const py=(point[1]-y)/rh*h-T,px=(point[0]-x)/rw*w;const near=rows.some(([b,a,z])=>Math.abs(b-py)<=Math.max(5,bh*.18)&&px>=a-bw*.12&&px<=z+bw*.12);if(!near||score<.12||overlap/Math.max(1,coverageArea(old))<.35||coverageArea(q)>coverageArea(old)*4)continue;out.push({q,score});}}
+ return out.sort((a,b)=>b.score-a.score);
+ }finally{c.width=c.height=1;}
+}
+function auditSmartCandidate(b){
+ const img=$('page'),w=b.x1-b.x0,h=b.y1-b.y0,center=[b.x0+w/2,b.y0+h/2];
+ const ratio=w*img.naturalWidth/Math.max(1,h*img.naturalHeight);
+ const candidates=[];const add=vs=>candidates.push(...vs.filter(v=>v.score>=.55));
+ add(smartBalloonCandidates(img,b,center));if(ratio>=2)add(smartCaptionCandidates(img,b,center));
+ if(!candidates.length){for(const f of [.30,.70])add(smartBalloonCandidates(img,b,[center[0],b.y0+h*f]));if(ratio>=2)add(smartCaptionCandidates(img,b,center,true));}
+ candidates.sort((a,b)=>b.score-a.score);const best=candidates[0];if(!best)return null;
+ if(candidates.some(v=>best.score-v.score<.12&&coverageOverlap(v.q,best.q)/Math.max(1,coverageArea(v.q)+coverageArea(best.q)-coverageOverlap(v.q,best.q))<.80))return null;
+ return best.q;
+}
+function proposalLine(p,manual=false,parent=null){delete p.diagnostic;const b=coverageBox(p.box);if(!b||(!manual&&!p.certain)||!p.original?.trim()||!p.translation?.trim()){p.diagnostic='Proposta incompleta ou não confirmada pela IA';return null;}const matches=(p.kind==='split'?[]:coverageCandidates(b)).map(q=>({q,score:coverageOverlap(q,b)/Math.max(1,coverageArea(q)+coverageArea(b)-coverageOverlap(q,b))})).filter(v=>v.q.kind!=='irregular'&&v.score>=(manual?.38:.55)).sort((a,b)=>b.score-a.score);let candidate=p.kind==='split'?splitInterior(parent.partitionFallback?b:parent,parent,p):(!matches.length||matches[1]&&matches[0].score-matches[1].score<.12?null:matches[0].q);if(!candidate&&p.kind==='missing'&&p.certain){try{candidate=auditSmartCandidate(b);}catch{}}if(!candidate){p.diagnostic ||= 'Contorno seguro não localizado';return null;}const l={text:p.original.trim(),translation:p.translation.trim(),confidence:74,qualityReview:'confirmed',italic:!!p.italic,bbox:candidate,coverageAdded:true,spatialValidated:true};const c=document.createElement('canvas');try{renderTranslation($('page'),{lines:[l]},c);if(l.renderIssue){p.diagnostic=l.renderIssue;return null;}return l;}finally{c.width=c.height=1;}}
+function splitApprovedLine(p){return {text:p.original.trim(),translation:p.translation.trim(),confidence:74,qualityReview:'confirmed',italic:!!p.italic,bbox:structuredClone(p.approvedBox),coverageAdded:true,spatialValidated:true};}
+function proposalTarget(d,p){if(p.targetKey){const matches=d.lines.filter(l=>coverageKey(l)===p.targetKey);return matches.length===1?matches[0]:null;}return d.lines[p.id-1];}
+function coverageKey(l){return JSON.stringify([l.text,l.bbox.x0,l.bbox.y0,l.bbox.x1,l.bbox.y1]);}
+function maskOverlap(a,b){
+ if(!coverageOverlap(a,b))return 0;
+ if(!a.contour||!b.contour)return coverageOverlap(a,b)/Math.max(1,Math.min(coverageArea(a),coverageArea(b)));
+ const c=document.createElement('canvas');c.width=c.height=1000;
+ try{const ctx=c.getContext('2d',{willReadFrequently:true});const raster=q=>{ctx.clearRect(0,0,1000,1000);const path=new Path2D();q.contour.forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));path.closePath();ctx.fill(path);return ctx.getImageData(0,0,1000,1000).data;};const A=raster(a),B=raster(b);let na=0,nb=0,n=0;for(let i=3;i<A.length;i+=4){const x=A[i]>=128,y=B[i]>=128;na+=x;nb+=y;n+=x&&y;}return n/Math.max(1,Math.min(na,nb));}finally{c.width=c.height=1;}
+}
+function coverageResolve(d,p,manual=false){const ps=d.coverage.proposals,old=p.kind==='missing'?null:proposalTarget(d,p);let group=p.kind==='split'?ps.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey):[p];if(p.kind==='nontext'){if(!manual||!old||old.ignored)return 0;old.ignored={reason:'sem conteúdo textual (revisão manual)'};}else{if(p.kind==='split'&&(!old||old.ignored||group.length<2)){p.diagnostic='Região original não localizada ou grupo incompleto';return 0;}if(p.kind==='split'&&!old.renderIssue){const test=document.createElement('canvas');try{renderTranslation($('page'),{lines:[old]},test);}finally{test.width=test.height=1;}if(!old.renderIssue){p.diagnostic='Região composta: confirme separadamente os contornos de todos os balões';return 0;}}const partitions=p.kind==='split'?(independentBalloonParents(old.bbox,group)||partitionParents(old.bbox,group)):null;if(p.kind==='split'&&(!partitions||partitions.some(v=>!v))){for(const q of group)q.diagnostic='Sementes insuficientes para separar balões';return 0;}const ls=group.map((q,i)=>proposalLine(q,manual,partitions?partitions[i]:old?.bbox));if(ls.some(l=>!l)){for(const q of group)if(!q.diagnostic)q.diagnostic='Aguardando validação dos demais balões';return 0;}const fail=msg=>{for(const q of group)q.diagnostic=msg;return 0;};for(let j=0;j<ls.length;j++){const l=ls[j];for(const q of d.lines){if(q===old||q.ignored)continue;const ratio=maskOverlap(q.bbox,l.bbox);if(ratio>(p.kind==='missing'?.02:.15))return fail(`Balão ${j+1}: conflito com região ${d.lines.indexOf(q)+1} (${Math.round(ratio*100)}% da máscara)`);}for(let k=0;k<j;k++){const ratio=maskOverlap(ls[k].bbox,l.bbox);if(ratio>.02)return fail(`Balões ${k+1} e ${j+1}: máscaras sobrepostas (${(ratio*100).toFixed(1)}%)`);}if(p.kind==='split'&&coverageOverlap(l.bbox,old.bbox)/Math.max(1,coverageArea(l.bbox))<.45)return fail(`Balão ${j+1}: fora da região original`);}d.lines=d.lines.filter(l=>p.kind!=='split'||l!==old).concat(ls);d.coverage.added=(d.coverage.added||0)+ls.length;}d.coverage.proposals=ps.filter(q=>!group.includes(q));d.coverage.open=d.coverage.proposals.length;return group.length;}
+function autoText(s){return String(s||'').normalize('NFKD').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
+function autoSimilarity(a,b){if(!a||!b)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));prev=row;}return 1-prev[b.length]/Math.max(a.length,b.length);}
+function autoDuplicate(d,p){const b=coverageBox(p.box),t=autoText(p.original);return p.kind==='missing'&&p.certain&&b&&t.length>=2&&d.lines.some(l=>!l.ignored&&!l.renderIssue&&l.translation?.trim()&&l.bbox.contour&&autoText(l.text)===t&&coverageOverlap(b,l.bbox)/Math.max(1,Math.min(coverageArea(b),coverageArea(l.bbox)))>=.85);}
+function autoNontext(d,p){const l=proposalTarget(d,p);return p.kind==='nontext'&&p.certain&&l&&!l.ignored&&!l.translation?.trim()&&!l.spatialValidated&&l.confidence<50&&!autoText(p.original)&&autoText(l.text).length<=1;}
+function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals.filter(q=>q.kind==='split'&&q.targetKey===p.targetKey);const fail=msg=>{for(const q of group)q.diagnostic=msg;return 0;};if(!old)return fail('Região original não localizada');if(old.ignored||old.spatialValidated)return fail('Região original protegida');if(group.length<2)return fail('Grupo incompleto');if(group.some(q=>q.approvedBox))return fail('Grupo com aprovação manual parcial');if(group.some(q=>!q.certain||!autoText(q.original)||!q.translation?.trim()))return fail('Grupo sem confirmação ou texto completo');
+ const joined=autoText(group.map(q=>q.original).join('')),reverse=autoText([...group].reverse().map(q=>q.original).join('')),original=autoText(old.text);if(Math.max(autoSimilarity(original,joined),autoSimilarity(original,reverse))<(original.length>=30?.94:1))return fail('Transcrição composta diverge do OCR original');
+ const ls=group.map(q=>{const b=coverageBox(q.box);if(!b)return null;const candidate=auditSmartCandidate(b);if(!candidate||!candidate.contour||coverageOverlap(candidate,b)/Math.max(1,coverageArea(candidate)+coverageArea(b)-coverageOverlap(candidate,b))<.65)return null;return splitApprovedLine({...q,approvedBox:candidate});});if(ls.some(l=>!l))return fail('Contorno individual não localizado com segurança');
+ const others=d.lines.filter(l=>l!==old);for(let i=0;i<ls.length;i++){const b=ls[i].bbox;if(coverageOverlap(b,old.bbox)/Math.max(1,coverageArea(b))<.85)return fail('Máscara fora da região original');if(others.some(l=>!l.ignored&&maskOverlap(l.bbox,b)>.02))return fail('Conflito com região existente');if(ls.slice(0,i).some(l=>maskOverlap(l.bbox,b)>.02))return fail('Conflito entre balões compostos');}
+ const c=document.createElement('canvas');try{renderTranslation($('page'),{...d,lines:[...others.map(l=>structuredClone(l)),...ls]},c);if(ls.some(l=>l.renderIssue))return fail('Renderização: '+ls.filter(l=>l.renderIssue).map(l=>l.renderIssue).join('; '));}finally{c.width=c.height=1;}
+ d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
+}
+self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
