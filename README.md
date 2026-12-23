@@ -109,3 +109,6 @@ Revisão assistida em destaque, ações claras, ferramentas de cobertura recolhi
 
 ## 0.9.26
 Experimental touch-based contour selection, automatic preview and expanded precision editor. Manual fallback retained.
+
+## 0.9.27
+Adaptive local balloon selection: multiple brightness thresholds, row contour, tolerant touch and automatic preview. Existing persistence unchanged. Manual fallback retained.
