@@ -1,3 +1,17 @@
+# BabelInk 0.9.45 — Split Engine Optimization
+
+A revisão automática avalia cada grupo de separação uma vez por página e execução. O TXT mantém uma linha por fala e informa a etapa em caso de tempo limite. A pausa interrompe o Worker e mantém as propostas pendentes.
+
+A busca de caixas reutiliza contagens de pixels, descarta pares de bordas com pontuação insuficiente e guarda os oito melhores resultados. Uma busca excessivamente ambígua é interrompida sem aplicar contornos parciais. O encaixe de texto usa busca binária em contornos com laterais ordenadas. A revisão testa os novos balões e mantém a validação final da página no Worker. O limite permanece em 30 segundos por operação. O formato dos backups permanece igual.
+
+## Teste no Safari
+
+1. Guarde o backup JSON e confirme a versão no rodapé.
+2. Informe 22 em Página de teste e toque em Resolver pendências automaticamente.
+3. Confira o TXT e a prévia das falas. Se o grupo continuar pendente, observe o motivo antes de repetir. Para testar a pausa, interrompa durante a análise e verifique se a interface volta a aceitar comandos.
+
+## Histórico
+
 # BabelInk 0.9.14 — Adaptive Balloon Text Fitting
 
 Máscaras de divisão limitadas à interseção da proposta e do contorno original; validação de fundo e renderização antes de substituir o grupo. Teste no Safari ainda necessário.
