@@ -165,3 +165,6 @@ Read-only comparison of current page geometry, restored checkpoint, renderer inp
 
 ## 0.9.39
 Revisão manual de balões compostos em duas etapas: contornos individuais persistidos, substituição conjunta após validação de todos os membros. A máscara original permanece até a conclusão.
+
+## 0.9.40
+Revisão automática local das propostas existentes, sem repetir a auditoria Gemini. Duplicatas exigem texto idêntico e forte sobreposição; regiões compostas exigem correspondência integral do texto, contornos independentes e renderização válida. Falsos positivos só são descartados em condições extremamente restritas. Casos ambíguos permanecem para revisão manual. Máscaras aprovadas não são substituídas pelo separador automático. Teste em Safari e exportação ainda necessários.
