@@ -1,3 +1,15 @@
+# BabelInk 0.9.50 — Revisão de ruídos por recorte
+
+Antes de atualizar, salve o backup JSON do progresso. Mantenha o mesmo endereço do aplicativo e abra o mesmo arquivo do quadrinho. Confirme a recuperação se solicitado.
+
+Em Seu progresso, abra **Revisar ruídos por recorte**. Deixe Página de teste em branco para revisar o livro ou informe uma página específica. O contorno azul mostra a região inteira do OCR. O trecho sinalizado pode corresponder a apenas parte da região.
+
+Compare a imagem com o OCR e a tradução. Se o alerta de ausência de texto for indevido, marque o grupo para descarte. Se houver ruído real ou dúvida, avance sem marcar e use a revisão da página para corrigir o conteúdo. Quando vários alertas se referem à mesma região, o descarte abrange o grupo inteiro. Para rejeitar apenas uma proposta, use a revisão individual da página.
+
+Confira os grupos marcados com ✓ na lista. Salvar seleção pede confirmação e atualiza a triagem. Fechar sem salvar abandona as marcações. A revisão não chama o Gemini, não corrige texto e não apaga falas, traduções ou propostas de separação. Regiões sem recorte válido ficam pendentes.
+
+## Histórico
+
 # BabelInk 0.9.49 — Balões diagonais e limpeza de alertas
 
 Salve um backup JSON antes de aplicar mudanças. Os novos comandos funcionam localmente, sem chamadas à IA.
