@@ -332,7 +332,7 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
-self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='inspectSplits'){self.postMessage(inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
 
 // Project the dark pixels inside an existing OCR contour onto slanted axes.
 // Accept a gap only when both the text and the envelope shift sideways.
@@ -439,4 +439,70 @@ async function diagonalReview(data,operation){
   const shot=async source=>{ctx.drawImage(source,x,y,w,h,0,0,crop.width,crop.height);return crop.convertToBlob({type:'image/png'});};
   return {before:await shot(page),after:await shot(drawn)};
  }finally{crop.width=crop.height=drawn.width=drawn.height=1;}
+}
+
+
+// Evaluate the existing contour, without changing the user's OCR or lettering.
+function splitEvidence(lines,slot){
+ const line=lines[slot],b=line.bbox,poly=b?.contour;
+ const uncertain=reason=>({reason,single:false});
+ if(!poly||poly.length<8||poly.length>4096)return uncertain('Contorno insuficiente');
+ if(diagonalBlocks(page,b))return uncertain('Dois blocos diagonais possíveis');
+ const W=(b.x1-b.x0)*page.width/1000,H=(b.y1-b.y0)*page.height/1000;
+ if(W<64||H<32||W/H<.6||W/H>7)return uncertain('Formato ou resolução inconclusivos');
+ const scale=Math.min(2,480/Math.max(W,H)),w=Math.round(W*scale),h=Math.round(H*scale);
+ const c=new OffscreenCanvas(w,h);
+ try{
+  const g=c.getContext('2d',{willReadFrequently:true}),path=new Path2D();
+  poly.forEach(([x,y],n)=>path[n?'lineTo':'moveTo']((x-b.x0)*w/(b.x1-b.x0),(y-b.y0)*h/(b.y1-b.y0)));
+  path.closePath();g.fill(path);
+  const mask=g.getImageData(0,0,w,h).data;
+  g.clearRect(0,0,w,h);
+  g.drawImage(page,b.x0*page.width/1000,b.y0*page.height/1000,W,H,0,0,w,h);
+  const pix=g.getImageData(0,0,w,h).data;
+  const rows=new Uint32Array(h),cols=new Uint32Array(w),inkY=new Uint32Array(h),inkX=new Uint32Array(w);
+  let count=0,ink=0,bright=0;
+  const pad=Math.max(2,Math.round(Math.min(w,h)*.04));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const k=4*(y*w+x);
+   if(mask[k+3]<180)continue;
+   rows[y]++;cols[x]++;
+   if(x<pad||y<pad||x>=w-pad||y>=h-pad||mask[k+3-4*pad]<180||mask[k+3+4*pad]<180||mask[k+3-4*pad*w]<180||mask[k+3+4*pad*w]<180)continue;
+   count++;
+   if(Math.min(pix[k],pix[k+1],pix[k+2])>185)bright++;
+   if(Math.max(pix[k],pix[k+1],pix[k+2])<145){ink++;inkY[y]++;inkX[x]++;}
+  }
+  // A narrow neck between wide sections can indicate a joined balloon.
+  function neck(a){
+   const n=a.length,peak=Math.max(...a);let left=0;
+   const right=new Uint32Array(n);
+   for(let j=n-2;j>=0;j--)right[j]=Math.max(right[j+1],a[j+1]);
+   for(let j=0;j<n;j++){
+    const side=Math.min(left,right[j]);
+    if(side>peak*.44&&a[j]<side*.70)return true;
+    left=Math.max(left,a[j]);
+   }
+   return false;
+  }
+  function gap(a,ratio){
+   let seen=0,blank=0;
+   for(const v of a){
+    seen+=v;
+    blank=v>0?0:blank+1;
+    if(blank>a.length*ratio&&seen>ink*.19&&seen<ink*.81)return true;
+   }
+   return false;
+  }
+  if(neck(rows)||neck(cols))return uncertain('Possível ligação entre balões');
+  if(count<600||ink<45||ink/count<.013||ink/count>.32||bright/count<.62)return uncertain('Contraste ou quantidade de texto inconclusivos');
+  if(gap(inkY,.17)||gap(inkX,.21))return uncertain('Faixa vazia entre blocos de texto');
+  if(lines.some((l,j)=>j!==slot&&!l.ignored&&l.bbox&&maskOverlap(l.bbox,b)>.02))return uncertain('Conflito com outra região');
+  return {single:true,reason:'Contorno contínuo e texto sem divisão evidente'};
+ }finally{c.width=c.height=1;}
+}
+function inspectSplits({lines,slots}){
+ return {checks:slots.map(slot=>{
+  try{return splitEvidence(lines,slot);}
+  catch{return {single:false,reason:'Não foi possível medir o contorno'};}
+ })};
 }

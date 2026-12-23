@@ -1,3 +1,28 @@
+# BabelInk 0.9.52 — Separação de balões em lote
+
+Antes de atualizar, salve um backup JSON do progresso. Publique os sete arquivos na raiz do mesmo site. Reabra o mesmo quadrinho e confira a recuperação.
+
+## Primeiro uso
+
+Em Seu progresso, deixe Página de teste vazia e toque em Analisar separações em lote. Para limitar a uma página, informe o número dela. A análise usa as propostas da auditoria já salva e as imagens do quadrinho aberto. Não refaz a tradução nem chama o Gemini.
+
+O seletor reúne todas as propostas de separação ligadas à mesma região. O número entre parênteses indica quantas propostas pertencem a ela. As sugestões vêm primeiro e já aparecem com ✓. O azul delimita a região atual. A área central mostra a tradução, o OCR e os trechos propostos.
+
+- O aplicativo sugere manter inteiro quando há uma única proposta confirmada pela auditoria, forte correspondência textual e espacial e um contorno sem sinais claros de divisão ou conflito.
+- Desmarque sugestões duvidosas. Desmarcar todos permite recomeçar sem seleção. Selecionar sugestões restaura a seleção sugerida.
+- Se o recorte mostrar um só balão, também é possível marcar manualmente Manter balão inteiro. Confirme que a tradução cobre a fala completa. Se houver falas distintas, deixe o grupo sem marcação. A revisão de balões diagonais e o teste de separação continuam disponíveis.
+- Vínculos ambíguos, áreas protegidas e outras condições de risco bloqueiam a decisão neste painel.
+
+Salvar informa quantas regiões e propostas serão afetadas. Só as propostas de separação selecionadas são retiradas da fila. Texto, tradução, geometria, arte e demais propostas são mantidos. Fechar sem salvar não altera o projeto. Para recuperar propostas removidas, guarde o backup anterior.
+
+## Relatório e limites
+
+Após a análise, feche o painel ou confirme a seleção e abra Relatório da revisão automática. Baixar relatório TXT gera um resumo local dos grupos, dos motivos e das pendências por página, sem transcrever os diálogos. Antes da gravação, o relatório registra as sugestões iniciais. Depois de salvar, registra as decisões confirmadas. Outra análise substitui esse relatório.
+
+O algoritmo procura estreitamentos do contorno, espaços entre blocos, deslocamentos diagonais e conflitos. Estilos incomuns podem resultar em falsos positivos ou omissões. A decisão de manter inteiro não cria novos balões e não corrige máscaras ou texto. A contagem geral também inclui problemas de tradução, cobertura e posicionamento.
+
+## Histórico
+
 # BabelInk 0.9.51 — Revisão por região
 
 Salve o progresso em JSON antes da atualização. Publique os sete arquivos na raiz do mesmo site. Reabra o mesmo quadrinho e confira os totais. As novas ações são locais.
