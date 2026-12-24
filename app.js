@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);let pages=[],index=0,url=null,job=0;cons
 function clear(){$('reviewCenter').hidden=true;clearExport();$('exportStatus').textContent='';$('exportProgress').value=0;preferTranslated=false;saveBatch();bookKey=null;restoreBlocked=false;historyRuns=[];activeRun=null;renderHistory();batchStates.clear();resetOCR(true);job++;if(url)URL.revokeObjectURL(url);url=null;pages=[];$('page').removeAttribute('src');$('reader').hidden=true;$('batch').hidden=true;$('importPanel').hidden=false;$('intro').hidden=false;$('ocr').hidden=true;$('file').value='';}
 async function show(i,signal){if(!restoringBook&&!autoRunning&&(ocrCache.size||selections.size||batchStates.size))saveBatch();if(!pages.length)return;resetOCR(false);index=Math.max(0,Math.min(i,pages.length-1));const token=++job;const entry=pages[index];$('analyze').disabled=true;$('count').textContent=`${index+1} / ${pages.length}`;$('seek').value=index+1;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;try{const blob=await entry.get();if(token!==job||signal?.aborted)return;if(autoRunning)autoPageBlob=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('page').src=url;await $('page').decode();if(token!==job||signal?.aborted)return;$('ocr').hidden=false;$('intro').hidden=true;$('analyze').disabled=false;if(!autoRunning)renderOCR();if(preferTranslated&&!batchRunning&&!exportRunning&&!$('translatedView').disabled){try{previewTranslation()}catch{hideTranslated()}}$('status').textContent='Quadrinho aberto · '+pages.length+' páginas';}catch(e){if(token===job)$('status').textContent='Falha ao ler página: '+e.message;}}
 $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;clear();const token=job;$('status').textContent='Abrindo '+file.name+'…';try{let entries=[];const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());if(sig[0]===80&&sig[1]===75&&((sig[2]===3&&sig[3]===4)||(sig[2]===5&&sig[3]===6)||(sig[2]===7&&sig[3]===8))){const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=await JSZip.loadAsync(file);entries=Object.values(zip.files).filter(e=>!e.dir&&isImage(e.name)).map(e=>({name:e.name,get:()=>e.async('blob')}));}else if(sig[0]===82&&sig[1]===97&&sig[2]===114&&sig[3]===33&&sig[4]===26&&sig[5]===7){const mod=await import('https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/+esm');const Archive=mod.Archive||mod.default?.Archive||mod.default;Archive.init({workerUrl:'https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/dist/worker-bundle.js'});const archive=await Archive.open(file);const tree=await archive.extractFiles();function walk(obj,path=''){for(const [name,value] of Object.entries(obj)){const full=path+name;if(value instanceof Blob){if(isImage(full))entries.push({name:full,get:async()=>value});}else if(value&&typeof value==='object')walk(value,full+'/');}}walk(tree);}else throw Error('Selecione um CBZ ou CBR válido (ZIP ou RAR).');if(token!==job)return;pages=entries.sort((a,b)=>collator.compare(a.name,b.name));if(!pages.length)throw Error('Nenhuma imagem compatível encontrada.');$('name').textContent=file.name;$('seek').max=pages.length;$('reader').hidden=false;$('importPanel').hidden=true;$('intro').hidden=true;$('ocr').hidden=false;bookKey=await fingerprint(file);if(token!==job)return;$('pageQueue').open=$('reviewTools').open=false;$('autoOnly').value='';readingLabel();restoringBook=true;await restoreBatch();if(token!==job)return;$('batch').hidden=false;$('reviewCenter').hidden=false;$('batchEnd').value=pages.length;$('batchStart').value=1;try{await show(0);}finally{restoringBook=false;}}catch(e){if(token===job)$('status').textContent='Não foi possível abrir: '+e.message+'\nPara CBR, tente converter para CBZ caso o leitor RAR experimental falhe.';}};
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.66',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.67',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 
 
 const ocrCache=new Map(), selections=new Map();let selected=-1,maskMode=false,ocrRun=0,activeWorker=null,marking=false,start=null,preview=null;
@@ -253,8 +253,46 @@ async function fingerprint(file){const n=65536;const a=await file.slice(0,n).arr
 function decodeProgress(raw){const d=JSON.parse(raw);if(!d||!Array.isArray(d.ocr))throw Error('Formato de progresso inválido');const ocr=new Map(),bad=[];for(const entry of d.ocr){if(!Array.isArray(entry)||entry.length<2){bad.push('?');continue;}const [key,v]=entry,i=Number(key);if(key===null||key===''||!Number.isInteger(i)||i<0||i>=pages.length||!v||!Array.isArray(v.lines)){bad.push(String(key));continue;}ocr.set(i,v);}const pairs=x=>new Map((Array.isArray(x)?x:[]).filter(e=>Array.isArray(e)&&e.length>=2&&Number.isInteger(Number(e[0]))).map(([k,v])=>[Number(k),v]));return {ocr,bad,selections:pairs(d.selections),states:pairs(d.states),history:Array.isArray(d.history)?d.history.filter(r=>r&&Array.isArray(r.done)&&Array.isArray(r.targets)):[]};}
 // Independent durable checkpoints; never overwrite a richer saved state with a partial restore.
 let recoveryMessage='', recoveryWrite=Promise.resolve();
-function progressDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('babelink-progress',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-async function durable(key,value){const db=await progressDB();try{return await new Promise((resolve,reject)=>{const t=db.transaction('projects',value===undefined?'readonly':'readwrite'),store=t.objectStore('projects'),r=value===undefined?store.get(key):store.put(value,key);t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}finally{db.close();}}
+function progressDB(){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open('babelink-progress',1);
+  let expired=false;
+  const timer=setTimeout(()=>{expired=true;reject(new DOMException('Tempo de abertura do IndexedDB excedido','TimeoutError'));},6000);
+  r.onupgradeneeded=()=>r.result.createObjectStore('projects');
+  r.onsuccess=()=>{clearTimeout(timer);if(expired)r.result.close();else resolve(r.result);};
+  r.onerror=()=>{clearTimeout(timer);reject(r.error||new DOMException('Falha ao abrir o IndexedDB','UnknownError'));};
+ });
+}
+async function durable(key,value){
+ const reading=value===undefined;
+ for(let attempt=0;;attempt++){
+  let db;
+  try{
+   db=await progressDB();
+   return await new Promise((resolve,reject)=>{
+    const t=db.transaction('projects',reading?'readonly':'readwrite');
+    const store=t.objectStore('projects'),r=reading?store.get(key):store.put(value,key);
+    let cause;
+    const timer=reading?setTimeout(()=>{
+     cause=new DOMException('Tempo de leitura excedido','TimeoutError');
+     try{t.abort();}catch{}
+     reject(cause);
+    },6000):null;
+    t.onerror=e=>{cause ||= e.target?.error||t.error;};
+    t.onabort=()=>{
+     clearTimeout(timer);
+     reject(cause||t.error||new DOMException('Transação interrompida sem detalhe do navegador','AbortError'));
+    };
+    t.oncomplete=()=>{clearTimeout(timer);resolve(r.result);};
+   });
+  }catch(e){
+   const err=e||new DOMException('Operação interrompida sem detalhe do navegador','UnknownError');
+   if(!reading||attempt>=2||!['AbortError','UnknownError','InvalidStateError','TimeoutError'].includes(err.name))
+    throw reading?Error('IndexedDB · '+(err.name||'Erro')+' · '+(err.message||String(err))+' · tentativas de leitura '+(attempt+1)):err;
+  }finally{db?.close();}
+  await new Promise(resolve=>setTimeout(resolve,attempt?500:150));
+ }
+}
 let lastProgressStamp=0;
 function serializeProgress(){lastProgressStamp=Math.max(Date.now(),lastProgressStamp+1);return JSON.stringify({ocr:[...ocrCache],selections:[...selections],states:[...batchStates],history:historyRuns,confirmed:true,savedAt:lastProgressStamp});}
 // Read-only geometry diagnostics; no changes to checkpoint selection or masks.
@@ -265,7 +303,7 @@ async function geometryReport(){const key=bookKey,i=index;if(!key)return;const o
 $('geometryRefresh').onclick=geometryReport;
 $('geometryDownload').onclick=async()=>{await geometryReport();const blob=new Blob([$('geometryReport').textContent],{type:'text/plain'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-geometria-pagina-'+(index+1)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
 function progressScore(d){return [...d.ocr.values()].reduce((n,v)=>n+(v.preservePage?1:0)+v.lines.filter(l=>l?.translation?.trim()).length,0);}
-function recoveryNotice(t){if(restoreBlocked){$('confirmRecovery').hidden=false;$('recoveryPanel').open=true;}recoveryMessage=t;$('storageStatus').textContent=t;$('recoveryStatus').textContent=t;}
+function recoveryNotice(t){$('retryRead67').hidden=!restoreBlocked;if(restoreBlocked){$('confirmRecovery').hidden=false;$('recoveryPanel').open=true;}recoveryMessage=t;$('storageStatus').textContent=t;$('recoveryStatus').textContent=t;}
 let recoveryFloor=null;
 function metrics(d){return {pages:d.ocr.size,score:progressScore(d)};}
 function weaker(a,b){return a.pages<b.pages||a.score<b.score;}
@@ -305,7 +343,7 @@ async function commit65(key,raw,valid){
   });
  }finally{db.close();}
 }
-function saveBatch(confirming=false){if(!bookKey||(restoreBlocked&&confirming!==true)||restoringBook)return Promise.resolve(false);const key=bookKey,raw=serializeProgress(),m=metrics(decodeProgress(raw));if(recoveryFloor&&weaker(m,recoveryFloor)){restoreBlocked=true;recoveryNotice('Gravação bloqueada: progresso inferior ao checkpoint protegido.');return Promise.resolve(false);}recoveryWrite=recoveryWrite.catch(()=>{}).then(async()=>{const all=await checkpoints(key),valid=chooseCheckpoint(all.filter(c=>!c.error));if(all.some(c=>c.error)||valid.some(c=>weaker(m,c.m))){if(bookKey===key){restoreBlocked=true;describeCandidates(all);const failed=all.find(c=>c.error),better=valid.find(c=>weaker(m,c.m));
+function saveBatch(confirming=false){if(!bookKey||(restoreBlocked&&confirming!==true)||restoringBook)return Promise.resolve(false);const key=bookKey,raw=serializeProgress(),m=metrics(decodeProgress(raw));if(recoveryFloor&&weaker(m,recoveryFloor)){restoreBlocked=true;recoveryNotice('Gravação bloqueada: progresso inferior ao checkpoint protegido.');return Promise.resolve(false);}recoveryWrite=recoveryWrite.catch(()=>{}).then(async()=>{if(bookKey===key&&restoreBlocked&&confirming!==true)return false;const all=await checkpoints(key),valid=chooseCheckpoint(all.filter(c=>!c.error));if(all.some(c=>c.error)||valid.some(c=>weaker(m,c.m))){if(bookKey===key){restoreBlocked=true;describeCandidates(all);const failed=all.find(c=>c.error),better=valid.find(c=>weaker(m,c.m));
  recoveryNotice(failed?'Falha ao ler '+failed.source+' · '+failed.error:
  'A cópia '+better.source+' tem '+better.m.pages+' páginas e '+better.m.score+' registros. A atual tem '+m.pages+' páginas e '+m.score+' registros. Gravação bloqueada para preservar a cópia.');}return false;}try{
  for(let attempt=0;;attempt++){
@@ -322,8 +360,34 @@ function saveBatch(confirming=false){if(!bookKey||(restoreBlocked&&confirming!==
  if(bookKey===key)restoreBlocked=false;
  }
  if(bookKey===key&&!restoreBlocked){recoveryFloor=m;$('confirmRecovery').hidden=true;describeCandidates([{source:'local',m,date:JSON.parse(raw).savedAt}, {source:'independente',m,date:JSON.parse(raw).savedAt},...(!localOK?[{source:'local',error:'gravação indisponível'}]:[]),...(valid.length?[{...valid[0],source:'reserva'}]:[])].filter(c=>localOK||c.source!=='local'||c.error));recoveryNotice('Progresso salvo em armazenamento independente'+(localOK?' e local.':'. Cópia local indisponível.')+(mirrorOK?'':' Proteção local indisponível.'));}return true;}catch(e){if(bookKey===key){restoreBlocked=true;recoveryNotice('Falha ao salvar · '+(e?.name||'Erro')+' · '+(e?.message||'gravação interrompida'));}return false;}});return recoveryWrite;}
-async function restoreBatch(){restoreBlocked=true;recoveryFloor=null;const key=bookKey;await recoveryWrite;const all=await checkpoints(key);if(bookKey!==key)return;describeCandidates(all);const valid=chooseCheckpoint(all.filter(c=>!c.error));if(valid.length){const {d,source,m,raw}=valid[0];recoveryFloor=m;lastProgressStamp=Math.max(lastProgressStamp,...valid.map(c=>c.date));geometryRestore={source,rows:new Map([...d.ocr].map(([i,v])=>[i,geometryRows(v)]))};geometryRender.clear();ocrCache.clear();selections.clear();for(const [i,v] of d.ocr)ocrCache.set(i,v);for(const [i,v] of d.selections)selections.set(i,v);batchStates=d.states;historyRuns=d.history;const primary=valid.filter(c=>c.source==='local'||c.source==='independente');const agreed=primary.length===2&&primary.every(c=>c.raw===raw)&&JSON.parse(raw).confirmed===true&&!all.some(c=>c.error);restoreBlocked=!agreed;$('confirmRecovery').hidden=agreed;recoveryNotice((agreed?'Progresso confirmado e carregado normalmente. ':'Recuperação protegida. ')+`${source}: ${m.pages}/${pages.length} páginas, ${m.score} registros.`+(m.pages<pages.length?' Registro parcial: confira o backup JSON antes de confirmar.':''));}else{restoreBlocked=all.some(c=>c.error);$('confirmRecovery').hidden=!restoreBlocked;recoveryNotice(restoreBlocked?'Armazenamento indisponível. Restaure um backup.':'Novo projeto: nenhum checkpoint encontrado.');}renderHistory();batchSummary();}
+async function restoreBatch(){restoreBlocked=true;recoveryFloor=null;const key=bookKey;await recoveryWrite;const all=await checkpoints(key);if(bookKey!==key)return;describeCandidates(all);const valid=chooseCheckpoint(all.filter(c=>!c.error));if(valid.length){const {d,source,m,raw}=valid[0];recoveryFloor=m;lastProgressStamp=Math.max(lastProgressStamp,...valid.map(c=>c.date));geometryRestore={source,rows:new Map([...d.ocr].map(([i,v])=>[i,geometryRows(v)]))};geometryRender.clear();ocrCache.clear();selections.clear();for(const [i,v] of d.ocr)ocrCache.set(i,v);for(const [i,v] of d.selections)selections.set(i,v);batchStates=d.states;historyRuns=d.history;const primary=valid.filter(c=>c.source==='local'||c.source==='independente');const agreed=primary.length===2&&primary.every(c=>c.raw===raw)&&JSON.parse(raw).confirmed===true&&!all.some(c=>c.error);restoreBlocked=!agreed;$('confirmRecovery').hidden=agreed;recoveryNotice((all.some(c=>c.error)?'Falha em '+all.find(c=>c.error).source+' · '+all.find(c=>c.error).error+'. ':'')+(agreed?'Progresso confirmado e carregado normalmente. ':'Recuperação protegida. ')+`${source}: ${m.pages}/${pages.length} páginas, ${m.score} registros.`+(m.pages<pages.length?' Registro parcial: confira o backup JSON antes de confirmar.':''));}else{restoreBlocked=all.some(c=>c.error);$('confirmRecovery').hidden=!restoreBlocked;recoveryNotice(restoreBlocked?'Armazenamento indisponível. Tente verificar as cópias novamente.':'Novo projeto: nenhum checkpoint encontrado.');}renderHistory();batchSummary();}
 let confirmingRecovery=false;
+$('retryRead67').onclick=async()=>{
+ if(!bookKey||!restoreBlocked||confirmingRecovery||restoringBook||batchRunning||exportRunning||activeWorker||translationController)return;
+ const key=bookKey,btn=$('retryRead67');
+ confirmingRecovery=true;btn.disabled=true;$('confirmRecovery').disabled=true;
+ recoveryNotice('Verificando cópias sem gravar…');
+ try{
+  await recoveryWrite.catch(()=>{});
+  const all=await checkpoints(key);
+  if(key!==bookKey||!restoreBlocked)return;
+  describeCandidates(all);
+  const failed=all.find(c=>c.error);
+  if(failed)return recoveryNotice('Falha em '+failed.source+' · '+failed.error+'. Progresso protegido.');
+  const sorted=chooseCheckpoint(all),best=sorted[0],primary=sorted.filter(c=>['local','independente'].includes(c.source));
+  const content=d=>JSON.stringify([[...d.ocr],[...d.selections],[...d.states],d.history]);
+  const current=decodeProgress(serializeProgress());
+  if(!best||primary.length!==2||!primary.every(c=>c.raw===best.raw)||JSON.parse(best.raw).confirmed!==true||
+     current.bad.length||content(current)!==content(best.d)||sorted.some(c=>weaker(best.m,c.m))||
+     (recoveryFloor&&weaker(best.m,recoveryFloor))){
+   recoveryNotice('As cópias principais e o projeto aberto não puderam ser confirmados como idênticos. Nenhum dado foi substituído. Confira os checkpoints.');
+   return;
+  }
+  recoveryFloor=best.m;restoreBlocked=false;$('confirmRecovery').hidden=true;
+  recoveryFeedback('Cópias principais e projeto conferidos. Revisão liberada sem gravar.');batchSummary();
+ }catch(e){if(bookKey===key)recoveryNotice('Verificação interrompida · '+(e?.message||'falha de leitura'));}
+ finally{confirmingRecovery=false;btn.disabled=false;$('confirmRecovery').disabled=false;}
+};
 function recoveryFeedback(message){
  recoveryNotice(message);
  auditNotice(message);
@@ -828,13 +892,13 @@ let workerPhase='';let autoPageBlob=null;let autoReport=[];let autoRunning=false
 const autoYield=()=>new Promise(r=>setTimeout(r,0));
 async function autoStep(label,ms,fn){workerPhase='';const controller=new AbortController();autoController=controller;let timer,abort;try{return await Promise.race([new Promise((_,reject)=>{abort=()=>reject(Error(batchStop?'Pausa solicitada':label+(workerPhase?' · '+workerPhase:'')+' · tempo limite'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>controller.abort(),ms);}),Promise.resolve().then(()=>fn(controller.signal))]);}finally{clearTimeout(timer);controller.signal.removeEventListener('abort',abort);if(autoController===controller)autoController=null;}}
 
-async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.66');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
+async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.67');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
  if(e.data.phase){workerPhase=e.data.phase;if(!batchStop)auditNotice('Página '+(pageIndex+1)+' · '+workerPhase);return;}
  e.data.error?finish(Error(e.data.error)):finish(null,e.data);
 };try{worker.postMessage({blob,data:d,operation,proposalIndex:d.coverage?.proposals?.indexOf(p)??-1,settings:Object.fromEntries(['letterFont','letterScale','letterUpper'].map(id=>[id,{value:$(id).value,checked:$(id).checked}]))});}catch(e){finish(e);}});}
 function mergeIsolated(d,result){const next=result.data;const remaining=next.coverage.proposals.map(q=>{const old=d.coverage.proposals.find(p=>p.kind===q.kind&&p.id===q.id&&p.targetKey===q.targetKey&&JSON.stringify(p.box)===JSON.stringify(q.box)&&p.original===q.original);if(old){Object.assign(old,q);return old;}return q;});d.lines=next.lines;d.coverage={...next.coverage,proposals:remaining};d.renderChecked=next.renderChecked;return result.resolved;}
 $('autoStop').onclick=()=>{if(autoRunning){batchStop='pause';$('autoStop').disabled=true;$('autoStop').textContent='Interrompendo…';auditNotice('Interrompendo revisão…');autoController?.abort();}};
-$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.66-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.67-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
 function reviewUnavailable(){
  const cause=restoringBook?'carregamento do quadrinho':confirmingRecovery?'confirmação do progresso':
   exportRunning?'exportação':activeWorker?'reconhecimento de texto':translationController?'tradução ou auditoria':batchRunning?'processamento em lote':'';
@@ -863,7 +927,7 @@ $('noiseScan').onclick=()=>{
    rows.push('Página '+(i+1)+' | Região '+p.id+' | '+kind+' · '+reason+' | '+group.length+' proposta(s) | '+fragments.join(' / ').replace(/\s+/g,' '));
   }
  const summary=nPages+' páginas · '+total+' propostas em '+rows.length+' grupos';
- autoReport=['BabelInk 0.9.66 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
+ autoReport=['BabelInk 0.9.67 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
  $('autoReport').textContent=autoReport.join('\n');$('autoReportPanel').hidden=false;$('autoReportPanel').open=true;$('autoDownload').hidden=false;
  auditNotice(summary+'. Nenhuma alteração aplicada.');
  $('autoReportPanel').scrollIntoView({block:'start'});
@@ -883,7 +947,7 @@ $('testSplit').onclick=async()=>{
  batchRunning=autoRunning=true;batchStop='';batchLock(true);
  button.disabled=true;$('autoReview').disabled=true;stop.hidden=false;stop.disabled=false;
  stop.textContent='Interromper teste';$('autoReportPanel').hidden=true;
- autoReport=['BabelInk 0.9.66 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
+ autoReport=['BabelInk 0.9.67 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
   'Recuperação '+(restoreBlocked?'bloqueada':'liberada')+' · '+recoveryMessage,$('checkpointList').textContent];
  let count=0;
  try{
@@ -909,7 +973,7 @@ $('testSplit').onclick=async()=>{
   auditNotice((batchStop?'Teste interrompido. ':'Teste concluído. ')+count+' propostas aprovadas na simulação. Nenhuma alteração aplicada.');
  }
 };
-$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.66 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
+$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.67 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
  for(const p of initial)delete p.diagnostic;
  for(const p of initial){await autoYield();if(batchStop)break;auditNotice(`Página ${i+1} · ${p.kind} ${p.id} · ${done}/${targets.length}`);if(!d.coverage.proposals.includes(p))continue;
  if(p.kind==='nontext'&&p.targetKey){
@@ -1589,7 +1653,7 @@ async function saveWholeBalloons(rows,missing=[]){
 function splitReport(rows,saved,only,missing=[]){
  const selected=rows.filter(r=>r.chosen),n=selected.reduce((v,r)=>v+r.group.length,0);
  const all=rows.reduce((v,r)=>v+r.group.length,0);
- autoReport=['BabelInk 0.9.66 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
+ autoReport=['BabelInk 0.9.67 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
   'Análise local · '+(saved?'decisões salvas':'sem gravação'),
   new Set(rows.map(r=>r.i)).size+' páginas com separações · '+rows.length+' grupos · '+all+' propostas',
   (saved?'Mantidos inteiros':'Sugestões iniciais')+' · '+selected.length+' grupos · '+n+' propostas',

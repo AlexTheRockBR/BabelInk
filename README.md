@@ -1,3 +1,9 @@
+# BabelInk 0.9.67 — Recuperação de leitura
+
+Guarde o backup anterior. Em caso de bloqueio, use **Recuperação e backup → Verificar cópias sem gravar**. O botão relê os checkpoints sem restaurar ou substituir dados. Só libera a revisão quando as duas cópias principais confirmadas coincidem com a melhor cópia e o projeto aberto, sem falhas de leitura ou redução do progresso protegido. Se a divergência persistir, confira os horários e registros antes de qualquer restauração.
+
+O leitor tenta novamente duas vezes em falhas transitórias do IndexedDB, reabrindo a conexão. Se o navegador interromper uma transação sem fornecer o erro, a interface identifica a interrupção e mostra o número de tentativas. A fila suspende gravações automáticas pendentes após o bloqueio do projeto.
+
 # BabelInk 0.9.66 — Fragmentos nas margens do OCR
 
 Na revisão de uma única proposta, o botão **Corrigir só o OCR** também pode aparecer quando há fragmentos curtos nas duas extremidades e um dígito isolado após a pontuação final. A comparação exige a mesma sequência de palavras na parte central e admite a troca de barra por exclamação. Exige consenso visual, pelo menos 98% de área contida e prévia válida. Confira a fala inteira e os números na imagem antes de escolher. Nenhuma correção desse tipo é pré-selecionada. O português, o contorno e a validação visual existente são preservados.
