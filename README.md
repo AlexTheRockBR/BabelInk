@@ -1,3 +1,11 @@
+# BabelInk 0.9.59.1 — Navegação no leitor
+
+Ao arrastar a barra, veja o destino no topo e no indicador dourado acima do dedo. A imagem e o marcador de leitura só mudam após confirmar o destino e carregar a página. Com os controles visíveis, “Tradução · conferir textos” indica propostas de textos ausentes ainda em revisão. Essa indicação depende da auditoria salva. Nenhuma proposta é aplicada automaticamente.
+
+Teste no Safari. Arraste da página 4 até a 52, volte à 4 sem soltar e solte. Depois vá até a 26 e solte. Confira se a leitura reabre na 26. A atualização mantém o formato do backup.
+
+## Histórico
+
 # BabelInk 0.9.59 — Modo de leitura
 
 Abra o mesmo CBZ ou CBR e toque em **Ler quadrinho**. A página traduzida aparece quando há regiões renderizáveis. Uma página preservada ou sem tradução mostra o original. O leitor sinaliza traduções parciais conforme as regiões ativas conhecidas. Esse aviso não detecta falas ausentes do OCR.
