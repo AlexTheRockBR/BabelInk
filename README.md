@@ -1,3 +1,12 @@
+# BabelInk 0.9.72 — Corrigir uma fala no balão existente
+
+1. Salve um backup JSON. Abra o mesmo CBZ após a atualização e toque em **Revisar álbum sem usar IA**.
+2. Em **Textos ausentes**, selecione a página pelo número e compare a transcrição, a tradução e a prévia com a imagem original.
+3. Se o texto proposto recuperar a fala e couber no balão, escolha **Corrigir OCR e tradução na região**. Para manter o texto registrado e remover apenas uma sugestão repetida, use **Já traduzida · descartar proposta**. Toque novamente na opção marcada para desmarcar.
+4. Confira o resumo, salve e confirme. Abra a página para verificar o resultado e gere uma nova exportação. Uma nova revisão local pode validar a prévia da página.
+
+A correção exige uma única região elegível com sobreposição de pelo menos 90% da menor máscara, semelhança do OCR de pelo menos 75%, números compatíveis e prévia renderizada. A seleção em lote não marca essa correção. Se faltar a prévia, deixe pendente e baixe o diagnóstico TXT.
+
 # BabelInk 0.9.71 — Conferência de regiões sobrepostas e balões na margem
 
 Salve um backup JSON antes de atualizar. Abra o mesmo CBZ e toque em **Revisar álbum sem usar IA**. A lista pode priorizar as prévias disponíveis. Confira pelo número da página.

@@ -1122,7 +1122,7 @@ async function renderMissingPreview(line,source){
   return {reason:'Prévia disponível · '+source,line,before:await shot(page),after:await shot(drawn)};
  }finally{drawn.width=drawn.height=crop.width=crop.height=1;}
 }
-async function inspectSplits({lines,slots,missing=[],protectedBoxes=[]}){
+async function inspectSplits({lines,slots,missing=[],protectedBoxes=[],reserved72=[]}){
  const checks=slots.map(slot=>{
   try{return splitEvidence(lines,slot);}
   catch{return {single:false,reason:'Não foi possível medir o contorno'};}
@@ -1161,6 +1161,20 @@ async function inspectSplits({lines,slots,missing=[],protectedBoxes=[]}){
     const eligible=item.hits.length===1&&!l.ignored&&!l.renderIssue&&!!l.translation?.trim()&&!!l.bbox.contour?.length&&hit.ratio>=.7&&hit.area>=.48&&Math.max(hit.src,hit.dst)>=.75;
     conflicts71[j]={...hit,eligible,total:item.hits.length};
     item.reason='Conferir · sobreposição com '+(item.hits.length===1?'região '+(hit.slot+1):item.hits.length+' regiões')+(eligible?' · possível repetição':' · inclusão bloqueada');
+    const digits=t=>JSON.stringify(t.match(/\d+/g)||[]);
+    if(eligible&&p.certain===true&&hit.ratio>=.9&&hit.src>=.75&&!l.spatialValidated&&!l.coverageAdded&&
+       !slots.includes(hit.slot)&&!reserved72.includes(hit.slot)&&l.text?.trim()!==p.original.trim()&&
+       digits(l.text||'')===digits(p.original)&&digits(p.original)===digits(p.translation)&&
+       !lines.some(v=>v!==l&&v.bbox&&maskOverlap(v.bbox,l.bbox)>.005)){
+     try{
+      const proof=await renderMissingPreview({...structuredClone(l),text:p.original.trim(),translation:p.translation.trim()},'correção no mesmo balão');
+      if(proof.after&&proof.before&&proof.line&&!proof.line.renderIssue){
+       conflicts71[j].proof72=proof;
+       item.reason='Conferir · possível correção da região '+(hit.slot+1)+' sem criar outro balão';
+      }
+      diagnostics[j].push(proof.reason);
+     }catch{diagnostics[j].push('Prévia da correção indisponível');}
+    }
    }
    classifications[j]=item.reason;
    if(item.line)previews[j]=item;
