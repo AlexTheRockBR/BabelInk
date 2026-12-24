@@ -1,3 +1,11 @@
+# BabelInk 0.9.58.1 — Legibilidade do nome
+
+O l de Babel tem uma curva na base e o I de Ink tem duas barras horizontais. O ajuste aparece na abertura, no cabeçalho e na assinatura do Narrative Engine. O ícone principal permanece o mesmo.
+
+Publique os oito arquivos na raiz do repositório. Confira o nome no cabeçalho e use Rever abertura no rodapé. Esta revisão preserva as funções da versão 0.9.58.
+
+## Histórico
+
 # BabelInk 0.9.58 — Abertura e edição de prévias
 
 A pena traça o balão e assume a posição do ícone original. Em seguida aparecem o título BabelInk e a assinatura Powered by com o logo do Narrative Engine™ e a indicação (in development). A assinatura identifica a tecnologia em desenvolvimento. Esta edição não ativa novos recursos de inteligência narrativa.
@@ -55,7 +63,7 @@ A pena dourada vem da marca BabelInk. As ramificações representam as conexões
 
 Preserve o fundo grafite e as proporções da imagem nos temas claro e escuro. Mantenha o PNG na raiz, ao lado do index.html, nas próximas versões. A página, este documento e o cache offline usam o mesmo arquivo.
 
-SHA-256 do PNG original — `55b0093f0413809f76df625932263cd065db32b3dd9daac91ba3c5920b01c4d0`
+SHA-256 do PNG atualizado — `6e131f69dcfdd4054aff94a99730e659075a3d6c5e020544b3adcc8237f21c81`
 
 ## Histórico
 
@@ -75,7 +83,7 @@ A pena dourada vem da marca BabelInk. As ramificações representam as conexões
 
 Preserve o fundo grafite e as proporções da imagem nos temas claro e escuro. Mantenha o PNG na raiz, ao lado do index.html, nas próximas versões. A página, este documento e o cache offline usam o mesmo arquivo.
 
-SHA-256 do PNG original — `55b0093f0413809f76df625932263cd065db32b3dd9daac91ba3c5920b01c4d0`
+SHA-256 do PNG atualizado — `6e131f69dcfdd4054aff94a99730e659075a3d6c5e020544b3adcc8237f21c81`
 
 ## Publicação
 
