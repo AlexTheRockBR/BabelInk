@@ -1,3 +1,11 @@
+# BabelInk 0.9.70 — Proteção da cobertura auditada
+
+Antes da atualização, salve o progresso atual em um novo JSON e guarde os backups anteriores. Abra o mesmo arquivo no mesmo navegador e perfil. Em **Recuperação e backup**, confira **Checkpoints disponíveis**. Use **Comparar backup JSON sem gravar** para comparar com um backup anterior do mesmo álbum. Essa ação não importa dados, não usa IA e não faz gravações no projeto.
+
+A seleção de checkpoints considera páginas, registros e, em caso de empate, páginas com auditoria antes da data. Uma cópia divergente pode abrir em modo protegido. A gravação é bloqueada se perder páginas auditadas de outro checkpoint, mesmo se o total de auditorias for igual. A lista conta os registros de auditoria existentes, inclusive em páginas que tenham sido preservadas posteriormente. O painel principal conta apenas as elegíveis.
+
+A comparação mostra as diferenças entre páginas auditadas e o número de páginas atuais com diferenças nas regiões ou na preservação. Ela não verifica a qualidade das traduções, não mescla cópias e não recria dados ausentes. Confira alterações manuais recentes antes de confirmar qualquer recuperação.
+
 # BabelInk 0.9.69 — Balões próximos e inscrições originais
 
 Faça um backup JSON. Abra o mesmo quadrinho e toque em **Revisar álbum sem usar IA**. Confira cada proposta em **Textos ausentes**.
