@@ -14,7 +14,7 @@ function adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,pageWidth){
   rows.push(best);
  }
  const words=text.split(/\s+/).filter(Boolean);if(!words.length)return null;
- const maxSize=Math.floor(Math.min(h*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);
+ const maxSize=Math.floor(Math.min(h*.78,w*.24,l.bbox?.sourceEm>0?Math.max(6,pageWidth*.005,l.bbox.sourceEm*ctx.canvas.height/1000):Infinity)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);
  const minSize=Math.max(5,pageWidth*.0035);
  for(let size=maxSize;size>=minSize;size--){
   ctx.font=letterFont(size,l);const lh=size*1.12;
@@ -78,7 +78,7 @@ function spanProbe(ctx,path,poly,x,w,diagonal=false){
   return [a,b];
  };
 }
-function renderTranslation(img,data,c,full=false){if(!data||!img.naturalWidth)return;const scale=1;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);let done=0,skipped=0;for(const l of (data.preservePage?[]:activeLines(data))){delete l.renderIssue;if(legacySplit(l)){l.renderIssue='Revisão espacial necessária';skipped++;continue;}if(!l.translation?.trim()){l.renderIssue="Tradução pendente";continue;}const b=l.bbox;if(!b.contour){l.renderIssue="Área sem contorno seguro";skipped++;continue;}const X=v=>v*c.width/1000,Y=v=>v*c.height/1000;const x=X(b.x0),y=Y(b.y0),w=X(b.x1-b.x0),h=Y(b.y1-b.y0);if(w<12||h<10){l.renderIssue="Área pequena demais";skipped++;continue;}const poly=b.contour.map(([a,b])=>[X(a),Y(b)]);const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();const rect=b.kind==='caixa provável';const pad=Math.max(2,h*.035);let layout=null;let bodyTop=y,bodyBottom=y+h;const center=x+w/2;const probe=spanProbe(ctx,path,poly,x,w,b.diagonal),spans=[];for(let yy=Math.ceil(y);yy<y+h;yy++){const [a,z]=ctx.isPointInPath(path,center,yy)?probe(yy,0):[center,center];spans.push([yy,z-a]);}const wide=spans.filter(v=>v[1]>=w*.55);if(wide.length){bodyTop=wide[0][0];bodyBottom=wide[wide.length-1][0]+1;}const bodyH=bodyBottom-bodyTop;const raw=l.translation.trim();const text=$('letterUpper').checked?raw.toLocaleUpperCase('pt-BR'):raw;for(let size=Math.floor(Math.min(bodyH*.78,w*.24)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);size>=Math.max(5,c.width*.004);size--){ctx.font=letterFont(size,l);const lh=size*1.06;for(let n=1,maxLines=Math.min(text.split(/\s+/).length,Math.floor((bodyH-2*pad)/lh));n<=maxLines;n++){const top=bodyTop+(bodyH-n*lh)/2;const widths=[];for(let j=0;j<n;j++){let width=w-2*pad;const yy=top+j*lh;for(const py of [yy,yy+lh/2,yy+lh]){const [left,right]=probe(py,pad);width=Math.min(width,2*Math.min(x+w/2-left,right-x-w/2)-2*pad);}widths.push(width);}if(widths.some(v=>v<=0))continue;const lines=balancedLines(ctx,text,widths);if(lines){layout={size,lh,top,lines};break;}}if(layout)break;}if(!layout&&l.coverageAdded&&b.adaptive)layout=adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,c.width);if(!layout){l.renderIssue="Texto não cabe na área segura";skipped++;continue;}const sample=ctx.getImageData(Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),Math.max(1,Math.min(c.width-Math.floor(x),Math.floor(w))),Math.max(1,Math.min(c.height-Math.floor(y),Math.floor(h)))).data;let r=0,g=0,bl=0,count=0;for(let i=0;i<sample.length;i+=4){if(Math.min(sample[i],sample[i+1],sample[i+2])>=190&&Math.max(sample[i],sample[i+1],sample[i+2])-Math.min(sample[i],sample[i+1],sample[i+2])<55){r+=sample[i];g+=sample[i+1];bl+=sample[i+2];count++;}}const tint=b.panelColor;if(Array.isArray(tint)&&tint.length===3&&tint.every(v=>Number.isInteger(v)&&v>=0&&v<=255)){[r,g,bl]=tint;count=1;}if(!count){l.renderIssue="Fundo claro não identificado";skipped++;continue;}if(b.kind==='irregular'&&count/(sample.length/4)<.40){l.renderIssue="Contorno irregular sem fundo seguro";skipped++;continue;}ctx.save();ctx.clip(path);ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;if(b.adaptive&&!b.diagonal&&!b.panelColor){const ix=Math.floor(x),iy=Math.floor(y),iw=Math.min(c.width-ix,Math.ceil(x+w)-ix),ih=Math.min(c.height-iy,Math.ceil(y+h)-iy);const pixels=ctx.getImageData(ix,iy,iw,ih).data;for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){const i=(j*iw+k)*4;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<225&&ctx.isPointInPath(path,ix+k+.5,iy+j+.5))ctx.fillRect(ix+k,iy+j,1,1);}}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#171717';ctx.font=letterFont(layout.size,l);ctx.textAlign='center';ctx.textBaseline='middle';layout.lines.forEach((line,i)=>ctx.fillText(line,layout.centers?.[i]??x+w/2,layout.top+(i+.5)*layout.lh));ctx.restore();done++;}return {done,skipped};}
+function renderTranslation(img,data,c,full=false){if(!data||!img.naturalWidth)return;const scale=1;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);let done=0,skipped=0;for(const l of (data.preservePage?[]:activeLines(data))){delete l.renderIssue;if(legacySplit(l)){l.renderIssue='Revisão espacial necessária';skipped++;continue;}if(!l.translation?.trim()){l.renderIssue="Tradução pendente";continue;}const b=l.bbox;if(!b.contour){l.renderIssue="Área sem contorno seguro";skipped++;continue;}const X=v=>v*c.width/1000,Y=v=>v*c.height/1000;const x=X(b.x0),y=Y(b.y0),w=X(b.x1-b.x0),h=Y(b.y1-b.y0);if(w<12||h<10){l.renderIssue="Área pequena demais";skipped++;continue;}const poly=b.contour.map(([a,b])=>[X(a),Y(b)]);const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();const rect=b.kind==='caixa provável';const pad=Math.max(2,h*.035);let layout=null;let bodyTop=y,bodyBottom=y+h;const center=x+w/2;const probe=spanProbe(ctx,path,poly,x,w,b.diagonal),spans=[];for(let yy=Math.ceil(y);yy<y+h;yy++){const [a,z]=ctx.isPointInPath(path,center,yy)?probe(yy,0):[center,center];spans.push([yy,z-a]);}const wide=spans.filter(v=>v[1]>=w*.55);if(wide.length){bodyTop=wide[0][0];bodyBottom=wide[wide.length-1][0]+1;}const bodyH=bodyBottom-bodyTop;const raw=l.translation.trim();const text=$('letterUpper').checked?raw.toLocaleUpperCase('pt-BR'):raw;for(let size=Math.floor(Math.min(bodyH*.78,w*.24,b.sourceEm>0?Math.max(6,c.width*.005,b.sourceEm*c.height/1000):Infinity)*Number($('letterScale').value)/100*Number(l.letterScale||100)/100);size>=Math.max(5,c.width*.004);size--){ctx.font=letterFont(size,l);const lh=size*1.06;for(let n=1,maxLines=Math.min(text.split(/\s+/).length,Math.floor((bodyH-2*pad)/lh));n<=maxLines;n++){const top=bodyTop+(bodyH-n*lh)/2;const widths=[];for(let j=0;j<n;j++){let width=w-2*pad;const yy=top+j*lh;for(const py of [yy,yy+lh/2,yy+lh]){const [left,right]=probe(py,pad);width=Math.min(width,2*Math.min(x+w/2-left,right-x-w/2)-2*pad);}widths.push(width);}if(widths.some(v=>v<=0))continue;const lines=balancedLines(ctx,text,widths);if(lines){layout={size,lh,top,lines};break;}}if(layout)break;}if(!layout&&l.coverageAdded&&b.adaptive)layout=adaptiveBalloonLayout(ctx,path,x,y,w,h,text,l,c.width);if(!layout){l.renderIssue="Texto não cabe na área segura";skipped++;continue;}const sample=ctx.getImageData(Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),Math.max(1,Math.min(c.width-Math.floor(x),Math.floor(w))),Math.max(1,Math.min(c.height-Math.floor(y),Math.floor(h)))).data;let r=0,g=0,bl=0,count=0;for(let i=0;i<sample.length;i+=4){if(Math.min(sample[i],sample[i+1],sample[i+2])>=190&&Math.max(sample[i],sample[i+1],sample[i+2])-Math.min(sample[i],sample[i+1],sample[i+2])<55){r+=sample[i];g+=sample[i+1];bl+=sample[i+2];count++;}}const tint=b.panelColor;if(Array.isArray(tint)&&tint.length===3&&tint.every(v=>Number.isInteger(v)&&v>=0&&v<=255)){[r,g,bl]=tint;count=1;}if(!count){l.renderIssue="Fundo claro não identificado";skipped++;continue;}if(b.kind==='irregular'&&count/(sample.length/4)<.40){l.renderIssue="Contorno irregular sem fundo seguro";skipped++;continue;}ctx.save();if(b.reconstructed&&Array.isArray(b.edgeInk)&&b.edgeInk.length<=4){ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;for(const [u,v,du,dv] of b.edgeInk){const ax=Math.round(X(u)),ay=Math.round(Y(v)),aw=Math.round(X(du)),ah=Math.round(Y(dv));if(aw>0&&ah>0&&aw<w*.22&&ah<h*.32&&ax>=x-h*.14&&ax+aw<=x+w+h*.14&&ay>=y&&ay+ah<=y+h)ctx.fillRect(ax,ay,aw,ah);}}ctx.clip(path);ctx.fillStyle=`rgb(${Math.round(r/count)},${Math.round(g/count)},${Math.round(bl/count)})`;if(b.adaptive&&!b.diagonal&&!b.panelColor){const ix=Math.floor(x),iy=Math.floor(y),iw=Math.min(c.width-ix,Math.ceil(x+w)-ix),ih=Math.min(c.height-iy,Math.ceil(y+h)-iy);const pixels=ctx.getImageData(ix,iy,iw,ih).data;for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){const i=(j*iw+k)*4;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<225&&ctx.isPointInPath(path,ix+k+.5,iy+j+.5))ctx.fillRect(ix+k,iy+j,1,1);}}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#171717';ctx.font=letterFont(layout.size,l);ctx.textAlign='center';ctx.textBaseline='middle';layout.lines.forEach((line,i)=>ctx.fillText(line,layout.centers?.[i]??x+w/2,layout.top+(i+.5)*layout.lh));ctx.restore();done++;}return {done,skipped};}
 function letterFont(size,l){const style=$('letterFont').value;return (style==='auto'&&l?.italic||style==='classic')?`italic 500 ${size}px Arial, sans-serif`:style==='clean'?`500 ${size}px Arial, sans-serif`:`500 ${size}px "Comic Sans MS", "Chalkboard SE", Arial, sans-serif`;}
 function activeLines(d){return d?.lines.filter(l=>!l.ignored)||[];}
 function legacySplit(l){return l.coverageAdded&&l.bbox?.adaptive&&!l.spatialValidated;}
@@ -332,7 +332,7 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
-self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='editPreview'){self.postMessage(await renderMissingPreview(data.line,'edição local'));return;}if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
 
 // Project the dark pixels inside an existing OCR contour onto slanted axes.
 // Accept a gap only when both the text and the envelope shift sideways.
@@ -803,6 +803,69 @@ function ruledCaption(b,text,trace=[]){
  }finally{c.width=c.height=1;}
 }
 
+// Inspect only isolated ink components on neutral paper near a reconstructed edge.
+function refineLettering(img,b){
+ if(!b.adaptive||!b.contour?.length||b.diagonal)return;
+ const W=img.width,H=img.height,w=(b.x1-b.x0)*W/1000,h=(b.y1-b.y0)*H/1000;
+ if(w<30||h<16)return;
+ const pad=Math.ceil(Math.min(14,h*.13)),X=Math.max(0,Math.floor(b.x0*W/1000)-pad),Y=Math.max(0,Math.floor(b.y0*H/1000)-pad);
+ const cw=Math.min(W-X,Math.ceil(w)+2*pad+2),ch=Math.min(H-Y,Math.ceil(h)+2*pad+2);
+ if(cw*ch>1500000)return;
+ const c=new OffscreenCanvas(cw,ch);
+ try{
+  const ctx=c.getContext('2d');ctx.drawImage(img,-X,-Y);
+  const pixels=ctx.getImageData(0,0,cw,ch).data;
+  const mask=new Path2D();b.contour.forEach(([x,y],j)=>mask[j?'lineTo':'moveTo'](x*W/1000-X,y*H/1000-Y));mask.closePath();
+  ctx.clearRect(0,0,cw,ch);ctx.fillStyle='black';ctx.fill(mask);
+  const alpha=ctx.getImageData(0,0,cw,ch).data;
+  const N=cw*ch,inside=new Uint8Array(N),paper=new Uint8Array(N),rows=new Uint16Array(ch);
+  for(let i=0;i<N;i++){
+   const j=i*4,r=pixels[j],g=pixels[j+1],v=pixels[j+2],hi=Math.max(r,g,v),lo=Math.min(r,g,v);
+   inside[i]=alpha[j+3]>=128;
+   paper[i]=hi-lo<=34&&pixels[j+3]>245?(lo>=204?1:2):0;
+   if(inside[i]&&hi<142)rows[Math.floor(i/cw)]++;
+  }
+  const bands=[];
+  for(let y=0;y<ch;y++)if(rows[y]>=Math.max(2,w*.014)){
+   if(!bands.length||y>bands.at(-1)[1]+2)bands.push([y,y]);else bands.at(-1)[1]=y;
+  }
+  const heights=bands.map(([a,z])=>z-a+1).filter(n=>n>=4).sort((a,b)=>a-b);
+  if(!heights.length)return;
+  const cap=heights[Math.floor(heights.length/2)];
+  if(cap<h*.82)b.sourceEm=cap*1.54/H*1000;
+  if(bands.length<3||!b.reconstructed||b.panelColor?.some(v=>v<218))return;
+  const seen=new Uint8Array(N),queue=new Int32Array(N),patches=[];
+  for(let i=0;i<N;i++){
+   if(seen[i]||paper[i]!==2)continue;
+   let count=1,left=cw,right=0,top=ch,bottom=0,valid=true,outside=0,black=0;
+   queue[0]=i;seen[i]=1;
+   for(let k=0;k<count;k++){
+    const u=queue[k],x=u%cw,y=Math.floor(u/cw);
+    left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    if(!inside[u])outside++;
+    if(pixels[u*4]<125)black++;
+    if(!x||!y||x>=cw-1||y>=ch-1){valid=false;continue;}
+    for(const d of [-cw-1,-cw,-cw+1,-1,1,cw-1,cw,cw+1]){
+     const j=u+d;if(!paper[j])valid=false;
+     if(paper[j]===2&&!seen[j]){queue[count++]=j;seen[j]=1;}
+    }
+   }
+   if(!valid||!outside||black<2||right-left>cap*1.45||bottom-top>cap*1.4||count>cap*cap*.88)continue;
+   const mid=Math.floor((top+bottom)/2),mx=Math.floor((left+right)/2);
+   if(!bands.some(([a,z])=>mid>=a-1&&mid<=z+1))continue;
+   let near=false;
+   for(let dx=-Math.ceil(cap*.82);dx<=cap*.82;dx++)if(mx+dx>=0&&mx+dx<cw&&inside[mid*cw+mx+dx])near=true;
+   if(!near)continue;
+   for(let y=top-1;y<=bottom+1;y++)for(let x=left-1;x<=right+1;x++){
+    const j=y*cw+x;
+    if(!paper[j]||((y===top-1||y===bottom+1||x===left-1||x===right+1)&&paper[j]!==1))valid=false;
+   }
+   if(valid)patches.push([(X+left)*1000/W,(Y+top)*1000/H,(right-left+1)*1000/W,(bottom-top+1)*1000/H]);
+  }
+  if(patches.length&&patches.length<=4)b.edgeInk=patches;
+ }finally{c.width=c.height=1;}
+}
+
 async function missingPreview(lines,p,boxes,trace=[]){
  const record=(name,r)=>{trace.push(name+' · '+(r.box?'contorno localizado':r.reason)+(r.detail?' · '+r.detail:''));return r;};
  const box=coverageBox(p.box);
@@ -847,6 +910,16 @@ async function missingPreview(lines,p,boxes,trace=[]){
  trace.push('Área candidata · '+[q.y0,q.x0,q.y1,q.x1].map(Math.round).join(', '));
  if(lines.some(l=>l.bbox&&maskOverlap(l.bbox,q)>.005))return {reason:'Conferir · conflito com região existente ou preservada'};
  if(boxes.some(b=>coverageOverlap(q,b)>.02*Math.min(coverageArea(q),coverageArea(b))))return {reason:'Conferir · conflito entre propostas'};
+ refineLettering(page,q);
+ if(q.edgeInk){
+  const others=boxes.concat(lines.map(l=>l.bbox).filter(Boolean));
+  q.edgeInk=q.edgeInk.filter(([x0,y0,w,h])=>!others.some(o=>coverageOverlap({x0,y0,x1:x0+w,y1:y0+h},o)>0));
+ }
+ trace.push('Tipografia · '+(q.sourceEm?'limite proporcional':'encaixe automático')+' · '+(q.edgeInk?.length||0)+' fragmentos candidatos');
+ return renderMissingPreview(line,source);
+}
+async function renderMissingPreview(line,source){
+ const q=line.bbox;
  const drawn=new OffscreenCanvas(1,1),crop=new OffscreenCanvas(1,1);
  try{
   const result=renderTranslation(page,{lines:[line]},drawn);

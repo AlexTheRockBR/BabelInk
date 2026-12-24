@@ -1,3 +1,28 @@
+# BabelInk 0.9.58 — Abertura e edição de prévias
+
+A pena traça o balão e assume a posição do ícone original. Em seguida aparecem o título BabelInk e a assinatura Powered by com o logo do Narrative Engine™ e a indicação (in development). A assinatura identifica a tecnologia em desenvolvimento. Esta edição não ativa novos recursos de inteligência narrativa.
+
+## Atualização
+
+Guarde o arquivo original e o backup JSON atualizado. Extraia o ZIP, envie os oito arquivos para a raiz da branch main e aguarde a publicação. Recarregue no mesmo navegador e confirme a versão no rodapé. As imagens das duas marcas permanecem inalteradas.
+
+## Abertura
+
+A animação dura 2,9 segundos e pode ser encerrada com um toque ou com Esc. A abertura automática roda uma vez por sessão de aba quando o armazenamento de sessão está disponível. Com movimento reduzido, o aplicativo abre diretamente. Use Rever abertura no rodapé para visualizar de novo. Com movimento reduzido essa opção mostra uma composição estática. O aplicativo usa SVG e as imagens locais, sem precisar de um arquivo de vídeo.
+
+## Revisão
+
+Abra o mesmo quadrinho, confira o progresso e deixe Página de teste em branco. Toque em Analisar separações e textos ausentes. A análise local reaproveita as traduções existentes. Em Textos ausentes, escolha uma proposta com prévia.
+
+1. Corrija o texto em Editar tradução e toque em Atualizar prévia. A imagem anterior permanece visível até a atualização.
+2. Compare a imagem atualizada com o original. O aplicativo estima o tamanho das letras em áreas adaptativas e procura pequenos fragmentos isolados nas margens de balões reconstruídos com várias linhas e fundo claro. Confira as extremidades da fala e as bordas do desenho.
+3. Toque em Incluir esta tradução para marcar a prévia. Uma nova edição desmarca a proposta. Confira também as seleções na aba Separações.
+4. Toque em Salvar e confirme as escolhas. Fechar sem salvar descarta os rascunhos. Gere novamente o CBZ depois de salvar mudanças.
+
+A edição de prévias não altera traduções já salvas. A análise não garante a remoção de todo resíduo de texto.
+
+## Histórico
+
 # BabelInk 0.9.57 — Revisão de textos fora de posição
 
 ## Instalação
