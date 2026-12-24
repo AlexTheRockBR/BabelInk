@@ -1,3 +1,24 @@
+# BabelInk 0.9.53 — Revisão em lote
+
+Salve o progresso em JSON antes de atualizar. Substitua os sete arquivos na raiz do mesmo site. Abra o mesmo quadrinho e confira o progresso recuperado.
+
+## Um comando para duas análises
+
+Em Seu progresso, deixe Página de teste em branco para examinar todas as propostas da auditoria salva ou informe uma página. Toque em Analisar separações e textos ausentes. O processamento é local e não chama o Gemini. Não é necessário executar a auditoria de cobertura novamente.
+
+Baixar diagnóstico inicial TXT registra as sugestões antes da gravação e os motivos das pendências, sem reproduzir os diálogos. O botão fica dentro da janela. Se só houver textos ausentes, o relatório aparece no painel principal. Após salvar, Baixar relatório TXT mostra as decisões confirmadas.
+
+## Separações
+
+A análise compara o OCR com a proposta sem reescrever o texto. Considera algumas trocas de letras por dígitos em palavras e resíduos curtos depois de uma frase completa. Números divergentes podem impedir a pré-seleção. O detector compara até três escalas da imagem. Pequenos desvios de posição só são tolerados com correspondência textual reforçada e concordância visual nas escalas avaliadas.
+
+A confiança é uma estimativa por regras sobre a hipótese de manter o balão inteiro. Não mede a qualidade da tradução. Uma sugestão de confiança alta vem marcada. Grupos médios ou baixos ficam para conferência. Ajustes protegidos não são marcados. Confira as sugestões, desmarque casos duvidosos e confirme o resumo. Salvar retira somente as propostas de separação selecionadas. Fechar sem salvar mantém o projeto intacto.
+
+## Textos ausentes
+
+Abra Textos ausentes para consultar cada proposta por página. A classificação procura duplicatas e trechos repetidos, identifica dados insuficientes e simula o encaixe da tradução quando houver condições. A simulação não grava textos, não altera a imagem e não descarta alertas de ausência. Uma candidata à inclusão ainda exige conferência do conteúdo. O relatório não garante que todos os textos da obra tenham sido detectados.
+
+## Histórico
 # BabelInk 0.9.52 — Separação de balões em lote
 
 Antes de atualizar, salve um backup JSON do progresso. Publique os sete arquivos na raiz do mesmo site. Reabra o mesmo quadrinho e confira a recuperação.

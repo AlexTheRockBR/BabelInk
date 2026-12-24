@@ -443,14 +443,12 @@ async function diagonalReview(data,operation){
 
 
 // Evaluate the existing contour, without changing the user's OCR or lettering.
-function splitEvidence(lines,slot){
+function measureSpeech(lines,slot,scale){
  const line=lines[slot],b=line.bbox,poly=b?.contour;
  const uncertain=reason=>({reason,single:false});
  if(!poly||poly.length<8||poly.length>4096)return uncertain('Contorno insuficiente');
- if(diagonalBlocks(page,b))return uncertain('Dois blocos diagonais possíveis');
  const W=(b.x1-b.x0)*page.width/1000,H=(b.y1-b.y0)*page.height/1000;
- if(W<64||H<32||W/H<.6||W/H>7)return uncertain('Formato ou resolução inconclusivos');
- const scale=Math.min(2,480/Math.max(W,H)),w=Math.round(W*scale),h=Math.round(H*scale);
+ const w=Math.round(W*scale),h=Math.round(H*scale);
  const c=new OffscreenCanvas(w,h);
  try{
   const g=c.getContext('2d',{willReadFrequently:true}),path=new Path2D();
@@ -494,15 +492,71 @@ function splitEvidence(lines,slot){
    return false;
   }
   if(neck(rows)||neck(cols))return uncertain('Possível ligação entre balões');
-  if(count<600||ink<45||ink/count<.013||ink/count>.32||bright/count<.62)return uncertain('Contraste ou quantidade de texto inconclusivos');
+  if(count<600||ink<45||ink/count<.013||ink/count>.32||bright/count<.62)return {single:false,weak:true,reason:'Contraste ou quantidade de texto inconclusivos'};
   if(gap(inkY,.17)||gap(inkX,.21))return uncertain('Faixa vazia entre blocos de texto');
   if(lines.some((l,j)=>j!==slot&&!l.ignored&&l.bbox&&maskOverlap(l.bbox,b)>.02))return uncertain('Conflito com outra região');
   return {single:true,reason:'Contorno contínuo e texto sem divisão evidente'};
  }finally{c.width=c.height=1;}
 }
-function inspectSplits({lines,slots}){
- return {checks:slots.map(slot=>{
+function splitEvidence(lines,slot){
+ const b=lines[slot]?.bbox;
+ if(!b)return {single:false,reason:'Sem região vinculada'};
+ const W=(b.x1-b.x0)*page.width/1000,H=(b.y1-b.y0)*page.height/1000;
+ if(W<40||H<20||W/H<.45||W/H>11)return {single:false,reason:'Dimensões fora dos limites de análise'};
+ if(diagonalBlocks(page,b))return {single:false,reason:'Dois blocos diagonais possíveis'};
+ const small=W<64||H<32||W/H<.6||W/H>7;
+ const scales=small?[2,3,4]:[1,2,2.75];
+ const results=[],sizes=new Set();
+ for(const scale of scales){
+  const factor=Math.min(scale,(scale===scales[0]?480:scale===scales[1]?680:880)/Math.max(W,H));
+  const size=Math.round(W*factor)+'x'+Math.round(H*factor);
+  if(sizes.has(size))continue;
+  sizes.add(size);results.push(measureSpeech(lines,slot,factor));
+ }
+ const passed=results.filter(r=>r.single).length;
+ const count=passed+'/'+results.length+' escalas favoráveis';
+ const veto=results.find(r=>!r.single&&!r.weak);
+ if(veto||passed<2||small&&passed!==results.length)return {single:false,reason:(veto||results.find(r=>!r.single))?.reason+' · '+count};
+ return {single:true,consensus:passed===results.length,reason:count};
+}
+// Dry run on worker-owned copies. Never apply a missing proposal in this scan.
+function inspectMissing(lines,input){
+ const p={...input},box=coverageBox(p.box),text=autoText(p.original);
+ if(!box||!text)return 'Inconclusiva · texto ou limites inválidos';
+ if(p.approvedBox)return 'Protegida · aprovação manual';
+ const related=[];
+ for(const [j,l] of lines.entries()){
+  if(l.ignored||!l.bbox)continue;
+  const area=coverageOverlap(box,l.bbox)/Math.max(1,Math.min(coverageArea(box),coverageArea(l.bbox)));
+  if(area<.15)continue;
+  const old=autoText(l.text);
+  if(text.length>=8&&old===text&&area>=.85&&l.translation?.trim()&&!l.renderIssue&&l.bbox.contour?.length)
+   return 'Provável duplicata · região '+(j+1)+' · texto idêntico e sobreposição de '+Math.round(area*100)+'%';
+  if(text.length>=10&&old.includes(text))return 'Possível trecho repetido · região '+(j+1);
+  related.push(j+1);
+ }
+ if(!p.certain||!p.translation?.trim())return 'Conferir · auditoria ou tradução incompleta';
+ const d={lines,coverage:{proposals:[p]}};
+ if(coverageResolve(d,p))return 'Candidata à inclusão · contorno e encaixe aprovados em simulação';
+ return (related.length?'Conferir regiões próximas '+related.join(', ')+' · ':'Conferir · ')+(p.diagnostic||'encaixe não confirmado');
+}
+function inspectSplits({lines,slots,missing=[]}){
+ const checks=slots.map(slot=>{
   try{return splitEvidence(lines,slot);}
   catch{return {single:false,reason:'Não foi possível medir o contorno'};}
- })};
+ });
+ const classifications=missing.map(p=>{
+  try{
+   const box=coverageBox(p.box);
+   const result=inspectMissing(lines,p);
+   if(box&&result.startsWith('Candidata')&&missing.some(other=>{
+    if(other===p)return false;
+    const b=coverageBox(other.box);
+    return b&&coverageOverlap(b,box)>.02*Math.min(coverageArea(b),coverageArea(box));
+   }))return 'Conferir · conflito entre propostas de texto ausente';
+   return result;
+  }
+  catch{return 'Inconclusiva · falha ao testar contorno ou encaixe';}
+ });
+ return {checks,classifications};
 }
