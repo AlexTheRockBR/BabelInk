@@ -1,3 +1,11 @@
+# BabelInk 0.9.71 — Conferência de regiões sobrepostas e balões na margem
+
+Salve um backup JSON antes de atualizar. Abra o mesmo CBZ e toque em **Revisar álbum sem usar IA**. A lista pode priorizar as prévias disponíveis. Confira pelo número da página.
+
+Quando uma fala encontrada se sobrepõe a uma região cadastrada, confira os dois textos e o recorte. A opção **Já traduzida · descartar proposta** só aparece para uma única região traduzida e ativa com forte sobreposição, sem erro de renderização registrado e com semelhança suficiente no OCR ou na tradução. Só use se a fala já estiver completa. Salvar e confirmar retira apenas a proposta. O texto, o contorno e a tradução existentes são mantidos. Em caso de dúvida, deixe pendente.
+
+A busca de falas próximas agora considera balões cortados pela margem direita física da página. A prévia exige consenso em pelo menos dois níveis e conferência manual. Se não houver encaixe, baixe o diagnóstico TXT. Ele registra os conflitos, as semelhanças e o resultado da busca próxima.
+
 # BabelInk 0.9.70 — Proteção da cobertura auditada
 
 Antes da atualização, salve o progresso atual em um novo JSON e guarde os backups anteriores. Abra o mesmo arquivo no mesmo navegador e perfil. Em **Recuperação e backup**, confira **Checkpoints disponíveis**. Use **Comparar backup JSON sem gravar** para comparar com um backup anterior do mesmo álbum. Essa ação não importa dados, não usa IA e não faz gravações no projeto.
