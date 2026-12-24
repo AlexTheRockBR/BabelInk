@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.79 · Atualização do app instalado
+
+- A instalação busca o HTML com a versão na URL e verifica a referência ao app.js antes de ativar o novo cache. Uma página de outra versão interrompe essa instalação.
+- A abertura pelo endereço padrão usa o HTML conferido pelo service worker ativo. A consulta de versão usa um endereço separado e não substitui a tela durante a leitura.
+- O rodapé permite verificar a publicação e abrir uma versão mais nova após confirmação, com o álbum fechado. A consulta não envia o quadrinho nem o progresso.
+- A limpeza automática de caches antigos fica restrita ao padrão de versões numéricas do BabelInk.
+
 ## 0.9.78 · Abertura e tela inicial
 
 - A abertura e o rodapé reservam a proporção de 3 para 1 do logo. O nome da marca fica visível até a imagem estar pronta. Se o carregamento falhar, o app tenta mais uma vez com o endereço da versão.

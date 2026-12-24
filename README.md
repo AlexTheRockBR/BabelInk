@@ -1,3 +1,19 @@
+# BabelInk 0.9.79 — Atualização do app instalado
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+Publique os 11 arquivos juntos na raiz do projeto e aguarde a conclusão do GitHub Pages. Abra pelo ícone com acesso à internet. Uma sessão anterior pode permanecer visível enquanto o service worker atualiza em segundo plano. Nesse caso, aguarde a instalação e volte a abrir pelo ícone. Não remova o app nem limpe os dados.
+
+O rodapé da 0.9.79 inclui **Verificar atualizações**. Quando houver versão mais nova, feche o quadrinho após salvar e confirme a abertura da nova versão. A consulta depende da conexão. O botão só aparece depois que a 0.9.79 carregar pela primeira vez.
+
+## GitHub
+
+```text
+BabelInk 0.9.79 — Validate the installed app shell and check for updates
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.78 — Abertura e tela inicial
 
 [Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)

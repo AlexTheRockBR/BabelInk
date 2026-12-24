@@ -1,6 +1,11 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.78](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.79](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+
+## Atualizações no iPhone
+
+- Testar a passagem do ícone com 0.9.77 para 0.9.79 no mesmo endereço. Verificar a publicação, o rodapé, o retorno offline e o progresso ao reabrir o mesmo CBZ.
+- Na próxima publicação, testar o aviso de nova versão com álbum aberto e o cancelamento antes de recarregar.
 
 ## Validação visual no iPhone
 
