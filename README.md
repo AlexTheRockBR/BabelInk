@@ -1,3 +1,19 @@
+# BabelInk 0.9.59 — Modo de leitura
+
+Abra o mesmo CBZ ou CBR e toque em **Ler quadrinho**. A página traduzida aparece quando há regiões renderizáveis. Uma página preservada ou sem tradução mostra o original. O leitor sinaliza traduções parciais conforme as regiões ativas conhecidas. Esse aviso não detecta falas ausentes do OCR.
+
+- Toque na página para esconder ou mostrar os controles. Deslize na horizontal, use as setas do teclado ou escolha a página pela barra. Em ampliação, volte ao zoom normal para deslizar entre páginas.
+- Use **Ver original** e **Ver tradução** para comparar. A leitura não chama a IA nem aprova propostas.
+- **Sair da leitura** retorna ao editor sem mover a página de trabalho. A última página aberta com sucesso fica salva separadamente por arquivo no armazenamento local do navegador, quando disponível. O marcador não integra o backup JSON.
+- **Revisar** abre a revisão em lote. O diagnóstico de geometria e os testes de OCR ficam em **Ferramentas avançadas**. **Revisar por página** mostra as pendências individuais.
+- O ajuste das linhas leva em conta as dimensões dos caracteres, dá preferência a quebras após a pontuação e evita deixar artigos e preposições isolados no fim da linha quando há espaço. A prévia e a exportação compartilham as regras. O resultado depende das fontes do dispositivo.
+
+## Publicação e teste
+
+Salve um backup JSON antes da atualização. Publique os oito arquivos juntos na raiz. Reabra o mesmo quadrinho no mesmo navegador. Compare os totais de progresso, teste a alternância original/tradução e a retomada. Verifique a legenda da página 26 e o balão de Bellino na 52 antes de aprovar as prévias. O motor de tradução continua sendo o Gemini. A automação integral e a escolha de provedores permanecem em desenvolvimento.
+
+## Histórico
+
 # BabelInk 0.9.58.1 — Legibilidade do nome
 
 O l de Babel tem uma curva na base e o I de Ink tem duas barras horizontais. O ajuste aparece na abertura, no cabeçalho e na assinatura do Narrative Engine. O ícone principal permanece o mesmo.
