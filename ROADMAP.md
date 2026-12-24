@@ -1,6 +1,11 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.77](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.78](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+
+## Validação visual no iPhone
+
+- Abrir pelo ícone e pelo Safari, repetir com **Rever abertura** e testar com conexão lenta. Conferir logo ou nome legível, sem caixa de imagem quebrada nem salto no layout.
+- Conferir o rodapé, o botão **Pular**, a área de toque de **Localizar cópias neste ambiente** e o retorno à tela inicial.
 
 ## Prioridade imediata · Validar a transferência no iPhone
 

@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.78 · Abertura e tela inicial
+
+- A abertura e o rodapé reservam a proporção de 3 para 1 do logo. O nome da marca fica visível até a imagem estar pronta. Se o carregamento falhar, o app tenta mais uma vez com o endereço da versão.
+- O cache prioriza a imagem local da versão instalada. Uma falha ao baixar o logo durante a instalação permite concluir a atualização dos demais arquivos.
+- O ícone da abertura ganhou recorte arredondado. A tela inicial separa o link de recuperação do aviso sobre o arquivo original.
+
 ## 0.9.77 · Transferência entre navegador e app instalado · 24/12/2026
 
 - O cabeçalho e a busca de cópias indicam o modo de abertura. A busca integrada mantém o quadrinho aberto e consulta o armazenamento do ambiente atual.

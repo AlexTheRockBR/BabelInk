@@ -1,3 +1,19 @@
+# BabelInk 0.9.78 — Abertura e tela inicial
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+Publique os 11 arquivos no mesmo endereço, mantendo os nomes e as maiúsculas. Quem já publicou a 0.9.77 pode atualizar apenas index.html, app.js, sw.js, recuperacao.html, README.md, CHANGELOG.md e ROADMAP.md se o PNG original estiver disponível.
+
+Confira a versão no rodapé e use **Rever abertura**. Se o logo demorar, o nome da marca ocupa o mesmo espaço. Abra o CBZ original para retomar o progresso. Não é necessário limpar os dados do site.
+
+## GitHub
+
+```text
+BabelInk 0.9.78 — Prevent broken opening logos and stabilize the home screen
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.77 — Transferência de progresso
 
 [Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Recuperação](recuperacao.html)

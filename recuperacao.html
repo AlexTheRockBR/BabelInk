@@ -8,7 +8,7 @@ article,details{padding:16px;border-radius:16px;background:#26232f;margin:14px 0
 button,input{box-sizing:border-box;max-width:100%;font:inherit;padding:10px;border:1px solid #d9bd82;border-radius:12px;background:#17151d;color:inherit}
 button{width:100%;font-weight:600}#scan{background:#d9bd82;color:#17151d}#status{margin-top:12px}button:disabled{opacity:.55}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}
 </style>
-<main><small>BabelInk · 0.9.77</small><h1>Localizar cópias</h1><p id="mode77"></p>
+<main><small>BabelInk · 0.9.78</small><h1>Localizar cópias</h1><p id="mode77"></p>
 <p>Somente leitura. A busca inclui outros álbuns e snapshots deste site no perfil atual. Nenhum progresso será gravado ou restaurado.</p>
 <button id="scan">Buscar cópias</button>
 <p id="status" role="status"></p>
@@ -24,7 +24,7 @@ function environment77(){
  return globalThis.navigator?.standalone===true||globalThis.matchMedia?.('(display-mode: standalone)')?.matches?'App instalado':'Navegador';
 }
 function origin77(kind){
- return {environment:environment77(),version:'0.9.77',exportedAt:new Date().toISOString(),kind};
+ return {environment:environment77(),version:'0.9.78',exportedAt:new Date().toISOString(),kind};
 }
 $('mode77').textContent=environment77()+' · A busca fica neste ambiente. No iPhone, consulte o Safari e o app instalado separadamente.';
 let rows=[],selected='';
