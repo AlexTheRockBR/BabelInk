@@ -595,13 +595,14 @@ function needsColorCheck(b){
  }finally{c.width=c.height=1;}
 }
 
-function recoverEnclosure(b,repair=false,dense=false){
+function recoverEnclosure(b,repair=false,dense=false,shift=false){
+ const rejected=new Set();
  const W=page.width,H=page.height,bw=(b.x1-b.x0)*W/1000,bh=(b.y1-b.y0)*H/1000;
  if(bw<16||bh<10)return {reason:'resolução insuficiente'};
- const X=Math.max(0,Math.floor(b.x0*W/1000-Math.max(16,bw*.7)));
- const Y=Math.max(0,Math.floor(b.y0*H/1000-Math.max(16,bh*.85)));
- const sw=Math.min(W-X,Math.ceil(b.x1*W/1000+Math.max(16,bw*.7))-X);
- const sh=Math.min(H-Y,Math.ceil(b.y1*H/1000+Math.max(16,bh*.85))-Y);
+ const X=Math.max(0,Math.floor(b.x0*W/1000-Math.max(16,bw*(shift?1.35:.7))));
+ const Y=Math.max(0,Math.floor(b.y0*H/1000-Math.max(16,bh*(shift?2.55:.85))));
+ const sw=Math.min(W-X,Math.ceil(b.x1*W/1000+Math.max(16,bw*(shift?1.35:.7)))-X);
+ const sh=Math.min(H-Y,Math.ceil(b.y1*H/1000+Math.max(16,bh*(shift?2.55:.85)))-Y);
  const k=Math.min(1,1050/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k);
  const c=new OffscreenCanvas(w,h);
  try{
@@ -624,7 +625,9 @@ function recoverEnclosure(b,repair=false,dense=false){
     const i=j*4;
     const dist=Math.max(Math.abs(pixels[i]-color[0]),Math.abs(pixels[i+1]-color[1]),Math.abs(pixels[i+2]-color[2]));
     const lum=.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
-    gray[j]=pixels[i+3]<245?0:dist<48?255-dist*2:lum<117?0:140;
+    // Neutral gray pixels at letter edges are antialiasing candidates.
+    const neutral=dense&&Math.min(...color)>214&&Math.max(pixels[i],pixels[i+1],pixels[i+2])-Math.min(pixels[i],pixels[i+1],pixels[i+2])<=20;
+    gray[j]=pixels[i+3]<245?0:neutral?(Math.round(lum)===140?141:Math.round(lum)):dist<48?255-dist*2:lum<117?0:140;
    }
    mask=bridgeGaps(gray,w,h,width,height,left+width/2,top+height/2);
   }
@@ -663,25 +666,34 @@ function recoverEnclosure(b,repair=false,dense=false){
     }
     const outer={x0:xx(x0),x1:xx(x1+1),y0:yy(y0),y1:yy(y1+1)};
     const area=coverageArea(outer),overlap=coverageOverlap(outer,b);
-    if(overlap/area<.34||overlap/coverageArea(b)<.52)continue;
+    if(shift){
+     const dx=Math.abs(outer.x0+outer.x1-b.x0-b.x1)/(2*(b.x1-b.x0));
+     const dy=Math.abs(outer.y0+outer.y1-b.y0-b.y1)/(2*(b.y1-b.y0));
+     const rw=(outer.x1-outer.x0)/(b.x1-b.x0),rh=(outer.y1-outer.y0)/(b.y1-b.y0);
+     if(rw<.65||rw>1.85||rh<.5||rh>2.1||dx>.90||dy>1.82||Math.hypot(dx,dy)<.40||(dx>.57&&dy>.83))continue;
+    }else if(overlap/area<.34||overlap/coverageArea(b)<.52){rejected.add('sobreposição insuficiente');continue;}
     const mw=x1-x0+1,mh=y1-y0+1;
-    if(mw<24||mh<14||count/(mw*mh)<.44)continue;
+    if(mw<24||mh<14||count/(mw*mh)<.44){rejected.add('área clara pequena ou fragmentada');continue;}
     const L=new Int32Array(h).fill(w),R=new Int32Array(h).fill(-1);
     for(let i=0;i<count;i++){
      const x=queue[i]%w,y=Math.floor(queue[i]/w);
      L[y]=Math.min(L[y],x);R[y]=Math.max(R[y],x);
     }
     const pad=Math.max(2,Math.ceil(Math.min(mw,mh)*.023)),spans=[];
-    let bands=0,prior=-10,strokes=0;let ink=0,total=0,light=0,inside=0,darkRows=0,invalid=false,texture=0;
+    let bands=0,prior=-10,strokes=0;let ink=0,total=0,light=0,inside=0,darkRows=0,invalid=false,texture=0,broken=false,chromatic=0;
     for(let y=y0+pad;y<=y1-pad;y++){
      let left=0,right=w-1;
      for(let j=y-pad;j<=y+pad;j++){left=Math.max(left,L[j]);right=Math.min(right,R[j]);}
      left+=pad;right-=pad;
      if(right-left<mw*.22)continue;
-     if(spans.length&&y!==spans.at(-1)[0]+1){invalid=true;break;}
+     if(spans.length&&y!==spans.at(-1)[0]+1){broken=true;break;}
      spans.push([y,left,right]);let row=0,run=0;
      for(let x=left;x<=right;x++){
       const v=gray[y*w+x];total++;if(repair&&v===140)texture++;
+      if(shift){
+       const m=4*(y*w+x),a=pixels[m],c=pixels[m+1],d=pixels[m+2];
+       if(Math.max(a,c,d)-Math.min(a,c,d)>35)chromatic++;
+      }
       if(v>=177)light++;
       if(v<135){
        row++;ink++;run++;if(run===1)strokes++;
@@ -691,8 +703,21 @@ function recoverEnclosure(b,repair=false,dense=false){
      }
      if(row>=2){darkRows++;if(y-prior>2)bands++;prior=y;}
     }
-    if((dense&&(bands<3||strokes<darkRows*5||inside<ink*.85))||invalid||texture>total*.045||spans.length<mh*.60||light<total*.62||ink<20||darkRows<4||ink/total<.012||ink/total>.30||inside<ink*(dense?.85:.88)){
-     reason='traços de texto ou margens inconclusivos · tinta '+Math.round(100*ink/Math.max(1,total))+'% · dentro da caixa '+Math.round(100*inside/Math.max(1,ink))+'% · '+bands+' faixas';continue;
+    const issues=[],pct=(v,n=total)=>Math.round(v*100/Math.max(1,n))+'%';
+    if(dense&&bands<3)issues.push('menos de 3 faixas');
+    if(dense&&strokes<darkRows*5)issues.push('poucos traços por linha');
+    if(shift&&(bands<1||bands>3||strokes<darkRows*3||chromatic>total*.012||light<total*.74||ink<total*.025))issues.push('área vizinha sem padrão de fala curta');
+    if(invalid)issues.push('traço contínuo acima de 46% da largura');
+    if(broken)issues.push('margem interrompida');
+    if(texture>total*.045)issues.push('textura '+pct(texture)+' acima de 4,5%');
+    if(spans.length<mh*.60)issues.push('altura útil '+pct(spans.length,mh)+' abaixo de 60%');
+    if(light<total*.62)issues.push('fundo claro '+pct(light)+' abaixo de 62%');
+    if(ink<20||darkRows<4)issues.push('poucos pixels ou linhas com tinta');
+    if(ink/total<.012||ink/total>.30)issues.push('tinta fora de 1,2–30%');
+    if(!shift&&inside<ink*(dense?.85:.88))issues.push('texto fora da caixa');
+    if(issues.length){
+     reason=issues.join(', ')+' · tinta '+pct(ink)+' · dentro da caixa '+pct(inside,ink)+' · '+bands+' faixas';
+     rejected.add(issues.join(', '));continue;
     }
     const path=spans.map(([y,l])=>[xx(l),yy(y+.5)]).concat(spans.slice().reverse().map(([y,l,r])=>[xx(r),yy(y+.5)]));
     const q={x0:Math.min(...path.map(v=>v[0])),x1:Math.max(...path.map(v=>v[0])),y0:path[0][1],y1:yy(spans.at(-1)[0]+.5),contour:path,kind:count/(mw*mh)>.80?'caixa provável':'balão provável',adaptive:true,reconstructed:true};
@@ -701,48 +726,55 @@ function recoverEnclosure(b,repair=false,dense=false){
      q.recoveryMethod=count/(mw*mh)>.80?'legenda com fundo uniforme':'balão com borda recomposta';
     }
     if(dense)q.recoveryMethod='corpo do balão com várias linhas';
+    if(shift){q.relocated=true;q.recoveryMethod='balão vizinho';}
     candidates.push({q,cut,score:overlap/(area+coverageArea(b)-overlap)});
    }
   }
   candidates.sort((a,b)=>b.score-a.score);
-  if(!candidates.length)return {reason};
+  if(!candidates.length)return {reason,detail:[...rejected].slice(0,5).join(' / ')|| (dense?'sem corpo central largo e contínuo':'sem área fechada compatível')};
   const best=candidates[0],similar=t=>coverageOverlap(best.q,t.q)/(coverageArea(best.q)+coverageArea(t.q)-coverageOverlap(best.q,t.q));
-  if(candidates.some(t=>t.score>=best.score-.10&&similar(t)<.78))return {reason:'mais de um contorno plausível'};
+  if(candidates.some(t=>(shift||t.score>=best.score-.10)&&similar(t)<.78))return {reason:'mais de um contorno plausível'};
   const votes=new Set(candidates.filter(t=>similar(t)>.89&&maskOverlap(best.q,t.q)>.93).map(t=>t.cut)).size;
   return votes>=2?{box:best.q,votes}:{reason:'contorno instável entre níveis de luminosidade'};
  }finally{c.width=c.height=1;}
 }
 // Find one ruled caption near a wide, vertically displaced proposal.
-function ruledCaption(b,text){
+function ruledCaption(b,text,trace=[]){
  const W=page.width,H=page.height,bw=W*(b.x1-b.x0)/1000,bh=H*(b.y1-b.y0)/1000;
  if(bw<Math.max(130,bh*5)||bh<8||text.trim().length<18)return null;
- const x=Math.max(0,Math.floor(W*b.x0/1000-bw*.3)),y=Math.max(0,Math.floor(H*b.y0/1000-bh*2));
- const w=Math.min(W-x,Math.ceil(b.x1*W/1000+bw*.3)-x),h=Math.min(H-y,Math.ceil(b.y1*H/1000+2*bh)-y);
+ const x=Math.max(0,Math.floor(W*b.x0/1000-bw*.45)),y=Math.max(0,Math.floor(H*b.y0/1000-bh*2));
+ const w=Math.min(W-x,Math.ceil(b.x1*W/1000+bw*.45)-x),h=Math.min(H-y,Math.ceil(b.y1*H/1000+2*bh)-y);
  const c=new OffscreenCanvas(w,h);
  try{
   const ctx=c.getContext('2d');ctx.drawImage(page,x,y,w,h,0,0,w,h);
   const d=ctx.getImageData(0,0,w,h).data;
-  const dark=(i,j)=>{const k=(j*w+i)*4;return Math.max(d[k],d[k+1],d[k+2])<145};
+  const dark=(i,j,limit=145)=>{const k=(j*w+i)*4;return Math.max(d[k],d[k+1],d[k+2])<limit};
   const cx=Math.round((b.x0+b.x1)*W/2000-x),cy=(b.y0+b.y1)*H/2000-y;
   const a=Math.round(cx-bw*.32),z=Math.round(cx+bw*.32),rules=[],options=[];
   for(let j=0;j<h;j++){
-   let n=0;for(let i=a;i<=z;i++)if(dark(i,j))n++;
-   if(n<(z-a+1)*.89)continue;
+   let n=0;for(let i=a;i<=z;i++)if(dark(i,j,176)&&Math.min(d[(j*w+i)*4],d[(j*w+i)*4+1],d[(j*w+i)*4+2])>Math.max(d[(j*w+i)*4],d[(j*w+i)*4+1],d[(j*w+i)*4+2])-45)n++;
+   if(n<(z-a+1)*.83)continue;
    if(rules.length&&rules.at(-1)[1]>=j-2)rules.at(-1)[1]=j;
    else rules.push([j,j]);
   }
+  const failures=new Set();
   for(let k=1;k<rules.length;k++){
    const top=rules[k-1][1]+1,end=rules[k][0]-1,ht=end-top+1;
-   if(ht<Math.max(14,bh*.44)||ht>bh*2||Math.abs((top+end)/2-cy)>bh*1.4)continue;
+   if(ht<Math.max(11,bh*.31)||ht>bh*2||Math.abs((top+end)/2-cy)>bh*1.75){failures.add('altura ou distância incompatível');continue;}
    function side(start,step){
     for(let i=start;i>=0&&i<w;i+=step){
-     let n=0;for(let j=top;j<=end;j++)if(dark(i,j))n++;
+     let n=0;for(let j=top;j<=end;j++){
+      const k=(j*w+i)*4;
+      const hi=Math.max(d[k],d[k+1],d[k+2]),lo=Math.min(d[k],d[k+1],d[k+2]);
+      if(hi<145||(hi<176&&hi-lo<30))n++;
+     }
      if(n>=ht*.75)return i;
     }
    }
    const left=side(a,-1),right=side(z,1),width=right-left;
-   if(!Number.isFinite(width)||width<bw*.76||width>bw*1.45||width<ht*6)continue;
-   const pad=Math.max(2,Math.ceil(ht*.06)),L=left+pad,R=right-pad,T=top+pad,B=end-pad;
+   if(!Number.isFinite(width)){failures.add('lateral ausente');continue;}
+   if(width<bw*.76||width>bw*1.5||width<ht*6){failures.add('largura incompatível');continue;}
+   const pad=Math.max(1,Math.ceil(ht*.05)),L=left+pad,R=right-pad,T=top+pad,B=end-pad;
    let ink=0,white=0,other=0,runs=0,rows=0;
    for(let j=T;j<=B;j++){
     let count=0,run=0;
@@ -756,36 +788,53 @@ function ruledCaption(b,text){
     if(count>width*.65||((j===T||j===B)&&count>1))other+=width;
    }
    const area=(R-L+1)*(B-T+1);
-   if(ink<area*.022||ink>area*.32||white<area*.61||other>area*.012||rows<4||runs<rows*6)continue;
+   const fail=[];
+   if(ink<area*.022||ink>area*.32)fail.push('densidade de tinta');
+   if(white<area*.61)fail.push('fundo escuro');
+   if(other>area*.012)fail.push('cor ou margem ocupada');
+   if(rows<4||runs<rows*6)fail.push('traços insuficientes');
+   if(fail.length){failures.add(fail.join(', '));continue;}
    const x0=(L+x)*1000/W,x1=(R+x)*1000/W,y0=(T+y)*1000/H,y1=(B+y)*1000/H;
-   options.push({x0,x1,y0,y1,kind:'caixa provável',adaptive:true,reconstructed:true,
+   options.push({x0,x1,y0,y1,kind:'caixa provável',adaptive:true,reconstructed:true,relocated:true,
     contour:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],recoveryMethod:'legenda delimitada por quatro bordas'});
   }
+  trace.push('Legenda · '+rules.length+' bordas horizontais · '+options.length+' faixas válidas'+(options.length>1?' · ambígua':rules.length<2?' · faltam bordas':failures.size?' · '+[...failures].join(' / '):''));
   return options.length===1?options[0]:null;
  }finally{c.width=c.height=1;}
 }
 
-async function missingPreview(lines,p,boxes){
+async function missingPreview(lines,p,boxes,trace=[]){
+ const record=(name,r)=>{trace.push(name+' · '+(r.box?'contorno localizado':r.reason)+(r.detail?' · '+r.detail:''));return r;};
  const box=coverageBox(p.box);
  if(!box||p.approvedBox||p.certain!==true||!p.original?.trim()||!p.translation?.trim())return {reason:'Conferir · proposta sem confirmação'};
  const copy={...p},temp={lines,coverage:{proposals:[copy]}};
  let line,source='contorno detectado';
  const resolved=coverageResolve(temp,copy),colored=needsColorCheck(box);
+ trace.push('Caixa original [topo, esquerda, base, direita] em milésimos · '+p.box.join(', ')+' · '+page.width+' × '+page.height+' px');
+ trace.push('Busca inicial · '+(resolved?(colored?'conferir cor':'contorno localizado'):copy.diagnostic||'inconclusiva'));
  if(resolved&&!colored)line=temp.lines.at(-1);
  else{
   if(!resolved&&copy.diagnostic!=='Contorno seguro não localizado')return {reason:'Conferir · '+(copy.diagnostic||'encaixe inconclusivo')};
-  let found=recoverEnclosure(box,colored);
+  let found=record(colored?'Fundo colorido':'Área clara',recoverEnclosure(box,colored));
   if(!colored&&!found.box&&found.reason!=='mais de um contorno plausível'){
    splitPhase('busca de bordas interrompidas e legendas');
-   found=recoverEnclosure(box,true);
+   found=record('Bordas',recoverEnclosure(box,true));
   }
   if(!found.box&&!/plausível|instável entre/.test(found.reason)){
    if(p.original.length>=42&&box.x1-box.x0<750){
-    const body=recoverEnclosure(box,true,true);
-    if(body.box)found=body;
+    const body=record("Várias linhas",recoverEnclosure(box,true,true));
+    if(body.box||/plausível|instável entre/.test(body.reason))found=body;
    }
-   const strip=!found.box&&ruledCaption(box,p.original);
+   const strip=!found.box&&!/plausível|instável entre/.test(found.reason)&&ruledCaption(box,p.original,trace);
    if(strip)found={box:strip};
+   const key=autoText(p.original);
+   if(!found.box&&lines.some(l=>autoText(l.text)===key))trace.push('Busca próxima suspensa · texto idêntico já registrado na página');
+   if(!found.box&&key.length>=4&&key.length<=16&&!/plausível|instável entre/.test(found.reason)&&
+      (box.x1-box.x0)*page.width<4*(box.y1-box.y0)*page.height&&
+      !lines.some(l=>autoText(l.text)===key)){
+    const adjacent=record('Busca próxima',recoverEnclosure(box,false,false,true));
+    if(adjacent.box||/plausível|instável entre/.test(adjacent.reason))found=adjacent;
+   }
   }
   if(!found.box){
    const near=lines.findIndex(l=>l.bbox&&autoText(l.text||'')===autoText(p.original)&&l.translation?.trim());
@@ -795,6 +844,7 @@ async function missingPreview(lines,p,boxes){
   line={text:p.original.trim(),translation:p.translation.trim(),bbox:found.box,italic:!!p.italic,confidence:74,qualityReview:'confirmed',coverageAdded:true,spatialValidated:true};
  }
  const q=line.bbox;
+ trace.push('Área candidata · '+[q.y0,q.x0,q.y1,q.x1].map(Math.round).join(', '));
  if(lines.some(l=>l.bbox&&maskOverlap(l.bbox,q)>.005))return {reason:'Conferir · conflito com região existente ou preservada'};
  if(boxes.some(b=>coverageOverlap(q,b)>.02*Math.min(coverageArea(q),coverageArea(b))))return {reason:'Conferir · conflito entre propostas'};
  const drawn=new OffscreenCanvas(1,1),crop=new OffscreenCanvas(1,1);
@@ -817,13 +867,13 @@ async function inspectSplits({lines,slots,missing=[],protectedBoxes=[]}){
   try{return splitEvidence(lines,slot);}
   catch{return {single:false,reason:'Não foi possível medir o contorno'};}
  });
- const classifications=[],previews=[];
+ const classifications=[],previews=[],diagnostics=missing.map(()=>[]);
  for(const [j,p] of missing.entries()){
   try{
    const status=inspectMissing(lines,p);
    if(status){classifications[j]=status;continue;}
    const boxes=missing.filter(other=>other!==p).map(other=>coverageBox(other.box)).filter(Boolean).concat(protectedBoxes);
-   const item=await missingPreview(lines,p,boxes);
+   const item=await missingPreview(lines,p,boxes,diagnostics[j]);
    classifications[j]=item.reason;
    if(item.line)previews[j]=item;
   }catch{classifications[j]='Inconclusiva · falha ao testar contorno ou encaixe';}
@@ -834,5 +884,5 @@ async function inspectSplits({lines,slots,missing=[],protectedBoxes=[]}){
    previews[j].conflict=previews[k].conflict=true;
   }
  }
- return {checks,classifications,previews:previews.map(v=>v?.conflict?null:v)};
+ return {checks,classifications,diagnostics,previews:previews.map(v=>v?.conflict?null:v)};
 }

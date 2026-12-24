@@ -1,3 +1,63 @@
+# BabelInk 0.9.57 — Revisão de textos fora de posição
+
+## Instalação
+
+Guarde o backup do progresso e o quadrinho original. Extraia os oito arquivos e envie o conteúdo diretamente para a raiz do mesmo repositório na branch main. Aguarde a publicação, recarregue no mesmo navegador e confira a versão no rodapé. O ícone original do BabelInk continua sendo icon.png. A assinatura da tecnologia em desenvolvimento permanece no rodapé e na documentação.
+
+## Como testar
+
+1. Abra o mesmo quadrinho e confira o progresso recuperado.
+2. Deixe Página de teste em branco e toque em Analisar separações e textos ausentes.
+3. Na aba Textos ausentes, baixe o diagnóstico inicial TXT antes de salvar. O relatório registra as áreas em milésimos da página, as buscas executadas e os motivos de rejeição. Um intervalo de tinta corresponde a traços na imagem e pode incluir mais de uma letra.
+4. Compare o original com cada prévia. Confira a fala e a tradução, o enquadramento, o contorno e o desenho. Deixe desmarcados os casos duvidosos. O botão Salvar reúne as decisões das duas abas.
+
+## O que mudou
+
+- Para falas curtas fora de posição, a análise procura um único balão próximo com traços compatíveis. Uma área vizinha pode conter outra fala. A busca é geométrica e a confirmação é manual.
+- Em balões claros com várias linhas, a busca distingue tons de cinza nas bordas das letras da textura colorida.
+- Para legendas estreitas, a busca aceita caixas mais baixas e deslocamentos verticais maiores. Exige quatro bordas e rejeita resultados ambíguos.
+- A análise local reutiliza a tradução existente. Ela não corrige erros linguísticos e não grava decisões durante o diagnóstico.
+
+## BabelInk Narrative Engine™
+
+<img src="./BabelInk-Narrative-Engine.png" alt="BabelInk Narrative Engine™" width="480">
+
+O Narrative Engine é uma tecnologia em desenvolvimento. O objetivo é manter a voz dos personagens e a continuidade da história entre balões, páginas e volumes.
+
+A pena dourada vem da marca BabelInk. As ramificações representam as conexões entre falas e acontecimentos. O símbolo e o nome formam uma assinatura horizontal. O ícone principal do aplicativo continua sendo icon.png.
+
+[Baixar a arte original em PNG](./BabelInk-Narrative-Engine.png) · 2172 × 724 px · proporção 3:1
+
+Preserve o fundo grafite e as proporções da imagem nos temas claro e escuro. Mantenha o PNG na raiz, ao lado do index.html, nas próximas versões. A página, este documento e o cache offline usam o mesmo arquivo.
+
+SHA-256 do PNG original — `55b0093f0413809f76df625932263cd065db32b3dd9daac91ba3c5920b01c4d0`
+
+## Histórico
+
+# BabelInk 0.9.56-marca
+
+Esta edição incorpora a identidade visual do Narrative Engine ao rodapé e mantém as funções da versão 0.9.56.
+
+## BabelInk Narrative Engine™
+
+<img src="./BabelInk-Narrative-Engine.png" alt="BabelInk Narrative Engine™" width="480">
+
+O Narrative Engine é uma tecnologia em desenvolvimento. O objetivo é manter a voz dos personagens e a continuidade da história entre balões, páginas e volumes.
+
+A pena dourada vem da marca BabelInk. As ramificações representam as conexões entre falas e acontecimentos. O símbolo e o nome formam uma assinatura horizontal. O ícone principal do aplicativo continua sendo icon.png.
+
+[Baixar a arte original em PNG](./BabelInk-Narrative-Engine.png) · 2172 × 724 px · proporção 3:1
+
+Preserve o fundo grafite e as proporções da imagem nos temas claro e escuro. Mantenha o PNG na raiz, ao lado do index.html, nas próximas versões. A página, este documento e o cache offline usam o mesmo arquivo.
+
+SHA-256 do PNG original — `55b0093f0413809f76df625932263cd065db32b3dd9daac91ba3c5920b01c4d0`
+
+## Publicação
+
+Envie os oito arquivos extraídos para a raiz do repositório e aguarde a publicação no GitHub Pages. Confira o logo e a identificação 0.9.56-marca no rodapé. Esta edição mantém o formato do backup e dispensa uma nova auditoria.
+
+## Histórico
+
 # BabelInk 0.9.56 — Posição das legendas e balões com várias linhas
 
 ## Atualização
