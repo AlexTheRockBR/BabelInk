@@ -1,3 +1,21 @@
+# BabelInk 0.9.60 — Traço e revisão em lote
+
+O novo estilo padrão BabelInk Traço usa letras vetoriais desenhadas para o aplicativo. Os diálogos têm leve inclinação. Caixas de narração identificadas e faixas largas usam letras mais estreitas e retas. A leitura, as prévias e o CBZ usam o mesmo desenho. Em Ajustes de lettering é possível voltar ao estilo anterior. Com a caixa alta desativada ou caracteres sem desenho próprio, o trecho usa uma fonte do sistema.
+
+O indicador da barra de leitura fica mais alto para preservar a visibilidade do aviso.
+
+## Recuperar traduções
+
+Abra Revisar e escolha Analisar separações e textos ausentes. Deixe o campo de teste vazio para percorrer o álbum. A análise usa as propostas já salvas, sem chamadas adicionais à IA. Em Textos ausentes, o botão Selecionar traduções com encaixe verificado aparece quando há candidatas. A seleção inclui as prévias com contorno detectado, três níveis de confirmação ou quatro bordas. Exclui deslocamentos para balões vizinhos, repetições identificadas, ajustes manuais e prévias sem encaixe. As edições continuam disponíveis individualmente.
+
+Confira os textos e as sugestões da aba Separações antes de salvar. O encaixe visual não verifica a qualidade da tradução. Cancele a confirmação para corrigir o texto, atualizar a prévia e incluí-la individualmente. Após salvar, gere de novo o CBZ para incorporar as alterações. Propostas inconclusivas continuam pendentes.
+
+## Atualização
+
+Faça backup JSON e publique os oito arquivos juntos. Reabra o mesmo arquivo no mesmo navegador. Confira o novo lettering na página 4 e as pendências nas páginas 26 e 52 do álbum de teste. Não é necessário traduzir de novo.
+
+## Histórico
+
 # BabelInk 0.9.59.1 — Navegação no leitor
 
 Ao arrastar a barra, veja o destino no topo e no indicador dourado acima do dedo. A imagem e o marcador de leitura só mudam após confirmar o destino e carregar a página. Com os controles visíveis, “Tradução · conferir textos” indica propostas de textos ausentes ainda em revisão. Essa indicação depende da auditoria salva. Nenhuma proposta é aplicada automaticamente.
