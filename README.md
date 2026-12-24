@@ -1,3 +1,7 @@
+# BabelInk 0.9.63 — Corrigir a fala sem dividir o balão
+
+Em Revisar álbum sem usar IA, abra Conferir região. Para uma proposta única de confiança média com vínculo exclusivo, contorno válido e encaixe verificado, compare a imagem com o OCR e a prévia. Use **Usar proposta sem dividir** para trocar o OCR e a tradução juntos. Confira o resumo e salve. **Manter texto atual sem dividir** descarta a proposta sem corrigir o texto. A correção é opcional e nunca pré-selecionada. Gere novamente qualquer CBZ anterior para incorporar a mudança.
+
 # BabelInk 0.9.62 — Revisão local do álbum
 
 Reabra o mesmo arquivo e compare o progresso com a versão anterior. O botão **Revisar álbum sem usar IA** aparece na tela de progresso quando há propostas de textos ausentes ou de separação. Ele examina essas duas categorias em todo o álbum, mesmo que haja um número no campo Página de teste. A análise usa imagens do arquivo e traduções salvas localmente. Não inicia uma nova tradução ou auditoria.
