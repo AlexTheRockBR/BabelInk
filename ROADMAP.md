@@ -1,8 +1,17 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.75](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.77](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
-## Prioridade imediata · Validar a 0.9.75 no iPhone
+## Prioridade imediata · Validar a transferência no iPhone
+
+O teste anterior encontrou dois estados do mesmo álbum. O navegador tinha 469 registros e 60 auditorias. O app instalado tinha 428 registros e 3 auditorias. Após a transferência manual, o app mostrou 60 de 60 páginas elegíveis auditadas e os dois balões da página 40 preenchidos. O caso orienta os testes da nova interface.
+
+- Conferir os rótulos ao abrir pelo ícone e pelo link. Verificar que a busca de cópias mantém o ambiente de origem e que voltar preserva o álbum.
+- Usar um álbum de teste para comparar nos dois sentidos. Cancelar antes de gravar, verificar o bloqueio de perda de auditorias e reabrir depois de uma confirmação válida.
+- Verificar se as mensagens distinguem falta de espaço para uma cópia adicional de falha no salvamento principal.
+- Avaliar comparação detalhada por região e sincronização opcional com resolução de conflitos. Preservar o uso local sem conta.
+
+## Cenários de regressão da 0.9.75 em cópia de teste
 
 Usar o mesmo CBZ de teste, com as cinco propostas de separação ainda pendentes. Registrar a versão, os contadores antes e depois e o diagnóstico TXT quando uma decisão divergir do esperado.
 

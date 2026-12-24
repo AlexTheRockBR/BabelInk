@@ -1,3 +1,54 @@
+# BabelInk 0.9.77 — Transferência de progresso
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Recuperação](recuperacao.html)
+
+Publique os 11 arquivos juntos na raiz do site. Preserve o endereço de instalação e os dados do site. Confira a versão no rodapé ao reabrir pelo ícone e pelo navegador.
+
+## Levar um projeto para outro ambiente
+
+No iPhone, o app instalado e o Safari podem ter históricos e progressos diferentes. O rótulo indica como o BabelInk foi aberto. Ele não identifica o dispositivo nem o perfil do usuário.
+
+1. Na origem, abra **Recuperação e backup** e escolha **Salvar backup do progresso**. Mantenha o CBZ ou CBR original.
+2. No destino, abra o mesmo quadrinho e salve uma cópia do progresso atual. Use **Comparar backup JSON sem gravar** e selecione o JSON da origem.
+3. Confira as auditorias e as diferenças. O horário indica a exportação, inclusive quando a cópia é antiga. Se já estiver tudo igual, encerre aqui.
+4. Escolha **Carregar backup comparado** para abrir a cópia em memória. Confira o conteúdo. **Confirmar progresso recuperado** substitui o progresso do álbum inteiro nesse ambiente. A transferência não mescla edições.
+5. Reabra pelo mesmo caminho e confira o resultado. Guarde o JSON. As mudanças futuras não são sincronizadas automaticamente.
+
+## GitHub
+
+```text
+BabelInk 0.9.77 — Identify storage environments and transfer reviewed backups
+
+Keep recovery search in the current environment. Label JSON exports,
+reuse the compared backup and require confirmation before saving.
+Include 0.9.76 recovery search and reserve protection. Update documentation.
+```
+
+# BabelInk 0.9.76 — Localizar cópias
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Recuperação](recuperacao.html)
+
+Publique os 11 arquivos na mesma pasta. Antes de abrir o álbum, use **Localizar cópias neste ambiente** no mesmo perfil do Safari em que fez a revisão. A página de recuperação também funciona publicada sozinha no mesmo site. Abrir o HTML pelo app Arquivos não dá acesso aos dados do site.
+
+1. Toque em **Buscar cópias**. Confira o número de páginas auditadas, os registros e a data. Várias entradas podem conter os mesmos dados.
+2. Use **Identificar um CBZ ou CBR** com o arquivo original. A identificação usa o tamanho e amostras das extremidades do arquivo. O prefixo exibido serve para facilitar a leitura. A comparação usa o identificador completo.
+3. Baixe cada cópia de interesse em JSON e confirme o número total de páginas do quadrinho. O valor sugerido conta páginas salvas e pode ser menor que o total em projetos incompletos.
+4. Use **Comparar backup JSON sem gravar** apenas no projeto correspondente. Nunca altere a chave de um backup para forçar a importação.
+
+A busca lê apenas dados disponíveis neste site e perfil. O histórico não é sincronizado entre perfis. Uma lista vazia não comprova exclusão. A versão não recupera dados apagados.
+
+## GitHub
+
+```text
+BabelInk 0.9.76 — Add read-only recovery search and preserve reserve copies
+
+Inspect saved projects and unindexed snapshots before opening a comic.
+Verify the selected copy before JSON download and preserve existing
+reserve checkpoints on timestamp-only saves. Update release documentation.
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.75 — Narração, OCR e balões conjugados
 
 [Histórico de alterações](CHANGELOG.md) · [Roadmap até a versão 1.0](ROADMAP.md)

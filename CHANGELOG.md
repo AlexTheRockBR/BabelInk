@@ -2,6 +2,20 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.77 · Transferência entre navegador e app instalado · 24/12/2026
+
+- O cabeçalho e a busca de cópias indicam o modo de abertura. A busca integrada mantém o quadrinho aberto e consulta o armazenamento do ambiente atual.
+- A seção de recuperação explica como levar o progresso de um ambiente para outro. A comparação mostra origem e destino e permite carregar o JSON já conferido. O resultado anterior é limpo ao carregar o projeto.
+- Backups do projeto, snapshots baixados e cópias recuperadas registram ambiente, versão, horário e tipo de exportação. Arquivos anteriores continuam compatíveis e aparecem com origem desconhecida.
+- A confirmação identifica onde o progresso será substituído. A transferência permanece manual. A versão mantém as validações de álbum e de perda de auditorias.
+
+## 0.9.76 · Busca de cópias em modo de leitura
+
+- A página de recuperação lista cópias locais, independentes, proteções, reservas e snapshots, inclusive os que perderam a referência no índice. Cada entrada mostra o prefixo do identificador, a data e os totais do progresso.
+- É possível identificar um arquivo sem importar o álbum e baixar um JSON com a chave original. A página verifica se a cópia mudou desde a busca.
+- Gravações que mudam apenas o horário preservam uma reserva existente. Ajuste de singular no resumo de separações.
+- Diagnóstico em aberto no Safari. O backup analisado continha 428 registros e 3 páginas auditadas. A disponibilidade da versão com 60 auditorias ainda precisa ser confirmada.
+
 ## 0.9.75 · Narração, OCR e balões conjugados
 
 - A revisão local reconhece caixas narrativas largas e sugere manter o texto em uma única região. O usuário confere a seleção antes de salvar.
