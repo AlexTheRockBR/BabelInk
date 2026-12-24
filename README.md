@@ -1,3 +1,7 @@
+# BabelInk 0.9.64 — Conferência de ruído no OCR
+
+Em Revisar álbum sem usar IA, abra Conferir região. Quando a proposta de um único balão reproduz a sequência de palavras e o OCR contém um dígito inicial isolado e uma ou duas letras minúsculas extras, o aplicativo pode oferecer **Corrigir só o OCR** após consenso visual e teste de encaixe. Confira o dígito e todas as palavras na imagem antes de selecionar. Números divergentes continuam bloqueando a seleção automática. O resumo mostra o novo OCR e a tradução preservada. Manter texto atual descarta a proposta. A opção de manter o texto fica após a comparação.
+
 # BabelInk 0.9.63 — Corrigir a fala sem dividir o balão
 
 Em Revisar álbum sem usar IA, abra Conferir região. Para uma proposta única de confiança média com vínculo exclusivo, contorno válido e encaixe verificado, compare a imagem com o OCR e a prévia. Use **Usar proposta sem dividir** para trocar o OCR e a tradução juntos. Confira o resumo e salve. **Manter texto atual sem dividir** descarta a proposta sem corrigir o texto. A correção é opcional e nunca pré-selecionada. Gere novamente qualquer CBZ anterior para incorporar a mudança.
