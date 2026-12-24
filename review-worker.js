@@ -448,7 +448,14 @@ function autoSplit(d,p){const old=proposalTarget(d,p),group=d.coverage.proposals
  if(pair)splitPhase('balões interligados separados');
  d.lines=[...others,...ls];d.coverage.proposals=d.coverage.proposals.filter(q=>!group.includes(q));d.coverage.added=(d.coverage.added||0)+ls.length;return group.length;
 }
-self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='editPreview'){self.postMessage(await renderMissingPreview(data.line,'edição local'));return;}if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation,proposalIndex}=e.data;settings=opts;if(typeof OffscreenCanvas==='undefined')throw Error('OffscreenCanvas indisponível');bitmap=await createImageBitmap(blob);page=new OffscreenCanvas(bitmap.width,bitmap.height);page.naturalWidth=bitmap.width;page.naturalHeight=bitmap.height;page.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;if(operation==='validate68'){
+ const canvas=new OffscreenCanvas(1,1);
+ try{
+  const stats=renderTranslation(page,data,canvas);
+  self.postMessage({...stats,issue:activeLines(data).find(l=>l.renderIssue)?.renderIssue||''});
+ }finally{canvas.width=canvas.height=1;}
+ return;
+}if(operation==='editPreview'){self.postMessage(await renderMissingPreview(data.line,'edição local'));return;}if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
 
 // Project the dark pixels inside an existing OCR contour onto slanted axes.
 // Accept a gap only when both the text and the envelope shift sideways.

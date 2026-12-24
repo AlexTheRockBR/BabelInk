@@ -1,3 +1,9 @@
+# BabelInk 0.9.68 — Verificação local de prévias pendentes
+
+Salve uma cópia JSON do progresso antes de atualizar. Abra o mesmo quadrinho e toque em **Revisar álbum sem usar IA**. O aplicativo testa as páginas com o aviso “Traduzida (prévia não verificada)” usando o lettering atual. Em seguida, abre a revisão de propostas se houver alguma.
+
+Cada página é renderizada separadamente. A verificação só é registrada quando todas as regiões ativas foram desenhadas sem erros. Se houver falha, confira o aviso no painel de progresso e abra a página para verificar o encaixe. Esta etapa não altera textos, contornos ou decisões de revisão. A cobertura auditada e as propostas ainda pendentes têm contadores próprios.
+
 # BabelInk 0.9.67 — Recuperação de leitura
 
 Guarde o backup anterior. Em caso de bloqueio, use **Recuperação e backup → Verificar cópias sem gravar**. O botão relê os checkpoints sem restaurar ou substituir dados. Só libera a revisão quando as duas cópias principais confirmadas coincidem com a melhor cópia e o projeto aberto, sem falhas de leitura ou redução do progresso protegido. Se a divergência persistir, confira os horários e registros antes de qualquer restauração.
