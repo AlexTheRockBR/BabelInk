@@ -1,3 +1,17 @@
+# BabelInk 0.9.62 — Revisão local do álbum
+
+Reabra o mesmo arquivo e compare o progresso com a versão anterior. O botão **Revisar álbum sem usar IA** aparece na tela de progresso quando há propostas de textos ausentes ou de separação. Ele examina essas duas categorias em todo o álbum, mesmo que haja um número no campo Página de teste. A análise usa imagens do arquivo e traduções salvas localmente. Não inicia uma nova tradução ou auditoria.
+
+O resumo mostra quantas páginas distintas têm itens no lote, a quantidade de propostas de textos ausentes e os grupos de separação. A contagem pode diferir da fila geral, que também inclui outras pendências. Os itens selecionados aparecem primeiro. Manter um balão inteiro remove a sugestão de separação correspondente. Use Ver prévia e editar ou Conferir região para inspecionar o item. Voltar à revisão conserva a seleção na sessão. Salvar grava as decisões selecionadas. Quando não há seleção, o resumo oferece a revisão individual. Fechar a revisão sem salvar descarta a seleção.
+
+**Baixar diagnóstico inicial TXT** gera um relatório da análise antes da gravação. Ele pode conter trechos da obra. Confira o conteúdo antes de compartilhar. O relatório não substitui o backup JSON.
+
+## Publicação
+
+Faça o backup JSON, publique os oito arquivos na raiz do GitHub Pages e confira a versão no rodapé. No álbum de teste, a referência antes desta atualização é 61 páginas concluídas ou preservadas, 60 auditadas e 10 na fila. A atualização não altera a tradução da página 26 já salva.
+
+## Histórico
+
 # BabelInk 0.9.61 — Legendas e recuperação assistida
 
 ## Leitura
