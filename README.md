@@ -1,3 +1,23 @@
+# BabelInk 0.9.56 — Posição das legendas e balões com várias linhas
+
+## Atualização
+
+1. Mantenha o backup JSON e o quadrinho original. Se salvou novas decisões, atualize o backup.
+2. Extraia o arquivo ZIP e envie os sete arquivos diretamente à raiz do mesmo repositório, na branch main. Confirme o commit.
+3. Aguarde a publicação em Actions, recarregue o site no mesmo navegador e confira a versão 0.9.56. Abra o mesmo quadrinho e confira o progresso. Evite apagar os dados do site.
+
+## Teste local
+
+Deixe Página de teste em branco e toque em Analisar separações e textos ausentes. Em Textos ausentes, use Baixar diagnóstico inicial TXT antes de salvar qualquer decisão. A análise usa as propostas existentes e as imagens originais.
+
+A busca adicional por uma legenda deslocada requer uma única faixa compatível com quatro bordas e traços de letras sobre fundo claro. Em balões com várias linhas, o detector tenta isolar o corpo do balão quando há uma extensão estreita, como uma cauda. As prévias ainda dependem das verificações de encaixe e sobreposição.
+
+Os casos sem prévia mostram mais contexto ao redor da caixa azul. O relatório pode apontar outra região com o mesmo texto ou detalhar a proporção de traços escuros e quantos deles estão na área proposta. O diagnóstico é uma indicação para conferência visual. Uma frase pode se repetir na mesma página.
+
+Antes de incluir uma tradução, confira o texto, a posição, as bordas e as falas vizinhas. A recuperação geométrica preserva a tradução proposta, inclusive eventuais erros de linguagem. Deixe desmarcada qualquer prévia incorreta. Salvar reúne as seleções das duas abas.
+
+## Histórico
+
 # BabelInk 0.9.55 — Revisão em lote por categoria
 
 ## Atualização pelo GitHub Pages
