@@ -1,3 +1,9 @@
+# BabelInk 0.9.65 — Gravação da revisão
+
+Antes de atualizar, salve o backup JSON do progresso. Reabra o mesmo arquivo. Confira páginas, registros e pendências antes de repetir uma alteração. Uma correção apenas de OCR conserva a validação visual existente. Páginas anteriormente marcadas como prévia não verificada podem continuar na fila.
+
+A gravação no IndexedDB agrupa reserva, proteção e progresso em uma transação. Verifica os dados antes de concluir e interrompe se outra sessão mudou as cópias durante a verificação. Há uma nova tentativa para alguns erros transitórios. Os eventos de saída e ocultação não iniciam outro salvamento durante a gravação das decisões do lote. Erros de armazenamento na revisão exibem o motivo e permitem baixar o estado anterior à seleção. O espelho local continua separado.
+
 # BabelInk 0.9.64 — Conferência de ruído no OCR
 
 Em Revisar álbum sem usar IA, abra Conferir região. Quando a proposta de um único balão reproduz a sequência de palavras e o OCR contém um dígito inicial isolado e uma ou duas letras minúsculas extras, o aplicativo pode oferecer **Corrigir só o OCR** após consenso visual e teste de encaixe. Confira o dígito e todas as palavras na imagem antes de selecionar. Números divergentes continuam bloqueando a seleção automática. O resumo mostra o novo OCR e a tradução preservada. Manter texto atual descarta a proposta. A opção de manter o texto fica após a comparação.
