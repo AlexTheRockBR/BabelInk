@@ -1,3 +1,21 @@
+# BabelInk 0.9.61 — Legendas e recuperação assistida
+
+## Leitura
+
+O BabelInk Traço usa a forma do contorno para reconhecer caixas retangulares mesmo quando o texto ocupa boa parte do fundo. O traço ficou um pouco mais espesso e as legendas têm inclinação reduzida. O encaixe leva em conta a proximidade entre cedilhas e acentos de linhas consecutivas. A leitura, a prévia e a exportação usam os mesmos critérios.
+
+## Revisão
+
+Em Revisar, deixe Página de teste vazia para o álbum inteiro ou informe uma página. Escolha Recuperar textos ausentes. O BabelInk analisa localmente as propostas salvas de textos ausentes. A revisão rápida não altera separações. O aplicativo seleciona as traduções elegíveis e mostra o lote para confirmação. Cancelar permite conferir as prévias individualmente. Se nenhuma proposta for elegível, confira os motivos da revisão.
+
+Uma nova busca amplia a faixa vertical de propostas estreitas. Exige concordância entre três níveis de luminosidade, limites de distância, área compatível e verificação de sobreposições. Casos ambíguos permanecem pendentes. Uma regra específica sugere trocar “tipo” por “tiro” quando a frase francesa começa com ou contém “j’enlève” seguido de possessivo e o trecho português tem a construção correspondente. A sugestão exige nova prévia válida e confirmação. Não há revisão linguística geral.
+
+## Teste no iPhone
+
+Salve o backup JSON antes de publicar os oito arquivos na raiz. Abra o mesmo álbum no mesmo navegador. Compare as legendas da página 11. Revise o lote e confira a legenda da 26 e os dois balões da 52. A existência de uma prévia não garante que toda a página foi traduzida. Use o relatório TXT para examinar os casos restantes. Gere o CBZ novamente após aprovar as alterações.
+
+## Histórico
+
 # BabelInk 0.9.60 — Traço e revisão em lote
 
 O novo estilo padrão BabelInk Traço usa letras vetoriais desenhadas para o aplicativo. Os diálogos têm leve inclinação. Caixas de narração identificadas e faixas largas usam letras mais estreitas e retas. A leitura, as prévias e o CBZ usam o mesmo desenho. Em Ajustes de lettering é possível voltar ao estilo anterior. Com a caixa alta desativada ou caracteres sem desenho próprio, o trecho usa uma fonte do sistema.
