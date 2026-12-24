@@ -455,7 +455,7 @@ self.onmessage=async e=>{let bitmap;try{const {blob,data,settings:opts,operation
   self.postMessage({...stats,issue:activeLines(data).find(l=>l.renderIssue)?.renderIssue||''});
  }finally{canvas.width=canvas.height=1;}
  return;
-}if(operation==='editPreview'){self.postMessage(await renderMissingPreview(data.line,'edição local'));return;}if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
+}if(operation==='pair73'){self.postMessage(await previewPair73(data));return;}if(operation==='editPreview'){self.postMessage(await renderMissingPreview(data.line,'edição local'));return;}if(operation==='inspectSplits'){self.postMessage(await inspectSplits(data));return;}if(operation==='diagonal'||operation==='diagonalPreview'){self.postMessage(await diagonalReview(data,operation));return;}let resolved=0;const p=data.coverage.proposals[proposalIndex];if(operation==='validate'){const c=new OffscreenCanvas(1,1);renderTranslation(page,data,c);data.renderChecked=true;c.width=c.height=1;}else if(operation==='split')resolved=autoSplit(data,p);else if(operation==='missing')resolved=coverageResolve(data,p);self.postMessage({data,resolved});}catch(e){self.postMessage({error:String(e.message||e)});}finally{bitmap?.close();if(page)page.width=page.height=1;}};
 
 // Project the dark pixels inside an existing OCR contour onto slanted axes.
 // Accept a gap only when both the text and the envelope shift sideways.
@@ -1187,4 +1187,45 @@ async function inspectSplits({lines,slots,missing=[],protectedBoxes=[],reserved7
   }
  }
  return {checks,classifications,diagnostics,conflicts71,previews:previews.map(v=>v?.conflict?null:v)};
+}
+
+
+async function previewPair73({lines,slot,group}){
+ const parent=lines[slot],base=parent?.bbox;
+ if(!base||parent.ignored||parent.spatialValidated||parent.coverageAdded||group.length!==2||
+    group.some(p=>p.kind!=='split'||p.approvedBox||!p.original?.trim()||!p.translation?.trim()||!coverageBox(p.box)))
+  throw Error('Faltam dois trechos completos com coordenadas válidas.');
+ const raw=autoText(parent.text),parts=group.map(p=>autoText(p.original));
+ const score=a=>autoSimilarity(raw,a.join(''));
+ const forward=score(parts),backward=score([...parts].reverse()),similarity=Math.max(forward,backward);
+ const numbers=t=>(t.match(/\d+/g)||[]).sort().join('|');
+ if(!parts.every(Boolean)||parts[0]===parts[1]||similarity<(raw.length<30?1:.90)||
+    numbers(parent.text)!==numbers(group.map(p=>p.original).join(' ')))
+  throw Error('Confira a transcrição conjunta ('+Math.round(similarity*100)+'% de semelhança) e os números.');
+ const boxes=group.map(p=>coverageBox(p.box));
+ let masks=connectedPair(group),source='balões ligados';
+ if(!masks){
+  const found=diagonalBlocks(page,base);
+  if(found){
+   const fit=(b,m)=>coverageOverlap(b,m)/coverageArea(b);
+   const orders=[found.halves,[...found.halves].reverse()].filter(order=>order.every((m,j)=>fit(boxes[j],m)>.65&&fit(boxes[j],m)-fit(boxes[j],order[1-j])>.2));
+   if(orders.length===1){masks=orders[0];source='blocos em diagonal';}
+  }
+ }
+ if(!masks){
+  masks=boxes.map(b=>{const r=recoverEnclosure(b);return r.votes>=2?r.box:null;});
+  source='contornos independentes';
+ }
+ if(masks.some((m,j)=>!m?.contour?.length||coverageOverlap(m,base)/coverageArea(m)<.85||
+     coverageOverlap(m,boxes[j])/coverageArea(boxes[j])<.55||lines.some((v,k)=>k!==slot&&v.bbox&&maskOverlap(v.bbox,m)>.005))||
+     maskOverlap(masks[0],masks[1])>.005)throw Error('Sem dois contornos distintos e livres de conflitos.');
+ const pair=group.map((p,j)=>splitApprovedLine({...p,approvedBox:masks[j]}));
+ const bounds={};
+ for(const axis of ['x','y']){
+  bounds[axis+0]=Math.min(base[axis+0],...masks.map(m=>m[axis+0]));
+  bounds[axis+1]=Math.max(base[axis+1],...masks.map(m=>m[axis+1]));
+ }
+ const previewLines=lines.slice();previewLines[slot]={...parent,bbox:bounds};
+ const images=await diagonalReview({lines:previewLines,slot,pair},'diagonalPreview');
+ return {...images,pair,source,similarity,reverse:backward>forward};
 }

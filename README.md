@@ -1,3 +1,25 @@
+# BabelInk 0.9.74 — Snapshots automáticos
+
+Ao salvar uma alteração no progresso, o BabelInk guarda a versão anterior no navegador. O histórico começa com as mudanças salvas a partir desta versão. A primeira gravação de um projeto novo estabelece o ponto de partida. Propostas ainda sem confirmação ficam fora do histórico. A digitação contínua no mesmo campo é agrupada com intervalos inferiores a 1,6 segundo.
+
+Abra o mesmo quadrinho e acesse **Recuperação e backup → Snapshots automáticos**. Selecione uma versão para comparar as páginas ou baixar o JSON. A restauração substitui o progresso do quadrinho inteiro após confirmação. Para desfazer, restaure a versão que acabou de entrar no histórico.
+
+O histórico mantém até 20 versões por quadrinho e remove as mais antigas ao ultrapassar 32 MiB estimados, mantendo a mais recente mesmo que seja maior. Se faltar espaço para o snapshot, o app tenta salvar o progresso sem essa versão e exibe um aviso. A restauração exige espaço para guardar o estado anterior.
+
+Os snapshots ficam no navegador e não incluem o arquivo do quadrinho. Guarde o original e exporte um JSON periodicamente e antes de limpar os dados do site ou trocar de aparelho.
+
+## Histórico de versões
+
+# BabelInk 0.9.73 — Prévia de divisão em dois balões
+
+Salve um backup JSON antes de atualizar. Reabra o mesmo CBZ e use **Revisar álbum sem usar IA → Ver pendências → Separações**.
+
+Para dois trechos vinculados à mesma região, a análise local compara a transcrição conjunta com o OCR, confere números e procura balões ligados, blocos diagonais ou dois contornos independentes. Cada proposta precisa de transcrição, tradução e coordenadas. O diagnóstico TXT inclui as caixas em milésimos e o resultado da tentativa.
+
+A divisão exige escolha individual. Confira as duas falas, sua ordem e a arte original. Se a prévia estiver correta, toque em **Dividir em dois balões**, salve e confirme. A região é substituída por duas. Confira a página completa e gere novamente a exportação.
+
+**Manter texto atual sem dividir** descarta as propostas ao salvar. Para investigar um caso inconclusivo, deixe o grupo desmarcado. Grupos com um trecho continuam no fluxo anterior.
+
 # BabelInk 0.9.72 — Corrigir uma fala no balão existente
 
 1. Salve um backup JSON. Abra o mesmo CBZ após a atualização e toque em **Revisar álbum sem usar IA**.
