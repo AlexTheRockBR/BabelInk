@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BabelInk · Localizar cópias</title>
+<style>
+body{color:#f5f2ea;background:#16151d;font:16px/1.5 system-ui;margin:24px auto;padding:0 16px;max-width:680px;overflow-wrap:anywhere}
+h1,h2,p{margin:0 0 12px}h1{font-size:27px}h2{font-size:18px}small,h2,strong,a{color:#d9bd82}
+article,details{padding:16px;border-radius:16px;background:#26232f;margin:14px 0}
+button,input{box-sizing:border-box;max-width:100%;font:inherit;padding:10px;border:1px solid #d9bd82;border-radius:12px;background:#17151d;color:inherit}
+button{width:100%;font-weight:600}#scan{background:#d9bd82;color:#17151d}#status{margin-top:12px}button:disabled{opacity:.55}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}
+</style>
+<main><small>BabelInk · 0.9.76</small><h1>Localizar cópias</h1>
+<p>Somente leitura. A busca inclui outros álbuns e snapshots deste site no perfil atual. Nenhum progresso será gravado ou restaurado.</p>
+<button id="scan">Buscar cópias</button>
+<p id="status" role="status"></p>
+<details><summary>Identificar um CBZ ou CBR</summary>
+<p>Escolha o arquivo original para destacar as cópias com o mesmo identificador. O arquivo fica neste dispositivo.</p><input type="file" id="file" aria-label="Arquivo original"><p id="match" role="status"></p></details>
+<div id="rows"></div>
+<p>Se uma cópia não aparecer, confira o navegador e o perfil usados na revisão. Preserve os dados do site.</p>
+<a href="./">Abrir BabelInk</a></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let rows=[],selected='';
+async function fingerprint(file){const n=65536;const a=await file.slice(0,n).arrayBuffer(),b=await file.slice(Math.max(0,file.size-n)).arrayBuffer();const bytes=new Uint8Array(a.byteLength+b.byteLength);bytes.set(new Uint8Array(a));bytes.set(new Uint8Array(b),a.byteLength);const hash=await crypto.subtle.digest('SHA-256',bytes);return 'babelink-book:'+file.size+':'+Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');}
+function identify(id,local){
+ const hit=/^(babelink-book:(\d+):([a-f0-9]{64}))(?::(reserve|protected|snap74:\d+))?$/.exec(id);
+ if(!hit)return;
+ const [,key,size,hash,kind='']=hit;
+ return {id,key,size,hash,local,source:kind.startsWith('snap74:')?'Snapshot':kind==='reserve'?'Reserva':(kind?'Proteção ':'')+(local?'local':'independente')};
+}
+function inspect(raw){
+ const data=JSON.parse(raw);
+ if(!Array.isArray(data?.ocr)||!data.ocr.length)throw Error('Cópia sem páginas');
+ let score=0,audit=0;const seen=new Set();
+ for(const [i,page] of data.ocr){
+  if(!Number.isInteger(i)||i<0||seen.has(i)||!Array.isArray(page?.lines))throw Error('Páginas inválidas');
+  seen.add(i);
+  if(page.coverage)audit++;
+  score+=Number(!!page.preservePage)+page.lines.filter(l=>l?.translation?.trim()).length;
+ }
+ return {data,score,audit,count:seen.size,date:Number(data.savedAt)||0};
+}
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('babelink-progress');
+  req.onupgradeneeded=()=>req.transaction.abort();
+  req.onblocked=()=>reject(Error('Banco bloqueado'));
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>resolve(req.result);
+ });
+}
+async function read(id,keys=false){
+ const db=await openDB();
+ try{return await new Promise((resolve,reject)=>{
+  const store=db.transaction('projects','readonly').objectStore('projects');
+  const req=keys?store.getAllKeys():store.get(id);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });}finally{db.close()}
+}
+async function get(row){return row.local?localStorage.getItem(row.id):await read(row.id)}
+async function signature(raw){
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+ return [...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function download(row,btn){
+ btn.disabled=true;
+ try{
+  const raw=await get(row);
+  if(!raw||await signature(raw)!==row.sig)throw Error('A cópia mudou. Repita a busca.');
+  const {data}=inspect(raw);
+  // Partial saves do not store the original page count. Never guess it.
+  const total=Number(prompt('Quantas páginas tem o arquivo original? Confirme o total antes de baixar.',String(row.count)));
+  if(!total)return;
+  if(!Number.isSafeInteger(total)||data.ocr.some(([i])=>i>=total))throw Error('Total incompatível com as páginas salvas.');
+  const backup={format:'babelink-progress-1',key:row.key,pages:total,data};
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
+  a.href=url;a.download='BabelInk-'+row.hash.slice(0,10)+'-'+row.score+'-'+row.date+'-'+row.sig.slice(0,8)+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){alert(e.message)}finally{btn.disabled=false}
+}
+function render(){
+ const root=$('rows');root.replaceChildren();
+ for(const r of rows){
+  const card=document.createElement('article');
+  const line=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;card.append(el);return el};
+  if(selected===r.key)line('strong','Mesmo identificador do arquivo escolhido');
+  line('h2',r.source+' · '+r.hash.slice(0,10));
+  line('p',r.count+' pág. salvas · '+r.score+' registros · '+r.audit+' pág. auditadas');
+  line('p',(r.date?new Date(r.date).toLocaleString('pt-BR'):'Sem data')+' · '+r.size+' bytes no original');
+  line('button','Baixar cópia JSON').onclick=e=>download(r,e.currentTarget);
+  root.append(card);
+ }
+ $('match').textContent=selected?'Identificador '+selected.split(':').pop().slice(0,10)+' · cópias correspondentes '+rows.filter(r=>r.key===selected).length:'';
+}
+async function scan(){
+ $('scan').disabled=true;rows=[];render();$('status').textContent='Lendo cópias…';
+ const errors=[],items=[];
+ try{for(const id of await read(null,true))items.push(identify(id,false))}catch{errors.push('Banco independente ausente ou indisponível.')}
+ try{for(let i=0;i<localStorage.length;i++)items.push(identify(localStorage.key(i),true))}catch{errors.push('Armazenamento local indisponível.')}
+ for(const row of items.filter(Boolean)){
+  try{
+   const raw=await get(row),{score,audit,count,date}=inspect(raw);
+   rows.push({...row,score,audit,count,date,sig:await signature(raw)});
+  }catch{errors.push('Falha de leitura em '+row.source+' · '+row.hash.slice(0,10)+'.')}
+ }
+ rows.sort((a,b)=>b.audit-a.audit||b.score-a.score||b.date-a.date);
+ render();$('status').textContent='Cópias encontradas · '+rows.length+' · Identificadores · '+new Set(rows.map(r=>r.key)).size+'. '+errors.join(' ');
+ $('scan').disabled=false;
+}
+$('scan').onclick=scan;
+$('file').onchange=async()=>{
+ const file=$('file').files[0];selected='';render();if(!file)return;
+ try{const key=await fingerprint(file);if(file===$('file').files[0]){selected=key;render()}}catch{$('match').textContent='Falha ao identificar arquivo.'}
+};
+</script></html>
