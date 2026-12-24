@@ -1,3 +1,7 @@
+# BabelInk 0.9.66 — Fragmentos nas margens do OCR
+
+Na revisão de uma única proposta, o botão **Corrigir só o OCR** também pode aparecer quando há fragmentos curtos nas duas extremidades e um dígito isolado após a pontuação final. A comparação exige a mesma sequência de palavras na parte central e admite a troca de barra por exclamação. Exige consenso visual, pelo menos 98% de área contida e prévia válida. Confira a fala inteira e os números na imagem antes de escolher. Nenhuma correção desse tipo é pré-selecionada. O português, o contorno e a validação visual existente são preservados.
+
 # BabelInk 0.9.65 — Gravação da revisão
 
 Antes de atualizar, salve o backup JSON do progresso. Reabra o mesmo arquivo. Confira páginas, registros e pendências antes de repetir uma alteração. Uma correção apenas de OCR conserva a validação visual existente. Páginas anteriormente marcadas como prévia não verificada podem continuar na fila.
