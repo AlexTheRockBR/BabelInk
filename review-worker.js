@@ -722,9 +722,9 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
  const rejected=new Set();
  const W=page.width,H=page.height,bw=(b.x1-b.x0)*W/1000,bh=(b.y1-b.y0)*H/1000;
  if(bw<16||bh<10)return {reason:'resolução insuficiente'};
- const X=Math.max(0,Math.floor(b.x0*W/1000-Math.max(16,bw*(shift?1.35:.7))));
+ const X=Math.max(0,Math.floor(b.x0*W/1000-Math.max(16,bw*(shift==='long'?.98:shift?1.35:.7))));
  const Y=Math.max(0,Math.floor(b.y0*H/1000-Math.max(16,bh*(shift?2.55:.85))));
- const sw=Math.min(W-X,Math.ceil(b.x1*W/1000+Math.max(16,bw*(shift?1.35:.7)))-X);
+ const sw=Math.min(W-X,Math.ceil(b.x1*W/1000+Math.max(16,bw*(shift==='long'?.98:shift?1.35:.7)))-X);
  const sh=Math.min(H-Y,Math.ceil(b.y1*H/1000+Math.max(16,bh*(shift?2.55:.85)))-Y);
  const k=Math.min(1,1050/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k);
  const c=new OffscreenCanvas(w,h);
@@ -770,13 +770,13 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
      }
     }
     if(count<220||!x0||!y0||x1>=w-1||(!dense&&y1>=h-1))continue;
-    if(dense){
+    if(dense||shift==='long'){
      const widths=new Int32Array(h),lo=new Int32Array(h).fill(w),hi=new Int32Array(h);
      for(let i=0;i<count;i++){
       const j=Math.floor(queue[i]/w),u=queue[i]%w;
       lo[j]=Math.min(lo[j],u);hi[j]=Math.max(hi[j],u);widths[j]=hi[j]-lo[j]+1;
      }
-     const mid=Math.round(((b.y0+b.y1)*H/2000-Y)*h/sh),wide=(x1-x0+1)*.32;
+     const mid=shift==='long'?widths.indexOf(Math.max(...widths)):Math.round(((b.y0+b.y1)*H/2000-Y)*h/sh),wide=(x1-x0+1)*.32;
      if(mid<=y0||mid>=y1||widths[mid]<wide*2)continue;
      let t=mid,e=mid;
      while(t>y0&&widths[t-1]>=wide)t--;
@@ -793,7 +793,9 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
      const dx=Math.abs(outer.x0+outer.x1-b.x0-b.x1)/(2*(b.x1-b.x0));
      const dy=Math.abs(outer.y0+outer.y1-b.y0-b.y1)/(2*(b.y1-b.y0));
      const rw=(outer.x1-outer.x0)/(b.x1-b.x0),rh=(outer.y1-outer.y0)/(b.y1-b.y0);
-     if(rw<.65||rw>1.85||rh<.5||rh>2.1||dx>.90||dy>1.82||Math.hypot(dx,dy)<.40||(dx>.57&&dy>.83))continue;
+     if(shift==='long'){
+      if(rw<.55||rw>2.1||rh<.38||rh>2.65||dx>.75||dy>1.8||dx>.5&&dy>.8)continue;
+     }else if(rw<.65||rw>1.85||rh<.5||rh>2.1||dx>.90||dy>1.82||Math.hypot(dx,dy)<.40||(dx>.57&&dy>.83))continue;
     }else if(overlap/area<.34||overlap/coverageArea(b)<.52){rejected.add('sobreposição insuficiente');continue;}
     const mw=x1-x0+1,mh=y1-y0+1;
     if(mw<24||mh<14||count/(mw*mh)<.44){rejected.add('área clara pequena ou fragmentada');continue;}
@@ -801,6 +803,14 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
     for(let i=0;i<count;i++){
      const x=queue[i]%w,y=Math.floor(queue[i]/w);
      L[y]=Math.min(L[y],x);R[y]=Math.max(R[y],x);
+    }
+    if(shift==='long'){
+     // Keep the central body when a slanted tail shares scanlines with the oval.
+     const mid=Math.floor((y0+y1)/2),cx=(L[mid]+R[mid])/2;
+     for(let j=y0;j<=y1;j++){
+      const radius=Math.min(cx-L[j],R[j]-cx)+mw*.025;
+      L[j]=Math.max(L[j],Math.ceil(cx-radius));R[j]=Math.min(R[j],Math.floor(cx+radius));
+     }
     }
     const pad=Math.max(2,Math.ceil(Math.min(mw,mh)*.023)),spans=[];
     let bands=0,prior=-10,strokes=0;let ink=0,total=0,light=0,inside=0,darkRows=0,invalid=false,texture=0,broken=false,chromatic=0;
@@ -829,7 +839,9 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
     const issues=[],pct=(v,n=total)=>Math.round(v*100/Math.max(1,n))+'%';
     if(dense&&bands<3)issues.push('menos de 3 faixas');
     if(dense&&strokes<darkRows*5)issues.push('poucos traços por linha');
-    if(shift&&(bands<1||bands>3||strokes<darkRows*3||chromatic>total*.012||light<total*.74||ink<total*.025))issues.push('área vizinha sem padrão de fala curta');
+    if(shift==='long'){
+     if(strokes<darkRows*3||chromatic>total*.015||light<total*.63||ink<total*.025||darkRows<10)issues.push('sem padrão de fala');
+    }else if(shift&&(bands<1||bands>3||strokes<darkRows*3||chromatic>total*.012||light<total*.74||ink<total*.025))issues.push('área vizinha sem padrão de fala curta');
     if(invalid)issues.push('traço contínuo acima de 46% da largura');
     if(broken)issues.push('margem interrompida');
     if(texture>total*.045)issues.push('textura '+pct(texture)+' acima de 4,5%');
@@ -850,11 +862,20 @@ function recoverEnclosure(b,repair=false,dense=false,shift=false){
     }
     if(dense)q.recoveryMethod='corpo do balão com várias linhas';
     if(shift){q.relocated=true;q.recoveryMethod='balão vizinho';}
-    candidates.push({q,cut,score:overlap/(area+coverageArea(b)-overlap)});
+    candidates.push({q,cut,ink,score:overlap/(area+coverageArea(b)-overlap)});
    }
   }
   candidates.sort((a,b)=>b.score-a.score);
   if(!candidates.length)return {reason,detail:[...rejected].slice(0,5).join(' / ')|| (dense?'sem corpo central largo e contínuo':'sem área fechada compatível')};
+  if(shift==='long'){
+   const options=[];
+   for(const t of candidates){
+    if(options.some(o=>maskOverlap(o.q,t.q)>.18))continue;
+    const votes=new Set(candidates.filter(v=>coverageOverlap(t.q,v.q)/(coverageArea(t.q)+coverageArea(v.q)-coverageOverlap(t.q,v.q))>.89&&maskOverlap(t.q,v.q)>.93).map(v=>v.cut)).size;
+    if(votes>=2)options.push({...t,votes});
+   }
+   return {options:options.slice(0,3),reason,detail:[...rejected].join(' / ')};
+  }
   const best=candidates[0],similar=t=>coverageOverlap(best.q,t.q)/(coverageArea(best.q)+coverageArea(t.q)-coverageOverlap(best.q,t.q));
   if(candidates.some(t=>(shift||t.score>=best.score-.10)&&similar(t)<.78))return {reason:'mais de um contorno plausível'};
   const votes=new Set(candidates.filter(t=>similar(t)>.89&&maskOverlap(best.q,t.q)>.93).map(t=>t.cut)).size;
@@ -1050,6 +1071,9 @@ async function missingPreview(lines,p,boxes,trace=[]){
   source=(found.box.recoveryMethod||'contorno reconstruído')+(found.votes?' em '+found.votes+'/3 níveis':'');
   line={text:p.original.trim(),translation:p.translation.trim(),bbox:found.box,italic:!!p.italic,confidence:74,qualityReview:'confirmed',coverageAdded:true,spatialValidated:true};
  }
+ return checkedPreview69(line,source,lines,boxes,trace);
+}
+async function checkedPreview69(line,source,lines,boxes,trace){
  const q=line.bbox;
  trace.push('Área candidata · '+[q.y0,q.x0,q.y1,q.x1].map(Math.round).join(', '));
  if(lines.some(l=>l.bbox&&maskOverlap(l.bbox,q)>.005))return {reason:'Conferir · conflito com região existente ou preservada'};
@@ -1090,13 +1114,29 @@ async function inspectSplits({lines,slots,missing=[],protectedBoxes=[]}){
    const status=inspectMissing(lines,p);
    if(status){classifications[j]=status;continue;}
    const boxes=missing.filter(other=>other!==p).map(other=>coverageBox(other.box)).filter(Boolean).concat(protectedBoxes);
-   const item=await missingPreview(lines,p,boxes,diagnostics[j]);
+   if(p.original.trim()===p.translation.trim()){
+    classifications[j]='Texto idêntico à tradução · confira a arte original';continue;
+   }
+   let item=await missingPreview([...lines],p,boxes,diagnostics[j]);
+   const key=autoText(p.original);
+   if(!item.line&&key.length>16&&p.certain===true&&/fundo aberto|sem cor clara|contorno estável|sobreposição insuficiente/.test(item.reason)&&
+      !lines.some(l=>autoText(l.text||'').includes(key))){
+    const trace=diagnostics[j],found=recoverEnclosure(coverageBox(p.box),false,false,'long');
+    trace.push('Busca de falas próximas · '+(found.options?.length||0)+' contornos estáveis');
+    const alternatives=[];
+    for(const {q,votes} of found.options||[]){
+     const line={text:p.original.trim(),translation:p.translation.trim(),bbox:q,italic:!!p.italic,confidence:74,qualityReview:'confirmed',coverageAdded:true,spatialValidated:true};
+     const result=await checkedPreview69(line,'balão vizinho · confira a transcrição · '+votes+'/3 níveis',lines,boxes,trace);
+     if(result.line)alternatives.push(result);else trace.push(result.reason);
+    }
+    if(alternatives.length)item={...alternatives[0],alternatives};
+   }
    classifications[j]=item.reason;
    if(item.line)previews[j]=item;
   }catch{classifications[j]='Inconclusiva · falha ao testar contorno ou encaixe';}
  }
  for(let j=0;j<previews.length;j++)for(let k=0;k<j;k++){
-  if(previews[j]&&previews[k]&&maskOverlap(previews[j].line.bbox,previews[k].line.bbox)>.005){
+  if(previews[j]&&previews[k]&&(previews[j].alternatives||[previews[j]]).some(a=>(previews[k].alternatives||[previews[k]]).some(b=>maskOverlap(a.line.bbox,b.line.bbox)>.005))){
    classifications[j]=classifications[k]='Conferir · prévias sobrepostas';
    previews[j].conflict=previews[k].conflict=true;
   }

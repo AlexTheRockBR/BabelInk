@@ -1,3 +1,11 @@
+# BabelInk 0.9.69 — Balões próximos e inscrições originais
+
+Faça um backup JSON. Abra o mesmo quadrinho e toque em **Revisar álbum sem usar IA**. Confira cada proposta em **Textos ausentes**.
+
+Quando a caixa indicada falha por falta de fundo claro ou contorno estável, a revisão tenta localizar falas longas próximas. Compara contornos em três níveis de luminosidade e exige concordância em pelo menos dois. Pode mostrar até três opções com prévia. Use **Ver outro** para alternar. Compare a transcrição com a imagem original antes de incluir. A busca é visual e não executa OCR novo. Os candidatos desta busca nunca entram na seleção automática.
+
+Quando a transcrição e a tradução são iguais, **Preservar inscrição original** permite encerrar a proposta sem desenhar sobre a arte. Confira o recorte, marque a ação, toque em **Salvar** e confirme. A decisão só vale para essa proposta. Uma nova auditoria pode gerar outra proposta.
+
 # BabelInk 0.9.68 — Verificação local de prévias pendentes
 
 Salve uma cópia JSON do progresso antes de atualizar. Abra o mesmo quadrinho e toque em **Revisar álbum sem usar IA**. O aplicativo testa as páginas com o aviso “Traduzida (prévia não verificada)” usando o lettering atual. Em seguida, abre a revisão de propostas se houver alguma.
