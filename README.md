@@ -1,3 +1,38 @@
+# BabelInk 0.9.75 — Narração, OCR e balões conjugados
+
+[Histórico de alterações](CHANGELOG.md) · [Roadmap até a versão 1.0](ROADMAP.md)
+
+## O que mudou
+
+- A revisão local verifica se uma região larga contém uma caixa narrativa contínua. Com correspondência textual alta, sugere manter a caixa inteira e corrigir apenas a transcrição. A tradução em português e o contorno continuam iguais.
+- O painel **Conferir alterações** identifica as sugestões pré-selecionadas. Leia cada proposta antes de confirmar. Para retirar uma correção, abra **Conferir região** e desmarque a correção. Use **Manter texto atual sem dividir** apenas para encerrar a pendência descartando a proposta.
+- Uma possível confusão de dígitos com letras pode seguir para avaliação visual quando as palavras vizinhas coincidem. A divisão continua exigindo prévia e seleção individual. Confira os números, a ordem das falas e as bordas.
+- O detector de balões ligados trata passagens estreitas e tenta excluir a cauda do balão da área de pintura.
+- O aviso de armazenamento diferencia falta de espaço local de outras falhas. A proteção independente continua no mesmo navegador. O histórico aberto se atualiza após salvar.
+
+## Teste no iPhone
+
+1. Abra o mesmo CBZ e confira o progresso, as auditorias e as traduções já salvas.
+2. Toque em **Revisar álbum sem usar IA**. No resumo, confira as narrações antes de salvar. Use **Voltar à revisão** ou **Ver pendências** para abrir **Separações**.
+3. Verifique se as regiões 2 e 7 da página 41 e as regiões 3 e 8 da página 50 continuam inteiras e com o português original do projeto. Confirme apenas os textos conferidos.
+4. Na página 40, região 5, confira a prévia dos dois balões. Se faltar texto ou se a pintura cobrir o contorno, deixe pendente e baixe o diagnóstico TXT.
+5. Após confirmar uma alteração, abra **Recuperação e backup → Snapshots automáticos**. Compare a versão anterior e reabra o CBZ para conferir a persistência. Restaurar substitui o progresso do álbum inteiro.
+6. Se persistir um aviso de proteção local, guarde um JSON fora do navegador antes de testar a restauração. Limpar os dados do site apaga o histórico local.
+
+Os testes de imagem usaram capturas de tela com coordenadas estimadas. A posição dos recortes, a resolução e a fonte no arquivo original podem alterar o resultado.
+
+## Commit sugerido
+
+```text
+BabelInk 0.9.75 — Caption review and connected balloon previews
+
+- Detect likely narrative captions and suggest OCR-only edits.
+- Preserve existing translations and geometry for caption corrections.
+- Check contextual digit confusions before previewing linked balloons.
+- Refine narrow bridge detection and reduce tail overlap.
+- Refresh snapshot history after saves and clarify local quota warnings.
+```
+
 # BabelInk 0.9.74 — Snapshots automáticos
 
 Ao salvar uma alteração no progresso, o BabelInk guarda a versão anterior no navegador. O histórico começa com as mudanças salvas a partir desta versão. A primeira gravação de um projeto novo estabelece o ponto de partida. Propostas ainda sem confirmação ficam fora do histórico. A digitação contínua no mesmo campo é agrupada com intervalos inferiores a 1,6 segundo.

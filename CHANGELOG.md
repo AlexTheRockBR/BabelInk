@@ -1,0 +1,80 @@
+# BabelInk · Histórico de alterações
+
+As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
+
+## 0.9.75 · Narração, OCR e balões conjugados
+
+- A revisão local reconhece caixas narrativas largas e sugere manter o texto em uma única região. O usuário confere a seleção antes de salvar.
+- A correção de OCR nas narrações preserva o texto em português e o contorno. A revisão compara os trechos reunidos e verifica possíveis divergências numéricas.
+- A prévia de balões ligados considera passagens estreitas e limita a área de pintura perto da cauda. A divisão exige confirmação individual.
+- O histórico aberto se atualiza após salvar. O aviso de armazenamento informa quando a cópia local adicional excede a cota.
+- A revisão documental do pacote acrescenta este histórico e o roadmap. O código permanece igual ao da primeira distribuição da 0.9.75.
+
+**Validação em aberto.** Os testes com capturas das páginas 40, 41 e 50 usaram coordenadas estimadas. A conferência no Safari com o CBZ original continua pendente.
+
+## 0.9.74 · Snapshots automáticos
+
+- Cada mudança salva pode guardar o estado anterior do quadrinho. A digitação contínua no mesmo campo é agrupada.
+- O histórico mantém até 20 versões por quadrinho, com limite estimado de 32 MiB e retenção da versão mais recente.
+- É possível comparar versões, baixar o JSON e restaurar o progresso do álbum inteiro. A restauração guarda o estado anterior para permitir o retorno.
+- O histórico fica no navegador. Apagar os dados do site também apaga os snapshots.
+
+## 0.9.73 · Prévia da divisão em dois balões
+
+- A revisão compara o OCR combinado, os números e os contornos de duas propostas associadas à mesma região.
+- A prévia permite conferir a ordem e o encaixe das falas antes de confirmar a divisão.
+- O diagnóstico TXT registra as coordenadas e o resultado da tentativa.
+
+## 0.9.72 a 0.9.45 · Histórico por versão
+
+- **0.9.72** · Corrigir uma fala no balão existente
+- **0.9.71** · Conferência de regiões sobrepostas e balões na margem
+- **0.9.70** · Proteção da cobertura auditada
+- **0.9.69** · Balões próximos e inscrições originais
+- **0.9.68** · Verificação local de prévias pendentes
+- **0.9.67** · Recuperação de leitura
+- **0.9.66** · Fragmentos nas margens do OCR
+- **0.9.65** · Gravação da revisão
+- **0.9.64** · Conferência de ruído no OCR
+- **0.9.63** · Corrigir a fala sem dividir o balão
+- **0.9.62** · Revisão local do álbum
+- **0.9.61** · Legendas e recuperação assistida
+- **0.9.60** · Traço e revisão em lote
+- **0.9.59.1** · Navegação no leitor
+- **0.9.59** · Modo de leitura
+- **0.9.58.1** · Legibilidade do nome
+- **0.9.58** · Abertura e edição de prévias
+- **0.9.57** · Revisão de textos fora de posição
+- **0.9.56-marca** · Identidade visual do BabelInk Narrative Engine
+- **0.9.56** · Posição das legendas e balões com várias linhas
+- **0.9.55** · Revisão em lote por categoria
+- **0.9.54** · Recuperação de textos ausentes
+- **0.9.53** · Revisão em lote
+- **0.9.52** · Separação de balões em lote
+- **0.9.51** · Revisão por região
+- **0.9.50** · Revisão de ruídos por recorte
+- **0.9.49** · Balões diagonais e limpeza de alertas
+- **0.9.48** · Intelligent Review & False Positive Detection
+- **0.9.47** · Recuperação e teste sem gravação
+- **0.9.46** · Connected Balloon Detection
+- **0.9.45** · Split Engine Optimization
+
+## Marcos anteriores documentados
+
+| Versão | Mudança |
+|---|---|
+| 0.9.44 | Isolamento do processamento em segundo plano |
+| 0.9.43 | Estabilidade e recuperação do progresso |
+| 0.9.36 | Backup com identificação da versão |
+| 0.9.35 | Detecção de legendas e ajustes de toque |
+| 0.9.33–0.9.34 | Persistência e diagnóstico das posições das regiões |
+| 0.9.25 | Revisão guiada |
+| 0.9.19 | Central de revisão |
+| 0.9.15 | Mapeamento espacial dos balões |
+| 0.9.14 | Ajuste do texto ao balão e recuperação do estado |
+| 0.9.9 | Máscaras adaptativas |
+| 0.7.0 | Tradução em lote e qualidade editorial |
+| 0.5.0 | Integração com Gemini e substituição de texto |
+| 0.2.2 | Reconhecimento de texto por OCR |
+
+O [README](README.md) conserva os detalhes e as instruções históricas disponíveis. A lista de marcos anteriores é parcial.

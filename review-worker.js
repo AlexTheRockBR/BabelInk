@@ -319,11 +319,25 @@ function smartCaptionCandidates(img,old,point,relaxed=false){
  return out.map(({q,score})=>({q,score}));
  }finally{c.width=c.height=1;}
 }
-function smartBalloonCandidates(img,old,point){
+function smartBalloonCandidates(img,old,point,preview75=false){
  const c=document.createElement('canvas'),padX=Math.max(45,(old.x1-old.x0)*.85),padY=Math.max(45,(old.y1-old.y0)*1.6),x=Math.max(0,old.x0-padX),y=Math.max(0,old.y0-padY),rw=Math.min(1000,old.x1+padX)-x,rh=Math.min(1000,old.y1+padY)-y;
  const sw=rw*img.naturalWidth/1000,sh=rh*img.naturalHeight/1000,scale=Math.min(2,900/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));const w=c.width,h=c.height,ctx=c.getContext('2d');ctx.drawImage(img,x*img.naturalWidth/1000,y*img.naturalHeight/1000,sw,sh,0,0,w,h);const pixels=ctx.getImageData(0,0,w,h).data;const out=[];
  try{for(const threshold of [245,235,225,215,205,185,165]){const mask=new Uint8Array(w*h),queue=new Int32Array(w*h);for(let i=0;i<mask.length;i++){const k=i*4,a=pixels[k],b=pixels[k+1],z=pixels[k+2];mask[i]=Math.min(a,b,z)>=threshold&&Math.max(a,b,z)-Math.min(a,b,z)<48?1:0;}for(let i=0;i<mask.length;i++){if(!mask[i])continue;let head=0,tail=1,L=w,R=0,T=h,B=0;queue[0]=i;mask[i]=0;while(head<tail){const j=queue[head++],a=j%w,b=Math.floor(j/w);L=Math.min(L,a);R=Math.max(R,a);T=Math.min(T,b);B=Math.max(B,b);for(const n of [a?j-1:-1,a<w-1?j+1:-1,b?j-w:-1,b<h-1?j+w:-1])if(n>=0&&mask[n]){mask[n]=0;queue[tail++]=n;}}const bw=R-L+1,bh=B-T+1;if(L===0||T===0||R===w-1||B===h-1||bw<12||bh<8||tail/(bw*bh)<.30)continue;
- const left=new Int32Array(bh).fill(w),right=new Int32Array(bh).fill(-1);for(let k=0;k<tail;k++){const j=queue[k],a=j%w,b=Math.floor(j/w)-T;left[b]=Math.min(left[b],a);right[b]=Math.max(right[b],a);}const rows=[];for(let b=0;b<bh;b++){if(right[b]-left[b]<4)continue;const a=left[b]+1,z=right[b]-1;let neutral=0;for(let k=a;k<=z;k++){const j=((T+b)*w+k)*4;if(Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2])<65)neutral++;}if(neutral/(z-a+1)<.94)continue;rows.push([b,a,z]);}const runs=[];for(const row of rows){const last=runs.at(-1);if(!last||row[0]!==last.at(-1)[0]+1)runs.push([row]);else last.push(row);}const body=runs.sort((a,b)=>b.reduce((n,r)=>n+r[2]-r[1],0)-a.reduce((n,r)=>n+r[2]-r[1],0))[0];if(!body||body.length<Math.max(8,bh*.35)||body.reduce((n,r)=>n+r[2]-r[1],0)<tail*.55)continue;rows.splice(0,rows.length,...body);
+ const left=new Int32Array(bh).fill(w),right=new Int32Array(bh).fill(-1);for(let k=0;k<tail;k++){const j=queue[k],a=j%w,b=Math.floor(j/w)-T;left[b]=Math.min(left[b],a);right[b]=Math.max(right[b],a);}const rows=[];for(let b=0;b<bh;b++){if(right[b]-left[b]<4)continue;const a=left[b]+1,z=right[b]-1;let neutral=0;for(let k=a;k<=z;k++){const j=((T+b)*w+k)*4;if(Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2])<65)neutral++;}if(neutral/(z-a+1)<.94){
+ if(!preview75)continue;
+ // A thin balloon tail may cross the same scanline as the body.
+ // Keep only the widest neutral run, never the intervening artwork.
+ let best=0,start=a,lo,hi;
+ for(let k=a;k<=z+1;k++){
+  const j=((T+b)*w+k)*4;
+  if(k<=z&&Math.max(pixels[j],pixels[j+1],pixels[j+2])-Math.min(pixels[j],pixels[j+1],pixels[j+2])<65)continue;
+  if(k-start>best){best=k-start;lo=start;hi=k-1;}
+  start=k+1;
+ }
+ if(best>6&&best>(z-a)*.32)rows.push([b,lo,hi]);
+ continue;
+}
+rows.push([b,a,z]);}const runs=[];for(const row of rows){const last=runs.at(-1);if(!last||row[0]!==last.at(-1)[0]+1)runs.push([row]);else last.push(row);}const body=runs.sort((a,b)=>b.reduce((n,r)=>n+r[2]-r[1],0)-a.reduce((n,r)=>n+r[2]-r[1],0))[0];if(!body||body.length<Math.max(8,bh*.35)||body.reduce((n,r)=>n+r[2]-r[1],0)<tail*.55)continue;rows.splice(0,rows.length,...body);
  const X=a=>x+a/w*rw,Y=b=>y+b/h*rh;const contour=rows.map(([b,a])=>[X(a),Y(T+b)]).concat(rows.slice().reverse().map(([b,a,z])=>[X(z),Y(T+b)]));const q={x0:X(Math.min(...rows.map(r=>r[1]))),x1:X(Math.max(...rows.map(r=>r[2]))),y0:Y(T+rows[0][0]),y1:Y(T+rows.at(-1)[0]),contour,kind:'balão provável',adaptive:true};const overlap=coverageOverlap(q,old),score=overlap/Math.max(1,coverageArea(q)+coverageArea(old)-overlap);const py=(point[1]-y)/rh*h-T,px=(point[0]-x)/rw*w;const near=rows.some(([b,a,z])=>Math.abs(b-py)<=Math.max(5,bh*.18)&&px>=a-bw*.12&&px<=z+bw*.12);if(!near||score<.12||overlap/Math.max(1,coverageArea(old))<.35||coverageArea(q)>coverageArea(old)*4)continue;out.push({q,score});}}
  return out.sort((a,b)=>b.score-a.score);
  }finally{c.width=c.height=1;}
@@ -380,7 +394,7 @@ function pairHasText(mask){
 }
 // Two stacked utterances may share a single light background. Recover the
 // narrow bridge from paired scanlines, never drawing across the bridge.
-function connectedPair(group){
+function connectedPair(group,preview75=false){
  if(group.length!==2)return null;
  const boxes=group.map(p=>coverageBox(p.box));
  if(boxes.some(b=>!b))return null;
@@ -393,7 +407,7 @@ function connectedPair(group){
  const region={x0:Math.min(a.x0,b.x0),x1:Math.max(a.x1,b.x1),y0:a.y0,y1:b.y1};
  const iou=(p,q)=>{const n=coverageOverlap(p,q);return n/Math.max(1,coverageArea(p)+coverageArea(q)-n);};
  const matches=[];
- for(const {q} of smartBalloonCandidates($('page'),region,[cx(a),cy(a)])){
+ for(const {q} of smartBalloonCandidates($('page'),region,[cx(a),cy(a)],preview75)){
   if(q.y0>=cy(a)||q.y1<=cy(b))continue;
   const rows=[],c=q.contour;
   for(let i=0;i<c.length/2;i++){
@@ -404,12 +418,26 @@ function connectedPair(group){
   const bottom=rows.filter(t=>Math.abs(t.y-cy(b))<gap*.23);
   if(top.length<3||bottom.length<3)continue;
   const peak=rs=>Math.max(...rs.map(t=>t.w));
-  const narrow=.30*Math.min(peak(top),peak(bottom));
+  const narrow=(preview75?.36:.30)*Math.min(peak(top),peak(bottom));
   const neck=rows.filter(t=>t.y>cy(a)+gap*.23&&t.y<cy(b)-gap*.23&&t.w<narrow);
-  if(neck.length<2||neck.at(-1).y-neck[0].y>gap*.38)continue;
+  if(neck.length<(preview75?1:2)||neck.at(-1).y-neck[0].y>gap*.38)continue;
   const first=rows.indexOf(neck[0]),last=rows.indexOf(neck.at(-1));
   if(last-first+1!==neck.length)continue;
   function body(rs,proposal){
+   if(preview75){
+    // Remove isolated outward spikes where a speech tail rejoins the body.
+    const d=Math.max(2,Math.floor(rs.length*.12));
+    const mid=rs.slice(Math.floor(rs.length*.45),Math.ceil(rs.length*.56));
+    const median=k=>mid.map(t=>t[k]).sort((a,b)=>a-b)[Math.floor(mid.length/2)];
+    const centerLeft=median("l"),centerRight=median("r");
+    rs=rs.map((t,j)=>{
+     if(j<d*1.5||j+d*1.5>=rs.length){const l=Math.max(t.l,Math.min(t.r-1,centerLeft+centerRight-t.r));return {...t,l,w:t.r-l};}
+     const a=rs[j-d],b=rs[j+d],slack=t.w*.04;
+     const l=Math.max(t.l,centerLeft+centerRight-t.r,centerLeft,(a.l+b.l)/2-slack),r=Math.min(t.r,centerRight,(a.r+b.r)/2+slack);
+     return {...t,l,r,w:r-l};
+    });
+    if(rs.some(t=>t.w<=0))return null;
+   }
    if(rs.length<8||!rs.some(t=>Math.abs(t.y-cy(proposal))<gap*.08&&t.l<cx(proposal)&&cx(proposal)<t.r))return null;
    const width=peak(rs);
    if(rs.filter(t=>t.w>=width*.55).length<rs.length*.45)return null;
@@ -427,6 +455,11 @@ function connectedPair(group){
   if(upper&&lower)matches.push(boxes[0]===a?[upper,lower]:[lower,upper]);
  }
  if(matches.length<2)return null;
+ if(preview75){
+  const stable=matches.map(p=>matches.filter(q=>p.every((m,j)=>iou(m,q[j])>=.88))).sort((a,b)=>b.length-a.length)[0];
+  if(stable.length<2||stable.length<=matches.length/2)return null;
+  matches.splice(0,matches.length,...stable);
+ }
  const best=matches[0];
  if(matches.some(pair=>pair.some((m,i)=>iou(m,best[i])<.85)))return null;
  if(!best.every(pairHasText))throw Error('Texto ou fundo dos balões interligados inconclusivo. Revise manualmente.');
@@ -1122,9 +1155,73 @@ async function renderMissingPreview(line,source){
   return {reason:'Prévia disponível · '+source,line,before:await shot(page),after:await shot(drawn)};
  }finally{drawn.width=drawn.height=crop.width=crop.height=1;}
 }
-async function inspectSplits({lines,slots,missing=[],protectedBoxes=[],reserved72=[]}){
- const checks=slots.map(slot=>{
-  try{return splitEvidence(lines,slot);}
+// A numeric mismatch can only unlock an individual preview, never automatic splitting.
+function numbers75(raw,ref){
+ const digits=t=>(t.match(/\d+(?:[.,:/-]\d+)*/g)||[]).join('|');
+ if(digits(raw)===digits(ref))return '';
+ if(digits(ref)||!digits(raw)||autoText(ref).length<45)return null;
+ const words=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().match(/[A-Z0-9]+/g)||[];
+ const a=words(raw),b=words(ref),idx=a.findIndex(w=>/\d/.test(w));
+ if(idx<1||idx===a.length-1||a.filter(w=>/\d/.test(w)).length!==1)return null;
+ const token=a[idx],fixed=token.replace(/5/g,'S').replace(/0/g,'O').replace(/4/g,'A');
+ if(!/^[A-Z]{2,12}$/.test(fixed)||(!/[A-Z]/.test(token)&&fixed!=='SA'))return null;
+ const prev=a[idx-1],next=a[idx+1];
+ const hits=b.filter((w,j)=>w===fixed&&b[j+1]===next&&next.length>=3&&
+    (b[j-1]===prev&&prev.length>=3||prev==='A'&&a[idx-2]?.length>=4&&b[j-1]===a[idx-2]));
+ return hits.length===1?token+' → '+fixed:null;
+}
+function caption75(lines,slot,group){
+ const line=lines[slot],b=line?.bbox;
+ if(!b||!group?.length||group.length>2||line.renderIssue||!line.translation?.trim()||
+    group.some(p=>!p.original?.trim()||p.approvedBox||p.kind!=='split')||
+    lines.some((l,j)=>j!==slot&&!l.ignored&&l.bbox&&coverageOverlap(l.bbox,b)>.02*Math.min(coverageArea(l.bbox),coverageArea(b))))return;
+ const join=parts=>parts.map(p=>p.original.trim()).join(' ').replace(/(\p{L}{2,})-\s+(\p{Ll}+|\p{Lu}{2,})/gu,'$1$2');
+ const raw=autoText(line.text);
+ if(raw.length<42||raw.length>900)return;
+ let ref=join(group);
+ if(ref.length>1400)return;
+ if(group.length===2){
+  const rev=join(group.slice().reverse());
+  if(autoSimilarity(raw,autoText(rev))>autoSimilarity(raw,autoText(ref)))ref=rev;
+ }
+ const score=autoSimilarity(raw,autoText(ref)),noise=numbers75(line.text,ref);
+ if(score<.95||noise===null||!/[.!?…]$/.test(ref))return;
+ const roman=t=>(t.toUpperCase().match(/\b[IVXLCDM]{2,}\b/g)||[]).join('|');
+ if(roman(line.text)!==roman(ref))return;
+ const x=b.x0*page.width/1000,y=b.y0*page.height/1000,w=(b.x1-b.x0)*page.width/1000,h=(b.y1-b.y0)*page.height/1000;
+ if(w<95||h<16||w/h<3||w/h>28)return;
+ // Sample the inner rectangle. Reject a curved corner, a divider or a blank strip.
+ const W=Math.min(800,Math.round(w)),H=Math.min(160,Math.round(h));
+ const c=new OffscreenCanvas(W,H),ctx=c.getContext('2d');
+ ctx.drawImage(page,x,y,w,h,0,0,W,H);
+ const px=ctx.getImageData(0,0,W,H).data;c.width=c.height=1;
+ const mx=Math.max(3,Math.round(W*.018)),my=Math.max(3,Math.round(H*.075));
+ let light=0,ink=0,n=0,gap=0;
+ const cols=new Uint16Array(W),corners=[0,0,0,0],sizes=[0,0,0,0];
+ for(let j=my;j<H-my;j++){
+  let row=0;
+  for(let i=mx;i<W-mx;i++){
+   const k=4*(j*W+i),lo=Math.min(px[k],px[k+1],px[k+2]),hi=Math.max(px[k],px[k+1],px[k+2]);
+   const white=lo>=191&&hi-lo<46;
+   light+=+white;n++;
+   if(hi<151){ink++;row++;cols[i]++;}
+   if((i<W*.085||i>=W*.915)&&(j<H*.26||j>=H*.74)){
+    const q=2*Number(j>H/2)+Number(i>W/2);sizes[q]++;corners[q]+=+white;
+   }
+  }
+  if(row>W*.80)return;
+  gap=row?0:gap+1;
+  if(j>H*.38&&j<H*.70&&gap>H*.22)return;
+ }
+ if(light/n<.60||ink/n<.015||ink/n>.28||corners.some((v,i)=>!sizes[i]||v/sizes[i]<.56)||
+    cols.some(v=>v>(H-2*my)*.82))return;
+ // Do not silently rewrite numbers or OCR. Offer the joined text for review.
+ return {single:true,caption75:ref,score75:score,noise75:noise,reason:'Caixa narrativa provável'};
+}
+
+async function inspectSplits({lines,slots,groups75=[],missing=[],protectedBoxes=[],reserved72=[]}){
+ const checks=slots.map((slot,j)=>{
+  try{return caption75(lines,slot,groups75[j])||splitEvidence(lines,slot);}
   catch{return {single:false,reason:'Não foi possível medir o contorno'};}
  });
  const conflicts71=[],classifications=[],previews=[],diagnostics=missing.map(()=>[]);
@@ -1198,12 +1295,12 @@ async function previewPair73({lines,slot,group}){
  const raw=autoText(parent.text),parts=group.map(p=>autoText(p.original));
  const score=a=>autoSimilarity(raw,a.join(''));
  const forward=score(parts),backward=score([...parts].reverse()),similarity=Math.max(forward,backward);
- const numbers=t=>(t.match(/\d+/g)||[]).sort().join('|');
- if(!parts.every(Boolean)||parts[0]===parts[1]||similarity<(raw.length<30?1:.90)||
-    numbers(parent.text)!==numbers(group.map(p=>p.original).join(' ')))
-  throw Error('Confira a transcrição conjunta ('+Math.round(similarity*100)+'% de semelhança) e os números.');
+ const ref=(backward>forward?group.slice().reverse():group).map(p=>p.original).join(' ');
+ const noise75=numbers75(parent.text,ref);
+ if(!parts.every(Boolean)||parts[0]===parts[1]||similarity<(raw.length<30?1:noise75?.93:.90)||noise75===null)
+  throw Error(noise75===null?'Números divergentes. Confira o original.':'Transcrição conjunta divergente ('+Math.round(similarity*100)+'%).');
  const boxes=group.map(p=>coverageBox(p.box));
- let masks=connectedPair(group),source='balões ligados';
+ let masks=connectedPair(group,true),source='balões ligados';
  if(!masks){
   const found=diagonalBlocks(page,base);
   if(found){
@@ -1227,5 +1324,5 @@ async function previewPair73({lines,slot,group}){
  }
  const previewLines=lines.slice();previewLines[slot]={...parent,bbox:bounds};
  const images=await diagonalReview({lines:previewLines,slot,pair},'diagonalPreview');
- return {...images,pair,source,similarity,reverse:backward>forward};
+ return {...images,pair,source,noise75,similarity,reverse:backward>forward};
 }
