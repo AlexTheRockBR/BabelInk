@@ -1,3 +1,22 @@
+# BabelInk 0.9.54 — Recuperação de textos ausentes
+
+Salve o progresso em JSON antes da atualização. Substitua os sete arquivos na raiz do mesmo site. Abra o mesmo quadrinho e confira os totais após a recuperação.
+
+## Análise local
+
+Em Seu progresso, deixe Página de teste em branco e toque em Analisar separações e textos ausentes. A análise parte das propostas já salvas e das páginas do arquivo original. Não é necessário repetir a auditoria. Este comando não chama o Gemini.
+
+Se a busca inicial não encontrar contorno, o aplicativo procura uma área clara fechada ao redor do texto em três níveis de luminosidade. A reconstrução exige resultados semelhantes em pelo menos dois níveis, presença de traços escuros e espaço para a tradução. Áreas abertas, ilustrações, letras coloridas e baixa resolução podem impedir a recuperação. As verificações reduzem o risco de sobreposição, mas não garantem uma máscara perfeita.
+
+Em Textos ausentes, compare o original e a prévia. Confira se o texto está completo, se corresponde ao recorte e se as bordas, as outras falas e a arte estão intactas. Toque em Incluir esta tradução apenas quando o resultado estiver adequado. Todas as inclusões começam desmarcadas. Os casos sem prévia ficam pendentes com um motivo. As prévias mostram a nova tradução isolada sobre a imagem original.
+
+As sugestões de manter balões inteiros continuam separadas das inclusões. Desmarcar separações mantém as inclusões escolhidas. Salvar apresenta as duas listas e grava as decisões juntas. Fechar sem salvar descarta as escolhas. Baixar diagnóstico inicial TXT mostra o resultado antes de salvar. Após salvar, use Baixar relatório TXT para consultar as ações aplicadas. Gere o CBZ novamente após incluir textos.
+
+## Comparação de números
+
+O comparador de falas corrige possíveis trocas entre dígitos e letras apenas na comparação, quando há uma palavra correspondente e contexto compatível. Números isolados, códigos divergentes e horários conflitantes deixam a proposta para conferência. O OCR armazenado permanece inalterado.
+
+## Histórico
 # BabelInk 0.9.53 — Revisão em lote
 
 Salve o progresso em JSON antes de atualizar. Substitua os sete arquivos na raiz do mesmo site. Abra o mesmo quadrinho e confira o progresso recuperado.
