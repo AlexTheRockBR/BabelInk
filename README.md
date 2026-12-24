@@ -1,3 +1,24 @@
+# BabelInk 0.9.55 — Revisão em lote por categoria
+
+## Atualização pelo GitHub Pages
+
+1. Guarde o backup JSON do progresso e o quadrinho original.
+2. Extraia o ZIP e envie os sete arquivos diretamente à raiz do repositório BabelInk, na branch main. Mantenha o mesmo endereço de publicação.
+3. Confirme o commit e aguarde a conclusão da publicação em Actions.
+4. Reabra o site no mesmo navegador, recarregue e confira a versão 0.9.55. Abra o mesmo quadrinho e verifique seu progresso antes de continuar. Se os dados estiverem ausentes, confira Recuperação e backup. Evite apagar os dados do site.
+
+## Primeiro teste
+
+Deixe Página de teste em branco. Toque em Analisar separações e textos ausentes e aguarde o fim da análise local. Use Baixar diagnóstico inicial TXT antes de salvar decisões. Não é preciso traduzir ou auditar novamente.
+
+- Textos ausentes abre primeiro quando houver propostas. O seletor e as setas percorrem as propostas, começando pelas que têm prévia. Confira o original e a tradução antes de tocar em Incluir esta tradução.
+- Sem prévia, o aplicativo tenta mostrar o recorte da página com a área indicada em azul. Confira a transcrição, a tradução proposta e o motivo. Essas regiões continuam pendentes.
+- Separações tem seu próprio seletor. Confira as sugestões já marcadas para manter balões inteiros. As escolhas nas duas abas são mantidas ao alternar. Salvar soma as duas categorias e solicita confirmação. Fechar sem salvar descarta as escolhas.
+
+O aplicativo testa pequenas interrupções na borda e fundos claros de cor uniforme, inclusive em legendas retangulares. A recomposição acontece na máscara de análise. Verifique visualmente se a prévia preserva o desenho, o texto e a cor do fundo. Gradientes, ilustrações e aberturas grandes podem impedir o encaixe. Uma prévia disponível ainda precisa de revisão humana. Gere novamente o CBZ após salvar traduções novas.
+
+## Histórico e instruções de versões anteriores
+
 # BabelInk 0.9.54 — Recuperação de textos ausentes
 
 Salve o progresso em JSON antes da atualização. Substitua os sete arquivos na raiz do mesmo site. Abra o mesmo quadrinho e confira os totais após a recuperação.
