@@ -1,3 +1,19 @@
+# BabelInk 0.9.81 — Verificação da versão do exportador
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+Publique os 11 arquivos juntos na raiz. Preserve os bytes dos scripts ao publicar. O HTML e o service worker usam os valores de integridade SHA-256 em Base64. Ao alterar app.js ou review-worker.js em versões futuras, recalcule os valores, atualize as referências correspondentes e incremente a versão do cache.
+
+No app instalado, salve o progresso e feche o álbum. Use **Verificar atualizações**. Confira se o rodapé indica **Exportador 0.9.81 carregado**. Abra o mesmo arquivo original, prepare a exportação e confira o nome exibido antes de compartilhar. Compare o nome com o que aparece no iOS e confira a página 58 no leitor. Guarde os backups e mantenha o app instalado.
+
+## GitHub
+
+```text
+BabelInk 0.9.81 — Verify app assets and display the CBZ filename before sharing
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.80 — Balões longos e exportação CBZ
 
 [Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)

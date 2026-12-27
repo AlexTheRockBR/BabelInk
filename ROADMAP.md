@@ -1,11 +1,11 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.80](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.81](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
 ## Atualizações no iPhone
 
 - No iPhone, a 0.9.79 abriu pelo ícone e confirmou a versão pelo botão de atualização. O álbum reaberto mostrou 61/61 páginas concluídas ou preservadas, 60/60 auditadas e a separação da página 40 intacta.
-- O Comic Books exibiu 61 páginas e foram examinadas as páginas 40, 41, 50 e 58. Na 0.9.80, conferir se o título deixa de aparecer como BR] e se a fala longa da página 58 fica mais legível. Repetir a abertura offline.
+- O Comic Books exibiu 61 páginas e foram examinadas as páginas 40, 41, 50 e 58. Com a tela 0.9.80, o compartilhamento ainda mostrou o sufixo antigo [PT-BR]. Na 0.9.81, comparar a versão do exportador e o nome exibido com o compartilhamento, o arquivo em disco e o título no leitor. Reavaliar a página 58 na nova exportação. Repetir a abertura offline.
 - Na próxima publicação, testar o aviso de nova versão com álbum aberto e o cancelamento antes de recarregar.
 
 ## Validação visual no iPhone

@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.81 · Verificação da versão do exportador
+
+- A tela inicial verifica a integridade do módulo principal. Se o carregamento falhar, oferece uma nova tentativa.
+- O service worker verifica os scripts da aplicação e da revisão durante a instalação e prioriza as cópias verificadas da versão ativa.
+- O próprio módulo informa sua versão no rodapé. Ao preparar o CBZ, a tela exibe o nome usado para baixar e compartilhar.
+- A composição dos balões e o formato dos dados salvos permanecem iguais aos da 0.9.80.
+
 ## 0.9.80 · Balões longos e exportação para leitores de CBZ
 
 - O leitor, a revisão e a exportação usam a largura disponível em cada linha de balões irregulares com pelo menos 180 caracteres na fonte própria. O ajuste limita o deslocamento em direção à ponta e só substitui a composição anterior quando consegue ampliar a letra. Balões diagonais e legendas mantêm a composição anterior.
