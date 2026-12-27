@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.86 · Revisão em português brasileiro
+
+- A tradução e a revisão priorizam fidelidade, subtexto, naturalidade, coerência das vozes, época e concisão, nessa ordem. O editor recebe orientações para evitar sinônimos gratuitos e reformular quando ambas as versões falham.
+- Comparação com destaques locais e títulos curtos. A opção já selecionada fica oculta. Em caso de divergência, o texto devolvido também pode ser selecionado para edição. A aplicação continua manual.
+- O perfil oculta ações fora da edição e evita repetir as páginas da amostra. Sem migração de dados ou consulta adicional.
+
 ## 0.9.85 · Escolhas editoriais explícitas
 
 - KEEP_CURRENT, USE_INDEPENDENT e REWRITE vinculam a decisão a uma versão e a um trecho de apoio.

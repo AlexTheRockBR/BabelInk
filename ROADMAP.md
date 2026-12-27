@@ -1,8 +1,8 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.85](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.86](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
-## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.85
+## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.86
 
 A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as respostas e controla a aplicação de mudanças. O Gemini gera traduções e sugestões. A identidade visual do produto e a identificação do serviço usado em cada consulta cumprem funções distintas.
 
@@ -16,6 +16,8 @@ A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as 
 | Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e decide85 permitem retraduzir sem ver a tradução atual e comparar as versões em uma segunda consulta, mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
 
 ### Avaliação editorial proposta
+
+A v85 identificou uma divergência na região 5 da página 40. A v86 ajusta as orientações e mostra diferenças locais. Verificar a qualidade com o mesmo perfil e modelo em outras páginas e gêneros. A revisão ainda usa até quatro páginas anteriores. A análise retrospectiva da obra inteira e a memória entre volumes continuam pendentes.
 
 No teste da 0.9.84, a página 40 teve oito regiões mantidas. Nas regiões 1 e 6 a justificativa elogiou a tradução independente. Sem a resposta bruta, a origem da divergência permanece incerta. A 0.9.85 pede ação, texto escolhido e trecho de apoio. Comparar os três e examinar as justificativas antes de avaliar uma eventual revisão em lote. Registrar falsos alertas e inconsistências que passaram despercebidas.
 

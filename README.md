@@ -1,8 +1,8 @@
-# BabelInk 0.9.85 — Escolha editorial por região
+# BabelInk 0.9.86 — Naturalidade e fidelidade em português brasileiro
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.85 do app e do exportador.
+Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.86 do app e do exportador.
 
 ## Comparar traduções
 
@@ -18,12 +18,14 @@ Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava
 
 ## Teste no iPhone
 
-Compare a página 40 de Casanova com a v84, usando o mesmo perfil e modelo. Examine especialmente as regiões 1, 5, 6 e 7. Verifique se a justificativa defende o texto recomendado. Na região 6, selecione a independente sem aplicar e confirme que a tradução atual permanece intacta. Se aprovar uma edição, verifique a leitura e reabra o álbum para conferir a persistência.
+Use o mesmo modelo e perfil da v85 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
+
+Os destaques comparam a atual com a independente por palavras e pontuação. Reformulações e textos divergentes são destacados em relação à atual. Em blocos muito longos o destaque pode abranger o bloco inteiro. Os destaques ficam na comparação, fora do CBZ. Edite o campo e veja a opção de restaurar a independente reaparecer. Confira se o perfil ativo mostra a amostra uma vez e se os controles de gravação aparecem ao personalizar.
 
 ## GitHub
 
 ```text
-BabelInk 0.9.85 — Validate editorial decisions and allow manual translation selection
+BabelInk 0.9.86 — Refine PT-BR editorial guidance and highlight translation differences
 ```
 
 ## Histórico das versões anteriores
