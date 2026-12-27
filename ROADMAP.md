@@ -1,8 +1,8 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.86](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.87](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
-## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.86
+## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.87
 
 A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as respostas e controla a aplicação de mudanças. O Gemini gera traduções e sugestões. A identidade visual do produto e a identificação do serviço usado em cada consulta cumprem funções distintas.
 
@@ -13,9 +13,11 @@ A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as 
 | Identidade verbal | profileInstruction combina três estilos de tradução com o perfil editorial por álbum. A orientação pede coerência no tratamento. | Faltam identificação de falantes e regras por personagem e interlocutor. |
 | Glossário | Pares anteriores servem de exemplo ao modelo. | Faltam termos aprovados, variantes e verificação de divergências. |
 | Capítulos e volumes | A consulta usa o cache do álbum aberto. | Falta associar arquivos à mesma obra e carregar decisões de outros volumes. |
-| Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e decide85 permitem retraduzir sem ver a tradução atual e comparar as versões em uma segunda consulta, mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
+| Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e synthesis87 permitem retraduzir sem ver a tradução atual e comparar as versões em uma segunda consulta, mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
 
 ### Avaliação editorial proposta
+
+Na v87, a síntese é classificada por comparação textual local. Testar a qualidade em outras cenas e verificar mudanças meramente estilísticas. A identificação de interlocutores continua baseada em pistas textuais e geométricas, sem cadastro persistente de personagens.
 
 A v85 identificou uma divergência na região 5 da página 40. A v86 ajusta as orientações e mostra diferenças locais. Verificar a qualidade com o mesmo perfil e modelo em outras páginas e gêneros. A revisão ainda usa até quatro páginas anteriores. A análise retrospectiva da obra inteira e a memória entre volumes continuam pendentes.
 

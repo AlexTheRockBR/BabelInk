@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.87 · Síntese editorial
+
+- A segunda consulta produz uma versão final por região. O BabelInk determina localmente se ela coincide com a atual, com a independente ou difere de ambas.
+- A justificativa pode comparar expressões. Um trecho de apoio ausente na síntese ainda exige conferência.
+- Orientações para interpretar falas consecutivas e distinguir as vozes da cena. Aplicação manual e duas etapas mantidas.
+
 ## 0.9.86 · Revisão em português brasileiro
 
 - A tradução e a revisão priorizam fidelidade, subtexto, naturalidade, coerência das vozes, época e concisão, nessa ordem. O editor recebe orientações para evitar sinônimos gratuitos e reformular quando ambas as versões falham.

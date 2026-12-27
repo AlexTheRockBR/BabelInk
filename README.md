@@ -1,31 +1,32 @@
-# BabelInk 0.9.86 — Naturalidade e fidelidade em português brasileiro
+# BabelInk 0.9.87 — Síntese editorial
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.86 do app e do exportador.
+Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.87 do app e do exportador.
 
 ## Comparar traduções
 
 Abra o álbum original e confirme que o perfil editorial está ativo. No leitor, abra uma página traduzida, toque em **Revisar** e escolha **Revisar em duas etapas**. O fluxo mantém as duas consultas de texto ao Gemini, com possíveis custos e novas tentativas em caso de erro.
 
-- **Manter atual** indica preferência pelo texto salvo. Abra a região para comparar e selecionar a tradução independente se preferir.
-- **Usar independente** indica preferência pela nova tradução da primeira etapa.
-- **Usar reformulação** oferece uma terceira versão. É possível alternar entre ela e a independente antes de aplicar.
-- **Conferir decisão** sinaliza divergência entre a escolha e o texto, trecho de apoio ausente ou possível contradição na justificativa. O campo começa vazio. A detecção por regras pode gerar alertas indevidos ou deixar passar inconsistências semânticas.
-- **Sem mudança relevante** indica equivalência após a normalização de espaços e traços.
+O Gemini produz um texto final por região na segunda consulta. O BabelInk compara os textos localmente, normalizando espaços e a composição Unicode. Acentos, pontuação, hífens e maiúsculas contam como diferenças.
+
+- **Manter atual** quando a síntese coincide com a tradução salva, inclusive em empate.
+- **Usar independente** quando coincide apenas com a primeira etapa.
+- **Reformulação editorial** quando difere das duas. A diferença por si só não garante melhoria.
+- **Conferir síntese** quando falta um trecho de apoio válido no texto final. O campo começa vazio. A verificação não avalia a correção semântica da justificativa.
 
 Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava a escolha na região e invalida o CBZ preparado. **Manter atual** fecha o cartão sem editar a tradução. Trocar de página descarta as sugestões temporárias. Confira o encaixe antes de exportar.
 
 ## Teste no iPhone
 
-Use o mesmo modelo e perfil da v85 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
+Use o mesmo modelo e perfil da v86 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
 
 Os destaques comparam a atual com a independente por palavras e pontuação. Reformulações e textos divergentes são destacados em relação à atual. Em blocos muito longos o destaque pode abranger o bloco inteiro. Os destaques ficam na comparação, fora do CBZ. Edite o campo e veja a opção de restaurar a independente reaparecer. Confira se o perfil ativo mostra a amostra uma vez e se os controles de gravação aparecem ao personalizar.
 
 ## GitHub
 
 ```text
-BabelInk 0.9.86 — Refine PT-BR editorial guidance and highlight translation differences
+BabelInk 0.9.87 — Synthesize translations and classify revisions locally
 ```
 
 ## Histórico das versões anteriores
