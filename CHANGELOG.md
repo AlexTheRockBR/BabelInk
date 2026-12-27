@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.91 · Sequência e origem
+
+- Ordenação espacial por faixas e por grupo de origem na tradução, no contexto e na revisão em duas etapas.
+- Ancestralidade das novas divisões e letras para inclusões independentes. As regiões antigas recebem referências por posição de armazenamento quando necessário.
+- Direção por obra, prévia local, identificadores no editor, na revisão e no TXT.
+- Sem novas chamadas à API. Os controles de raciocínio da 0.9.90 continuam disponíveis.
+
 ## 0.9.90 · Fidelidade editorial e relatório
 
 - Síntese completa com as orientações editoriais da 0.9.88 e interface compacta da 0.9.89.

@@ -1,5 +1,5 @@
-const version='0.9.90',cache='babelink-'+version;
-const scripts=new Map([['app.js','sha256-ZYiNlfFhj7Cb9kHVW2lzByNwDOY7BgNNcQwujNhBzyE='],['review-worker.js','sha256-yGmk7GOvFoByAsyc9ImOJwClzXB1iZwbjeQd2ibOWyQ=']]);
+const version='0.9.91',cache='babelink-'+version;
+const scripts=new Map([['app.js','sha256-u63nVrvxVycGjIVkjWVGqRizH5MvJEEQPm8VVi1VKCA='],['review-worker.js','sha256-i7CeJmk6WszjXqfwKEMNCHwD7w3eODtk0foak/IopTA=']]);
 const logo='./BabelInk-Narrative-Engine.png';
 const home=new URL('./',self.location.href);
 const index=new URL('index.html',home);

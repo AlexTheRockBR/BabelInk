@@ -1,8 +1,18 @@
-# BabelInk 0.9.90 — Revisão por prioridade
+# BabelInk 0.9.91 — Ordem de leitura e regiões hierárquicas
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.90 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.91 do app e do exportador.
+
+## Conferir a sequência sem chamar a API
+
+Abra o projeto salvo e, na revisão editorial, expanda **Conferir ordem de leitura**. A prévia inclui o contexto do bloco, mesmo com revisão seletiva. Cada página começa em 1. Para Casanova, verifique na página 42 se a chegada à casa aparece depois da viagem e antes da conversa com Angelica. Não é necessário refazer o OCR nem iniciar a revisão.
+
+A direção em **Ordem de leitura da obra** é aplicada às faixas horizontais e salva com o progresso. A primeira opção é a ocidental. Inverter a direção não troca o conteúdo nem os identificadores. Em páginas irregulares, a ordem geométrica pode divergir da intenção do autor.
+
+Uma divisão nova de R4 gera R4.1 e R4.2. A região anterior fica arquivada no progresso, fora da renderização e das chamadas à IA. R4.2.1 é uma filha de R4.2. Uma inclusão independente depois de R5 pode receber R5a. Antes da primeira região, a referência é R0a. O identificador registra a origem e a ordem é calculada pelas posições. As filhas ficam agrupadas no lugar da mãe.
+
+Projetos anteriores mantêm suas referências locais. O aplicativo não deduz parentescos de divisões antigas sem histórico. Uma nova análise OCR integral substitui as regiões da página. Faça backup em JSON antes de reanalisar. A versão não adiciona um comando para desfazer divisões.
 
 ## Revisar um bloco
 
@@ -58,7 +68,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.90 — Refine editorial checks, add per-stage reasoning controls and export review reports
+BabelInk 0.9.91 — Preserve region ancestry and spatial reading order
 ```
 
 ## Histórico das versões anteriores

@@ -1,6 +1,10 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.90](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.91](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+
+## Validação da 0.9.91
+
+Conferir a sequência no iPhone com as páginas 40 a 42, balões conjugados da página 58, restauração do JSON e leitura oriental. Avaliar a necessidade de correção manual e reconhecimento de quadros em páginas irregulares.
 
 ## Validação da 0.9.90
 
