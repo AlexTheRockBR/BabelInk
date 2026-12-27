@@ -2,6 +2,14 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.85 · Escolhas editoriais explícitas
+
+- KEEP_CURRENT, USE_INDEPENDENT e REWRITE vinculam a decisão a uma versão e a um trecho de apoio.
+- Alertas de inconsistência por região, sem pré-seleção em caso de conflito.
+- Seleção e edição manual da alternativa mesmo quando a recomendação favorece a tradução salva.
+- Opção de análise na importação com descrição mais clara. Mesmas duas etapas de revisão.
+- Testes locais com respostas simuladas. A avaliação de qualidade com Gemini no iPhone continua pendente.
+
 ## 0.9.84 · Perfil editorial da obra
 
 - Análise visual opcional ao importar ou sob demanda. Dez campos editáveis com prioridade para personalizações.

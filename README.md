@@ -1,3 +1,33 @@
+# BabelInk 0.9.85 — Escolha editorial por região
+
+[Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
+
+Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.85 do app e do exportador.
+
+## Comparar traduções
+
+Abra o álbum original e confirme que o perfil editorial está ativo. No leitor, abra uma página traduzida, toque em **Revisar** e escolha **Revisar em duas etapas**. O fluxo mantém as duas consultas de texto ao Gemini, com possíveis custos e novas tentativas em caso de erro.
+
+- **Manter atual** indica preferência pelo texto salvo. Abra a região para comparar e selecionar a tradução independente se preferir.
+- **Usar independente** indica preferência pela nova tradução da primeira etapa.
+- **Usar reformulação** oferece uma terceira versão. É possível alternar entre ela e a independente antes de aplicar.
+- **Conferir decisão** sinaliza divergência entre a escolha e o texto, trecho de apoio ausente ou possível contradição na justificativa. O campo começa vazio. A detecção por regras pode gerar alertas indevidos ou deixar passar inconsistências semânticas.
+- **Sem mudança relevante** indica equivalência após a normalização de espaços e traços.
+
+Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava a escolha na região e invalida o CBZ preparado. **Manter atual** fecha o cartão sem editar a tradução. Trocar de página descarta as sugestões temporárias. Confira o encaixe antes de exportar.
+
+## Teste no iPhone
+
+Compare a página 40 de Casanova com a v84, usando o mesmo perfil e modelo. Examine especialmente as regiões 1, 5, 6 e 7. Verifique se a justificativa defende o texto recomendado. Na região 6, selecione a independente sem aplicar e confirme que a tradução atual permanece intacta. Se aprovar uma edição, verifique a leitura e reabra o álbum para conferir a persistência.
+
+## GitHub
+
+```text
+BabelInk 0.9.85 — Validate editorial decisions and allow manual translation selection
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.84 — Perfil editorial da obra
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
