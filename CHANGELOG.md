@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.88 · Revisão em bloco
+
+- Uma a três páginas por par de consultas. Seleção local opcional de regiões com sinais de problema e modelo próprio para revisão.
+- Temporizador, cancelamento, tokens, tarifas editáveis e estimativas. Erro de pagamento em português e retomada da síntese na sessão.
+- Validação dos IDs e do contexto antes de gravar cada escolha. Sem migração do banco de álbuns.
+
 ## 0.9.87 · Síntese editorial
 
 - A segunda consulta produz uma versão final por região. O BabelInk determina localmente se ela coincide com a atual, com a independente ou difere de ambas.

@@ -1,6 +1,10 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.87](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.88](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+
+## Validação da 0.9.88
+
+Medir latência, custo e qualidade em blocos de uma a três páginas. Avaliar a cobertura da seleção local, o encaixe das sugestões e a recuperação de falhas no iPhone. A revisão integral da obra, a memória persistente de personagens e a continuidade entre volumes seguem como frentes de trabalho.
 
 ## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.87
 

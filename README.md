@@ -1,8 +1,26 @@
-# BabelInk 0.9.87 — Síntese editorial
+# BabelInk 0.9.88 — Revisão em bloco
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Salve um backup JSON. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.87 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.88 do app e do exportador.
+
+## Revisar um bloco
+
+Em **Configurar Gemini**, toque em **Conectar e listar modelos**. O modelo de tradução continua atendendo análise e tradução. A revisão linguística segue o mesmo modelo por padrão. Escolha outro para as duas etapas se desejar. Essa escolha separada vale na sessão atual.
+
+Abra uma página traduzida e selecione até três páginas consecutivas a partir dela. Confira os números na prévia. O bloco usa duas consultas em caso de sucesso na primeira tentativa de cada etapa. O serviço pode cobrar por novas tentativas. Cada tentativa tem limite de 90 segundos. Falhas de rede e erros temporários do servidor admitem até três tentativas por etapa. Tempo esgotado, falta de saldo e cota exigem intervenção.
+
+A revisão completa considera regiões com original e tradução. A seletiva filtra localmente alertas de encaixe, confiança de OCR inferior a 75% sem confirmação, números divergentes, original idêntico à tradução, caracteres de substituição e comprimentos atípicos. Pode deixar passar problemas literários ou selecionar nomes próprios. A seleção limita os IDs revisados. Os textos do bloco continuam servindo de contexto junto às quatro páginas anteriores, limitadas a 60 trechos. Páginas preservadas e regiões ignoradas ficam de fora.
+
+Se a síntese falhar, use **Retomar síntese nesta sessão** sem navegar, alterar o bloco ou sair do aplicativo. O rascunho fica em memória. Reiniciar, cancelar, mudar de página ou iniciar nova revisão descarta o rascunho. Alterações de contexto invalidam a retomada. Aplique as propostas desejadas antes de sair. Cada cartão identifica sua página no bloco.
+
+### Tempo e consumo
+
+O painel mostra duração total, tempos por etapa, tentativas e tokens informados pelo Gemini. A retomada registra somente seu próprio consumo. A referência inicial extrapola um teste de R$ 0,05 para oito regiões e pode variar muito. Para obter uma estimativa por tokens, preencha as duas tarifas em R$ por milhão antes de iniciar. O cálculo soma entrada e saída, incluindo tokens de raciocínio reportados. Descontos, cache, falhas sem dados de uso e outros ajustes podem alterar a cobrança. Consulte o AI Studio para confirmar. As tarifas são temporárias.
+
+### Teste sugerido
+
+Com o perfil ativo, escolha a página 40 e o bloco até 42. Compare o tempo e o consumo por página com o teste individual. Verifique a separação entre páginas, os pronomes nos balões e o encaixe após aprovar. As medições de velocidade e custo exigem uma execução real.
 
 ## Comparar traduções
 
@@ -19,14 +37,14 @@ Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava
 
 ## Teste no iPhone
 
-Use o mesmo modelo e perfil da v86 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
+Use o mesmo modelo e perfil da v87 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
 
 Os destaques comparam a atual com a independente por palavras e pontuação. Reformulações e textos divergentes são destacados em relação à atual. Em blocos muito longos o destaque pode abranger o bloco inteiro. Os destaques ficam na comparação, fora do CBZ. Edite o campo e veja a opção de restaurar a independente reaparecer. Confira se o perfil ativo mostra a amostra uma vez e se os controles de gravação aparecem ao personalizar.
 
 ## GitHub
 
 ```text
-BabelInk 0.9.87 — Synthesize translations and classify revisions locally
+BabelInk 0.9.88 — Batch editorial reviews, resume synthesis and track usage
 ```
 
 ## Histórico das versões anteriores
