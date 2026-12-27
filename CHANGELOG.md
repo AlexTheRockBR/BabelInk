@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.80 · Balões longos e exportação para leitores de CBZ
+
+- O leitor, a revisão e a exportação usam a largura disponível em cada linha de balões irregulares com pelo menos 180 caracteres na fonte própria. O ajuste limita o deslocamento em direção à ponta e só substitui a composição anterior quando consegue ampliar a letra. Balões diagonais e legendas mantêm a composição anterior.
+- O arquivo passa a usar o sufixo (PTBR). A exportação gera ComicInfo.xml na raiz com título e série derivados do nome do arquivo, idioma pt-BR e total de páginas. Campos adicionais de eventuais metadados de origem não são copiados.
+- Com o texto e o contorno da página 58 em tela de teste de 923 × 1300, a fonte passou de 10 para 12 px e a fala ocupou 12 linhas. O teste sem recorte preservou a fala e não detectou tinta fora do contorno.
+
 ## 0.9.79 · Atualização do app instalado
 
 - A instalação busca o HTML com a versão na URL e verifica a referência ao app.js antes de ativar o novo cache. Uma página de outra versão interrompe essa instalação.

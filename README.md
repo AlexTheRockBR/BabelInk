@@ -1,3 +1,19 @@
+# BabelInk 0.9.80 — Balões longos e exportação CBZ
+
+[Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+Publique os 11 arquivos na raiz do projeto. Após a publicação, com o álbum salvo e fechado, toque em **Verificar atualizações** no app instalado. Confira a versão 0.9.80 e abra o mesmo CBZ original. Guarde o backup JSON.
+
+Verifique o progresso, a divisão da página 40 e a letra da página 58 com a fonte padrão em 100%. Exporte novamente. Abra a nova cópia (PTBR).cbz no Comic Books e confira o título, o total de páginas e as duas páginas de referência. O leitor pode interpretar os metadados de forma própria.
+
+## GitHub
+
+```text
+BabelInk 0.9.80 — Improve long balloon lettering and add ComicInfo to CBZ exports
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.79 — Atualização do app instalado
 
 [Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)

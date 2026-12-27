@@ -1,4 +1,4 @@
-const version='0.9.79',cache='babelink-'+version;
+const version='0.9.80',cache='babelink-'+version;
 const logo='./BabelInk-Narrative-Engine.png';
 const home=new URL('./',self.location.href);
 const index=new URL('index.html',home);

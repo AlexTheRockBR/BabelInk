@@ -1,10 +1,11 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.79](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.80](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
 ## Atualizações no iPhone
 
-- Testar a passagem do ícone com 0.9.77 para 0.9.79 no mesmo endereço. Verificar a publicação, o rodapé, o retorno offline e o progresso ao reabrir o mesmo CBZ.
+- No iPhone, a 0.9.79 abriu pelo ícone e confirmou a versão pelo botão de atualização. O álbum reaberto mostrou 61/61 páginas concluídas ou preservadas, 60/60 auditadas e a separação da página 40 intacta.
+- O Comic Books exibiu 61 páginas e foram examinadas as páginas 40, 41, 50 e 58. Na 0.9.80, conferir se o título deixa de aparecer como BR] e se a fala longa da página 58 fica mais legível. Repetir a abertura offline.
 - Na próxima publicação, testar o aviso de nova versão com álbum aberto e o cancelamento antes de recarregar.
 
 ## Validação visual no iPhone
@@ -62,3 +63,15 @@ A função `narrativeContext(i)` da 0.9.75 reúne até 60 pares de texto origina
 - [ ] Validar importação, leitura, revisão, recuperação e exportação nos dispositivos suportados.
 - [ ] Verificar que a revisão local funciona sem chamadas à IA e que backups e relatórios não expõem credenciais.
 - [ ] Registrar no [histórico de alterações](CHANGELOG.md) o que foi entregue e manter aqui as pendências de validação.
+
+## Tutorial inicial e modelo híbrido de tradução
+
+Diretriz aprovada em 25/12/2026, sem versão de entrega definida. Preços e franquias dependem da medição dos custos reais.
+
+- [ ] Preservar a animação de abertura. Na primeira execução, apresentar um tutorial opcional que o leitor possa rever depois. Demonstrar o fluxo de leitura e tradução e o papel do BabelInk Narrative Engine™ antes de apresentar planos.
+- [ ] Oferecer tradução integrada sem chave, com teste gratuito, assinatura ou créditos avulsos, e a alternativa de usar chave própria (BYOK). Permitir decidir mais tarde e continuar usando o leitor.
+- [ ] Lembrar a escolha e permitir alterá-la nas configurações. Manter o mesmo motor editorial, progresso, glossários e memória narrativa nas duas modalidades. Permitir que assinantes mantenham a chave própria configurada.
+- [ ] Ao esgotar o saldo, oferecer recarga, uso de chave própria ou espera pela renovação, quando aplicável. Não cobrar excedentes nem trocar a fonte de pagamento automaticamente. Manter o acesso às traduções concluídas após o cancelamento.
+- [ ] Separar a integração com provedores da lógica narrativa e medir o custo por página concluída, incluindo auditorias e novas tentativas, sem registrar credenciais.
+
+**Teste de aceitação** — Iniciar sem chave, adiar a escolha e reabrir o tutorial. Traduzir com saldo integrado, esgotá-lo no meio de uma obra e retomar com BYOK. Reabrir o app e conferir a preferência, o contexto, as edições e a ausência de débito duplicado.
