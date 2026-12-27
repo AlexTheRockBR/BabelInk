@@ -1,3 +1,23 @@
+# BabelInk 0.9.83 — Revisão editorial em duas etapas
+
+[Histórico](CHANGELOG.md) · [Auditoria do Narrative Engine](ROADMAP.md)
+
+Salve um backup JSON. Publique os 11 arquivos na raiz sem editar os scripts após o cálculo da integridade. Com o álbum fechado, toque em **Verificar atualizações** no app instalado e confira a versão 0.9.83 do app e do exportador.
+
+1. Reabra o CBZ original. Confira o progresso antes de editar. Use o mesmo modelo e perfil da 0.9.82.
+2. No leitor, vá à página 40 e toque na tela para mostrar os controles. Toque em **Revisar**. Confira o número da página no painel. **Sair** também sincroniza o editor com a última página aberta.
+3. **Revisar em duas etapas** inicia duas consultas de texto ao Gemini, sujeitas a custos e novas tentativas. A primeira recebe originais da página e até 60 trechos das quatro anteriores sem traduções. A segunda compara os textos e recebe também as traduções anteriores. A revisão exige original e tradução na região. Regiões ignoradas e páginas preservadas ficam fora da revisão.
+4. Compare as regiões 5, 6 e 7, inclusive as mantidas. Confira o sentido, a naturalidade e a adequação à época. Edite antes de aplicar ou mantenha o texto atual. Em caso de dúvida no OCR, confira a arte. Sugestões são temporárias e desaparecem ao trocar de página.
+5. Confira o encaixe de qualquer alteração, reabra o álbum para verificar a persistência e prepare um novo CBZ se necessário. A revisão por página é opcional e independente da auditoria de cobertura.
+
+## GitHub
+
+```text
+BabelInk 0.9.83 — Add independent retranslation and editorial review, sync reader and editor
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.82 — Revisão linguística da página
 
 [Histórico](CHANGELOG.md) · [Auditoria do Narrative Engine](ROADMAP.md)

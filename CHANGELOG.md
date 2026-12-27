@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.83 · Revisão editorial em duas etapas
+
+- A tradução independente precede a comparação editorial. O painel exibe a alternativa, o critério principal e a justificativa. A aplicação continua manual.
+- Respostas incompletas, repetidas ou com IDs desconhecidos interrompem a revisão. A troca de página invalida resultados pendentes.
+- O leitor sincroniza a página com o editor. Os atalhos Revisar abrem a revisão linguística numerada. A revisão em lote mantém sua seção própria.
+- Testes locais com respostas simuladas. Pendente de avaliação editorial com o Gemini e de validação visual no iPhone.
+
 ## 0.9.82 · Revisão linguística e abertura
 
 - A abertura conserva a animação da pena, acrescenta o slogan sob a marca principal e usa somente o logotipo do motor como assinatura. A identificação da prévia de desenvolvimento permanece no rodapé.

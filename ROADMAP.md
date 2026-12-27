@@ -1,8 +1,8 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.82](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.83](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
-## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.82
+## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.83
 
 A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as respostas e controla a aplicação de mudanças. O Gemini gera traduções e sugestões. A identidade visual do produto e a identificação do serviço usado em cada consulta cumprem funções distintas.
 
@@ -13,9 +13,13 @@ A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as 
 | Identidade verbal | profileInstruction oferece três perfis gerais. A orientação pede coerência no tratamento. | Faltam identificação de falantes e regras por personagem e interlocutor. |
 | Glossário | Pares anteriores servem de exemplo ao modelo. | Faltam termos aprovados, variantes e verificação de divergências. |
 | Capítulos e volumes | A consulta usa o cache do álbum aberto. | Falta associar arquivos à mesma obra e carregar decisões de outros volumes. |
-| Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e suggestions82 permitem revisar uma página mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
+| Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e suggestions82 permitem retraduzir sem ver a tradução atual e comparar as versões em uma segunda consulta, mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
 
 ### Avaliação editorial proposta
+
+Na 0.9.82, o teste no iPhone confirmou a abertura com a assinatura do motor, o exportador atualizado e o progresso de 61/61 páginas e 60/60 auditorias. Na página 40, o modelo sugeriu ajustes nas regiões 5 e 7 e deixou a 6 sem sugestão. Na 0.9.83, conferir se a revisão resolve construções literais, preserva as metáforas e considera o sentido histórico de “voiture”. Verificar a página selecionada ao sair do leitor.
+
+A revisão do volume completo, o perfil da obra, a memória compartilhada entre volumes e o glossário aprovado continuam em planejamento.
 
 Comparar a tradução atual com a revisada usando o mesmo modelo e perfil. Incluir um diálogo entre páginas, uma fala longa, mudanças de interlocutor e uma expressão idiomática. Classificar cada alteração como melhora, equivalente ou piora. Registrar separadamente erros de OCR, perdas de sentido, literalidade, tratamento, época e encaixe. Preservar as escolhas manuais. Priorizar o glossário e a memória de personagens conforme os problemas observados.
 
