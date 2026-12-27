@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.82 · Revisão linguística e abertura
+
+- A abertura conserva a animação da pena, acrescenta o slogan sob a marca principal e usa somente o logotipo do motor como assinatura. A identificação da prévia de desenvolvimento permanece no rodapé.
+- A tradução de pendências considera as demais regiões da página, inclusive durante novas tentativas. As instruções orientam o modelo a resolver referências, tratamento e expressões idiomáticas.
+- A revisão linguística opcional compara OCR e tradução com contexto anterior. Exibe justificativas e permite editar e aplicar cada proposta. O usuário pode manter a tradução anterior. Uma alteração aceita invalida o CBZ preparado.
+- Testes locais com respostas simuladas cobriram sugestões duplicadas ou inválidas, cancelamento, mudança de página, edição concorrente e bloqueio de recuperação. A avaliação editorial com o modelo real continua pendente.
+
 ## 0.9.81 · Verificação da versão do exportador
 
 - A tela inicial verifica a integridade do módulo principal. Se o carregamento falhar, oferece uma nova tentativa.

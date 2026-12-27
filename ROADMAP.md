@@ -1,11 +1,28 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.81](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.82](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+
+## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.82
+
+A lógica editorial do BabelInk seleciona contexto, orienta o modelo, valida as respostas e controla a aplicação de mudanças. O Gemini gera traduções e sugestões. A identidade visual do produto e a identificação do serviço usado em cada consulta cumprem funções distintas.
+
+| Requisito | Evidência em app.js | Limite atual |
+|---|---|---|
+| Contexto entre falas e páginas | narrativeContext reúne até 60 pares traduzidos das quatro páginas anteriores. pageText82 inclui as regiões ativas da página na revisão e complementa traduções parciais. | A janela é curta. coveragePage usa imagem e OCR com perfil próprio e ainda precisa compartilhar o mesmo contexto. |
+| Memória persistente | fingerprint, serializeProgress e saveBatch guardam OCR, tradução, estados e histórico por arquivo. | Falta uma memória estruturada de acontecimentos e decisões editoriais. |
+| Identidade verbal | profileInstruction oferece três perfis gerais. A orientação pede coerência no tratamento. | Faltam identificação de falantes e regras por personagem e interlocutor. |
+| Glossário | Pares anteriores servem de exemplo ao modelo. | Faltam termos aprovados, variantes e verificação de divergências. |
+| Capítulos e volumes | A consulta usa o cache do álbum aberto. | Falta associar arquivos à mesma obra e carregar decisões de outros volumes. |
+| Auditoria linguística | reviewGo seleciona alertas técnicos. setupReview82 e suggestions82 permitem revisar uma página mesmo sem alertas. | Faltam análise retrospectiva da obra inteira e histórico das sugestões recusadas. |
+
+### Avaliação editorial proposta
+
+Comparar a tradução atual com a revisada usando o mesmo modelo e perfil. Incluir um diálogo entre páginas, uma fala longa, mudanças de interlocutor e uma expressão idiomática. Classificar cada alteração como melhora, equivalente ou piora. Registrar separadamente erros de OCR, perdas de sentido, literalidade, tratamento, época e encaixe. Preservar as escolhas manuais. Priorizar o glossário e a memória de personagens conforme os problemas observados.
 
 ## Atualizações no iPhone
 
 - No iPhone, a 0.9.79 abriu pelo ícone e confirmou a versão pelo botão de atualização. O álbum reaberto mostrou 61/61 páginas concluídas ou preservadas, 60/60 auditadas e a separação da página 40 intacta.
-- O Comic Books exibiu 61 páginas e foram examinadas as páginas 40, 41, 50 e 58. Com a tela 0.9.80, o compartilhamento ainda mostrou o sufixo antigo [PT-BR]. Na 0.9.81, comparar a versão do exportador e o nome exibido com o compartilhamento, o arquivo em disco e o título no leitor. Reavaliar a página 58 na nova exportação. Repetir a abertura offline.
+- O Comic Books exibiu 61 páginas e foram examinadas as páginas 40, 41, 50 e 58. Com a tela 0.9.80, o compartilhamento ainda mostrou o sufixo antigo [PT-BR]. Na 0.9.81, o teste no iPhone confirmou título e série corretos, idioma português do Brasil, arquivo (PTBR).cbz, separação na página 40 e melhor legibilidade na 58. A leitura integral apontou qualidade linguística irregular. Repetir a abertura offline.
 - Na próxima publicação, testar o aviso de nova versão com álbum aberto e o cancelamento antes de recarregar.
 
 ## Validação visual no iPhone

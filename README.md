@@ -1,3 +1,21 @@
+# BabelInk 0.9.82 — Revisão linguística da página
+
+[Histórico](CHANGELOG.md) · [Auditoria do Narrative Engine](ROADMAP.md)
+
+Publique os 11 arquivos na raiz, sem modificar os scripts após o cálculo dos valores de integridade. No app instalado, com o álbum salvo e fechado, verifique as atualizações. Confira a abertura pelo botão **Rever abertura**.
+
+Faça um backup JSON e abra o mesmo álbum original. Selecione o perfil de tradução desejado. Na página 40, abra **Revisar página atual** e **Revisão linguística da página**. Toque em **Revisar texto com Gemini**. A chamada usa o modelo configurado, envia texto e pode consumir a cota da API. O original exibido vem do OCR e pode conter erros. Compare com a arte antes de aceitar. Edite e aplique apenas o que fizer sentido. As sugestões pendentes são temporárias. A troca de página as descarta.
+
+Confira o encaixe de cada mudança na página traduzida antes de exportar um novo CBZ. A revisão não reprocessa automaticamente o álbum. A contagem de cobertura continua medindo a análise de regiões.
+
+## GitHub
+
+```text
+BabelInk 0.9.82 — Add opt-in page language review and refine Narrative Engine branding
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.81 — Verificação da versão do exportador
 
 [Histórico](CHANGELOG.md) · [Roadmap](ROADMAP.md)
