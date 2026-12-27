@@ -1,10 +1,10 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.88](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+Base de referência: [0.9.89](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
 
-## Validação da 0.9.88
+## Validação da 0.9.89
 
-Medir latência, custo e qualidade em blocos de uma a três páginas. Avaliar a cobertura da seleção local, o encaixe das sugestões e a recuperação de falhas no iPhone. A revisão integral da obra, a memória persistente de personagens e a continuidade entre volumes seguem como frentes de trabalho.
+Conferir no Safari as prioridades, os alertas e a retomada ao navegar nas páginas 40 a 42. Medir latência, custo e qualidade em blocos de uma a três páginas. Avaliar a cobertura da seleção local, o encaixe das sugestões e a recuperação de falhas no iPhone. A revisão integral da obra, a memória persistente de personagens e a continuidade entre volumes seguem como frentes de trabalho.
 
 ## Auditoria técnica do BabelInk Narrative Engine™ · 0.9.87
 
@@ -106,3 +106,29 @@ Diretriz aprovada em 25/12/2026, sem versão de entrega definida. Preços e fran
 - [ ] Separar a integração com provedores da lógica narrativa e medir o custo por página concluída, incluindo auditorias e novas tentativas, sem registrar credenciais.
 
 **Teste de aceitação** — Iniciar sem chave, adiar a escolha e reabrir o tutorial. Traduzir com saldo integrado, esgotá-lo no meio de uma obra e retomar com BYOK. Reabrir o app e conferir a preferência, o contexto, as edições e a ausência de débito duplicado.
+
+
+### BYOK · Qualidade mínima por função
+
+**Diretriz aprovada em 27/12/2026 · implementação futura, sem versão definida.**
+
+Quem já dispõe de acesso à API de um provedor poderá usar a própria chave sem consumir créditos de processamento do BabelInk pela mesma operação. Explicar separadamente a licença do aplicativo, o acesso à API e os custos do provedor. Uma assinatura de chat pode não incluir uso da API.
+
+Aplicar o mesmo padrão editorial mínimo à chave própria, aos créditos avulsos e à assinatura. Preservar o Narrative Engine™, o perfil da obra, a memória narrativa, o glossário e as decisões do leitor em qualquer troca de modalidade.
+
+| Classificação | Uso previsto |
+| --- | --- |
+| Recomendado | Aprovado para todas as funções avaliadas e indicado como padrão. |
+| Compatível | Liberado apenas nas funções aprovadas, como tradução convencional ou revisão editorial. |
+| Experimental | Restrito ao desenvolvimento e aos testes de homologação. |
+| Incompatível | Bloqueado. Explicar o motivo e oferecer alternativas aprovadas. |
+
+**Quando implementar** — Iniciar a homologação quando houver uma amostra representativa de obras, critérios mensuráveis por função e dados de custo e desempenho. Ativar as restrições comerciais após validar a classificação e o fluxo de recuperação.
+
+- [ ] Comparar modelos econômicos e avançados nas mesmas páginas, com o mesmo perfil e contexto. Avaliar fidelidade, naturalidade em PT-BR, voz, época, subtexto e continuidade. Medir erros graves, estabilidade, tempo e custo por página concluída, incluindo novas tentativas.
+- [ ] Definir os limites de aceitação antes de classificar cada modelo. Testar respostas estruturadas, associação correta entre regiões e textos e interpretação visual nas funções que exigem imagens. Registrar provedor, versão do modelo, função e data. Reavaliar quando houver mudanças relevantes.
+- [ ] Recomendar automaticamente a opção homologada mais econômica que atenda à tarefa. Permitir ao usuário avançado escolher entre as opções aprovadas. Manter modelos ainda não avaliados em teste até a homologação.
+- [ ] Verificar acesso, disponibilidade e cota quando o provedor oferecer esses dados. Distinguir indisponibilidade temporária de falha de qualidade. Exibir a estimativa de custo e indicar quando faltarem dados. Pedir confirmação antes de mudar o modelo ou a fonte de pagamento.
+- [ ] Ao bloquear uma operação, preservar o progresso e oferecer retomada com opção compatível. Manter a integração independente do fornecedor para incorporar outras APIs.
+
+**Teste de aceitação** — Usar uma chave própria com modelo aprovado apenas para tradução. Confirmar que o app permite traduzir, impede a revisão avançada antes de enviar dados e explica as alternativas. Simular cota esgotada, retomar com um modelo aprovado e verificar que a obra mantém o contexto, as edições e o glossário, sem débito de créditos integrados pelo uso da chave própria.

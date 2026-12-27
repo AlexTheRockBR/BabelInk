@@ -2,6 +2,14 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.89 · Revisão por prioridade
+
+- Cartões recolhidos com prévia, filtros e navegação entre pendências.
+- Propostas, edições e decisões disponíveis ao trocar de página com o álbum aberto.
+- Alertas de fidelidade e validação do contexto antes da aplicação manual.
+- Projeção de tokens por modelo com tarifas configuráveis e contagem separada do raciocínio informado.
+- Referências curtas às traduções existentes na síntese e justificativas mais breves.
+
 ## 0.9.88 · Revisão em bloco
 
 - Uma a três páginas por par de consultas. Seleção local opcional de regiões com sinais de problema e modelo próprio para revisão.

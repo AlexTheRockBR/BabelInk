@@ -1,8 +1,8 @@
-# BabelInk 0.9.88 — Revisão em bloco
+# BabelInk 0.9.89 — Revisão por prioridade
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.88 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.89 do app e do exportador.
 
 ## Revisar um bloco
 
@@ -12,11 +12,19 @@ Abra uma página traduzida e selecione até três páginas consecutivas a partir
 
 A revisão completa considera regiões com original e tradução. A seletiva filtra localmente alertas de encaixe, confiança de OCR inferior a 75% sem confirmação, números divergentes, original idêntico à tradução, caracteres de substituição e comprimentos atípicos. Pode deixar passar problemas literários ou selecionar nomes próprios. A seleção limita os IDs revisados. Os textos do bloco continuam servindo de contexto junto às quatro páginas anteriores, limitadas a 60 trechos. Páginas preservadas e regiões ignoradas ficam de fora.
 
-Se a síntese falhar, use **Retomar síntese nesta sessão** sem navegar, alterar o bloco ou sair do aplicativo. O rascunho fica em memória. Reiniciar, cancelar, mudar de página ou iniciar nova revisão descarta o rascunho. Alterações de contexto invalidam a retomada. Aplique as propostas desejadas antes de sair. Cada cartão identifica sua página no bloco.
+Se a síntese falhar, use **Retomar síntese nesta sessão** sem navegar, alterar o bloco ou sair do aplicativo. O rascunho fica em memória. Reiniciar, cancelar, mudar de página ou iniciar nova revisão descarta o rascunho. Alterações de contexto invalidam a retomada. Após concluir as duas etapas, é possível navegar entre as páginas e voltar às sugestões sem nova consulta. Cada cartão identifica sua página no bloco.
+
+### Revisão por prioridade
+
+O filtro inicial mostra pendências. Use Anterior e Próxima para percorrer as sugestões visíveis. Abra o cartão para comparar as versões. Em Todas, confira também as decisões tomadas. As propostas do bloco podem ser acessadas a partir de qualquer página participante. Uma nova revisão bem-sucedida substitui blocos sobrepostos por inteiro. A troca de perfil ou uma alteração externa nos textos do bloco ou no contexto pode invalidar as sugestões. Os rascunhos dos cartões ficam na memória do álbum aberto, fora do backup.
+
+O BabelInk prioriza alertas, sentido e continuidade como essenciais. Gramática e OCR são importantes. Naturalidade, voz e registro são recomendações. Concisão e mudanças só de pontuação ou caixa são opcionais. Os alertas prevalecem. As verificações locais comparam algarismos, extensão e algumas expressões de totalidade, tempo e negação. A cobertura varia por idioma. Podem ocorrer falsos positivos e omissões. Confira cada proposta, inclusive as sem alerta.
+
+Para reduzir a saída, a síntese pode indicar a versão atual ou independente por código. O aplicativo recupera o texto integral antes da comparação. As justificativas são solicitadas em até 15 palavras. O efeito sobre a latência depende de medição real.
 
 ### Tempo e consumo
 
-O painel mostra duração total, tempos por etapa, tentativas e tokens informados pelo Gemini. A retomada registra somente seu próprio consumo. A referência inicial extrapola um teste de R$ 0,05 para oito regiões e pode variar muito. Para obter uma estimativa por tokens, preencha as duas tarifas em R$ por milhão antes de iniciar. O cálculo soma entrada e saída, incluindo tokens de raciocínio reportados. Descontos, cache, falhas sem dados de uso e outros ajustes podem alterar a cobrança. Consulte o AI Studio para confirmar. As tarifas são temporárias.
+O painel mostra duração total, tempos por etapa, tentativas e tokens informados pelo Gemini. A retomada registra somente seu próprio consumo. A prévia extrapola por região os tokens do último bloco completo do modelo sem repetição ou retomada nesta sessão. No Gemini 3.8 Flash a amostra inicial é de 10.931 tokens de entrada e 12.029 de saída em 24 regiões. Outros modelos precisam de uma primeira medição. A extensão dos textos e o contexto podem alterar bastante o consumo. Para obter uma estimativa por tokens, preencha as duas tarifas em R$ por milhão antes de iniciar. O cálculo soma entrada e saída, incluindo tokens de raciocínio reportados. Descontos, cache, falhas sem dados de uso e outros ajustes podem alterar a cobrança. Consulte o AI Studio para confirmar. As tarifas são temporárias.
 
 ### Teste sugerido
 
@@ -33,18 +41,18 @@ O Gemini produz um texto final por região na segunda consulta. O BabelInk compa
 - **Reformulação editorial** quando difere das duas. A diferença por si só não garante melhoria.
 - **Conferir síntese** quando falta um trecho de apoio válido no texto final. O campo começa vazio. A verificação não avalia a correção semântica da justificativa.
 
-Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava a escolha na região e invalida o CBZ preparado. **Manter atual** fecha o cartão sem editar a tradução. Trocar de página descarta as sugestões temporárias. Confira o encaixe antes de exportar.
+Selecionar uma opção preenche o campo editável. **Aplicar alteração** grava a escolha na região e invalida o CBZ preparado. **Manter atual** fecha o cartão sem editar a tradução. Ao fechar o álbum ou recarregar o aplicativo, as sugestões temporárias são descartadas. As traduções aplicadas seguem o salvamento habitual. Confira o encaixe antes de exportar.
 
 ## Teste no iPhone
 
 Use o mesmo modelo e perfil da v87 na página 40. Confira o presente narrativo e a intensidade na região 1, mudanças de sinônimos nas regiões 2 e 8, fluência na 4, continuidade entre os balões 5 e 6 e o veículo de época e duplo sentido na 7. As sugestões variam. A avaliação linguística exige leitura do resultado real.
 
-Os destaques comparam a atual com a independente por palavras e pontuação. Reformulações e textos divergentes são destacados em relação à atual. Em blocos muito longos o destaque pode abranger o bloco inteiro. Os destaques ficam na comparação, fora do CBZ. Edite o campo e veja a opção de restaurar a independente reaparecer. Confira se o perfil ativo mostra a amostra uma vez e se os controles de gravação aparecem ao personalizar.
+A versão atual é destacada em relação à síntese. A independente é destacada em relação à atual. Reformulações e textos divergentes são destacados em relação à atual. Em blocos muito longos o destaque pode abranger o bloco inteiro. Os destaques ficam na comparação, fora do CBZ. Edite o campo e veja a opção de restaurar a independente reaparecer. Confira se o perfil ativo mostra a amostra uma vez e se os controles de gravação aparecem ao personalizar.
 
 ## GitHub
 
 ```text
-BabelInk 0.9.88 — Batch editorial reviews, resume synthesis and track usage
+BabelInk 0.9.89 — Prioritize editorial feedback, retain review blocks and forecast token usage
 ```
 
 ## Histórico das versões anteriores
