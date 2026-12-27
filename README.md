@@ -1,8 +1,8 @@
-# BabelInk 0.9.89 — Revisão por prioridade
+# BabelInk 0.9.90 — Revisão por prioridade
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.89 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.90 do app e do exportador.
 
 ## Revisar um bloco
 
@@ -20,7 +20,13 @@ O filtro inicial mostra pendências. Use Anterior e Próxima para percorrer as s
 
 O BabelInk prioriza alertas, sentido e continuidade como essenciais. Gramática e OCR são importantes. Naturalidade, voz e registro são recomendações. Concisão e mudanças só de pontuação ou caixa são opcionais. Os alertas prevalecem. As verificações locais comparam algarismos, extensão e algumas expressões de totalidade, tempo e negação. A cobertura varia por idioma. Podem ocorrer falsos positivos e omissões. Confira cada proposta, inclusive as sem alerta.
 
-Para reduzir a saída, a síntese pode indicar a versão atual ou independente por código. O aplicativo recupera o texto integral antes da comparação. As justificativas são solicitadas em até 15 palavras. O efeito sobre a latência depende de medição real.
+### Síntese, raciocínio e relatório
+
+A síntese volta a receber instruções editoriais detalhadas e solicita o texto final por extenso. Confira registro histórico, relações sociais, quantificadores e expressões idiomáticas. A classificação é uma triagem. As heurísticas são limitadas, especialmente fora do francês. O app verifica alguns resíduos de francês na síntese e sinaliza possíveis confusões de OCR como “5A”. Um aviso técnico isolado entra em Importantes. O original fica intacto. O destaque visual ignora a caixa das letras e preserva acentos. Trechos acima de 1.400 unidades de comparação somadas aparecem sem destaques.
+
+O Gemini 3.8 Flash usa o padrão do provedor ao iniciar. O seletor **Teste · baixo e médio** pede raciocínio baixo na tradução independente e médio na síntese. A seleção vale nesta sessão. Outros modelos seguem o comportamento padrão. Os dois modos mantêm amostras de consumo separadas. Não há garantia de economia. Confira a [documentação do Gemini](https://ai.google.dev/gemini-api/docs/thinking).
+
+Após a revisão, toque em **Exportar revisão em TXT**. O arquivo contém todos os trechos revisados do bloco, inclusive preservados e ocultos pelo filtro, versões, alertas, justificativas, decisões, duração e tokens informados por etapa. A exportação local dispensa nova consulta. O TXT inclui o conteúdo da obra. Confira antes de compartilhar. Em caso de retomada, o medidor e o TXT indicam somente o consumo da retomada. Guarde as métricas anteriores à parte.
 
 ### Tempo e consumo
 
@@ -52,7 +58,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.89 — Prioritize editorial feedback, retain review blocks and forecast token usage
+BabelInk 0.9.90 — Refine editorial checks, add per-stage reasoning controls and export review reports
 ```
 
 ## Histórico das versões anteriores

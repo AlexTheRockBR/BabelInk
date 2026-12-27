@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);let pages=[],index=0,url=null,job=0;const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});const isImage=n=>/\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(n)&&!n.split('/').some(p=>p.startsWith('.')||p==='__MACOSX');
-$('engine81').textContent='Exportador 0.9.89 carregado';
+$('engine81').textContent='Exportador 0.9.90 carregado';
 setupReview82();queueMicrotask(setup84);
 function clear(){resetTransfer77();reset74();$('compareResult70').textContent='';$('previewStatus68').hidden=true;$('reviewCenter').hidden=true;clearExport();$('exportStatus').textContent='';$('exportProgress').value=0;preferTranslated=false;saveBatch();bookKey=null;restore84(null);$('profile84').open=false;restoreBlocked=false;historyRuns=[];activeRun=null;renderHistory();batchStates.clear();resetOCR(true);job++;if(url)URL.revokeObjectURL(url);url=null;pages=[];$('page').removeAttribute('src');$('reader').hidden=true;$('batch').hidden=true;$('importPanel').hidden=false;$('intro').hidden=false;$('ocr').hidden=true;$('file').value='';}
 async function show(i,signal){if(!restoringBook&&!autoRunning&&(ocrCache.size||selections.size||batchStates.size))saveBatch();if(!pages.length)return;resetOCR(false);index=Math.max(0,Math.min(i,pages.length-1));const token=++job;const entry=pages[index];$('analyze').disabled=true;$('count').textContent=`${index+1} / ${pages.length}`;$('seek').value=index+1;if($('languageTitle'))$('languageTitle').textContent='Revisão linguística · página '+(index+1);$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;try{const blob=await entry.get();if(token!==job||signal?.aborted)return;if(autoRunning)autoPageBlob=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('page').src=url;await $('page').decode();if(token!==job||signal?.aborted)return;$('ocr').hidden=false;$('intro').hidden=true;$('analyze').disabled=false;if(!autoRunning)renderOCR();if(preferTranslated&&!batchRunning&&!exportRunning&&!$('translatedView').disabled){try{previewTranslation()}catch{hideTranslated()}}$('status').textContent='Quadrinho aberto · '+pages.length+' páginas';}catch(e){if(token===job)$('status').textContent='Falha ao ler página: '+e.message;}}
@@ -8,7 +8,7 @@ if(pages.length&&bookKey&&$('profile84').refresh84){
  $('profile84').refresh84();
  if(analyze){$('profile84').open=true;if(!editorial84&&!restoreBlocked)$('analyze84').onclick();}
 }}catch(e){if(token===job)$('status').textContent='Não foi possível abrir: '+e.message+'\nPara CBR, tente converter para CBZ caso o leitor RAR experimental falhe.';}};
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.89',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.90',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 
 
 const ocrCache=new Map(), selections=new Map();let selected=-1,maskMode=false,ocrRun=0,activeWorker=null,marking=false,start=null,preview=null;
@@ -556,7 +556,7 @@ function environment77(){
  return globalThis.navigator?.standalone===true||globalThis.matchMedia?.('(display-mode: standalone)')?.matches?'App instalado':'Navegador';
 }
 function origin77(kind){
- return {environment:environment77(),version:'0.9.89',exportedAt:new Date().toISOString(),kind};
+ return {environment:environment77(),version:'0.9.90',exportedAt:new Date().toISOString(),kind};
 }
 function source77(b){
  const o=b.origin;
@@ -628,7 +628,7 @@ function cbzMetadata(filename,count){
   '  <PageCount>'+count+'</PageCount>\n  <LanguageISO>pt-BR</LanguageISO>\n</ComicInfo>\n';
  return {name:safe+' (PTBR).cbz',xml};
 }
-$('exportGo').onclick=async()=>{if(exportRunning||batchRunning||!pages.length)return;const pending=pages.filter((_,i)=>!resolvedStatus(pageStatus(i))).length;if(pending&&!confirm(`${pending} páginas têm pendências ou não foram verificadas. Exportar mesmo assim, preservando regiões não substituídas?`))return;clearExport();exportRunning=true;requestWake();exportCancelled=false;const controls=['close','prev','next','seek','batchGo','reviewGo','coverageGo','translationProfile','exportGo','originalView','translatedView','letterFont','letterScale','letterUpper'];const old=controls.map(id=>$(id).disabled);controls.forEach(id=>$(id).disabled=true);$('ocr').inert=true;$('pageStatuses').inert=true;$('stage').inert=true;$('exportCancel').hidden=false;$('exportProgress').max=pages.length;$('exportProgress').value=0;let partial=0,changed=0;try{const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=new JSZip();for(let i=0;i<pages.length;i++){if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent=`Preparando página ${i+1}/${pages.length}…`;const entry=pages[i],blob=await entry.get(),data=ocrCache.get(i);let out=blob,ext=entry.name.split('.').pop().toLowerCase();if(!data?.preservePage&&activeLines(data).some(l=>l.translation?.trim())){const img=new Image(),u=URL.createObjectURL(blob),c=document.createElement('canvas');try{img.src=u;await img.decode();const result=renderTranslation(img,structuredClone(data),c,true);if(result?.done){out=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Falha ao gerar PNG')),'image/png'));ext='png';changed++;}if(!result||result.done!==activeLines(data).length||activeLines(data).some(l=>l.confidence<75&&l.qualityReview!=='confirmed'))partial++;}catch(e){throw Error(`Página ${i+1}: ${e.message}`);}finally{URL.revokeObjectURL(u);c.width=c.height=1;}}else if(!resolvedStatus(pageStatus(i)))partial++;zip.file(String(i+1).padStart(Math.max(4,String(pages.length).length),'0')+'.'+ext,out);$('exportProgress').value=i+1;await new Promise(r=>setTimeout(r,0));}if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent='Montando CBZ…';const meta=cbzMetadata($('name').textContent,pages.length);zip.file('ComicInfo.xml',meta.xml);const blob=await zip.generateAsync({type:'blob',compression:'STORE',mimeType:'application/vnd.comicbook+zip'});if(exportCancelled)throw Error('Exportação cancelada');const name=meta.name;exportFile=new File([blob],name,{type:'application/vnd.comicbook+zip'});exportURL=URL.createObjectURL(exportFile);$('exportSave').href=exportURL;$('exportSave').download=name;$('exportSave').hidden=false;$('exportShare').hidden=!(navigator.canShare?.({files:[exportFile]}));$('exportStatus').textContent=`Exportador 0.9.89 · ${name} · ${pages.length} páginas, ${changed} com substituições, ${partial} sem tradução ou com revisão. Original intacto.`;}catch(e){$('exportStatus').textContent=e.message;}finally{exportRunning=false;releaseWake();controls.forEach((id,i)=>$(id).disabled=old[i]);$('ocr').inert=false;$('pageStatuses').inert=false;$('stage').inert=false;$('exportCancel').hidden=true;}};
+$('exportGo').onclick=async()=>{if(exportRunning||batchRunning||!pages.length)return;const pending=pages.filter((_,i)=>!resolvedStatus(pageStatus(i))).length;if(pending&&!confirm(`${pending} páginas têm pendências ou não foram verificadas. Exportar mesmo assim, preservando regiões não substituídas?`))return;clearExport();exportRunning=true;requestWake();exportCancelled=false;const controls=['close','prev','next','seek','batchGo','reviewGo','coverageGo','translationProfile','exportGo','originalView','translatedView','letterFont','letterScale','letterUpper'];const old=controls.map(id=>$(id).disabled);controls.forEach(id=>$(id).disabled=true);$('ocr').inert=true;$('pageStatuses').inert=true;$('stage').inert=true;$('exportCancel').hidden=false;$('exportProgress').max=pages.length;$('exportProgress').value=0;let partial=0,changed=0;try{const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=new JSZip();for(let i=0;i<pages.length;i++){if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent=`Preparando página ${i+1}/${pages.length}…`;const entry=pages[i],blob=await entry.get(),data=ocrCache.get(i);let out=blob,ext=entry.name.split('.').pop().toLowerCase();if(!data?.preservePage&&activeLines(data).some(l=>l.translation?.trim())){const img=new Image(),u=URL.createObjectURL(blob),c=document.createElement('canvas');try{img.src=u;await img.decode();const result=renderTranslation(img,structuredClone(data),c,true);if(result?.done){out=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Falha ao gerar PNG')),'image/png'));ext='png';changed++;}if(!result||result.done!==activeLines(data).length||activeLines(data).some(l=>l.confidence<75&&l.qualityReview!=='confirmed'))partial++;}catch(e){throw Error(`Página ${i+1}: ${e.message}`);}finally{URL.revokeObjectURL(u);c.width=c.height=1;}}else if(!resolvedStatus(pageStatus(i)))partial++;zip.file(String(i+1).padStart(Math.max(4,String(pages.length).length),'0')+'.'+ext,out);$('exportProgress').value=i+1;await new Promise(r=>setTimeout(r,0));}if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent='Montando CBZ…';const meta=cbzMetadata($('name').textContent,pages.length);zip.file('ComicInfo.xml',meta.xml);const blob=await zip.generateAsync({type:'blob',compression:'STORE',mimeType:'application/vnd.comicbook+zip'});if(exportCancelled)throw Error('Exportação cancelada');const name=meta.name;exportFile=new File([blob],name,{type:'application/vnd.comicbook+zip'});exportURL=URL.createObjectURL(exportFile);$('exportSave').href=exportURL;$('exportSave').download=name;$('exportSave').hidden=false;$('exportShare').hidden=!(navigator.canShare?.({files:[exportFile]}));$('exportStatus').textContent=`Exportador 0.9.90 · ${name} · ${pages.length} páginas, ${changed} com substituições, ${partial} sem tradução ou com revisão. Original intacto.`;}catch(e){$('exportStatus').textContent=e.message;}finally{exportRunning=false;releaseWake();controls.forEach((id,i)=>$(id).disabled=old[i]);$('ocr').inert=false;$('pageStatuses').inert=false;$('stage').inert=false;$('exportCancel').hidden=true;}};
 $('exportShare').onclick=async()=>{if(!exportFile)return;try{await navigator.share({files:[exportFile],title:exportFile.name});}catch(e){if(e.name!=='AbortError')$('exportStatus').textContent='Compartilhamento indisponível. Use Baixar CBZ.';}};
 
 function region84(line){
@@ -1103,13 +1103,13 @@ let workerPhase='';let autoPageBlob=null;let autoReport=[];let autoRunning=false
 const autoYield=()=>new Promise(r=>setTimeout(r,0));
 async function autoStep(label,ms,fn){workerPhase='';const controller=new AbortController();autoController=controller;let timer,abort;try{return await Promise.race([new Promise((_,reject)=>{abort=()=>reject(Error(batchStop?'Pausa solicitada':label+(workerPhase?' · '+workerPhase:'')+' · tempo limite'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>controller.abort(),ms);}),Promise.resolve().then(()=>fn(controller.signal))]);}finally{clearTimeout(timer);controller.signal.removeEventListener('abort',abort);if(autoController===controller)autoController=null;}}
 
-async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.89');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
+async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.90');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
  if(e.data.phase){workerPhase=e.data.phase;if(!batchStop)auditNotice('Página '+(pageIndex+1)+' · '+workerPhase);return;}
  e.data.error?finish(Error(e.data.error)):finish(null,e.data);
 };try{worker.postMessage({blob,data:d,operation,proposalIndex:d.coverage?.proposals?.indexOf(p)??-1,settings:Object.fromEntries(['letterFont','letterScale','letterUpper'].map(id=>[id,{value:$(id).value,checked:$(id).checked}]))});}catch(e){finish(e);}});}
 function mergeIsolated(d,result){const next=result.data;const remaining=next.coverage.proposals.map(q=>{const old=d.coverage.proposals.find(p=>p.kind===q.kind&&p.id===q.id&&p.targetKey===q.targetKey&&JSON.stringify(p.box)===JSON.stringify(q.box)&&p.original===q.original);if(old){Object.assign(old,q);return old;}return q;});d.lines=next.lines;d.coverage={...next.coverage,proposals:remaining};d.renderChecked=next.renderChecked;return result.resolved;}
 $('autoStop').onclick=()=>{if(autoRunning){batchStop='pause';$('autoStop').disabled=true;$('autoStop').textContent='Interrompendo…';auditNotice('Interrompendo revisão…');autoController?.abort();}};
-$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.89-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.90-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
 function reviewUnavailable(){
  const cause=restoringBook?'carregamento do quadrinho':confirmingRecovery?'confirmação do progresso':
   exportRunning?'exportação':activeWorker?'reconhecimento de texto':translationController?'tradução ou auditoria':batchRunning?'processamento em lote':'';
@@ -1138,7 +1138,7 @@ $('noiseScan').onclick=()=>{
    rows.push('Página '+(i+1)+' | Região '+p.id+' | '+kind+' · '+reason+' | '+group.length+' proposta(s) | '+fragments.join(' / ').replace(/\s+/g,' '));
   }
  const summary=nPages+' páginas · '+total+' propostas em '+rows.length+' grupos';
- autoReport=['BabelInk 0.9.89 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
+ autoReport=['BabelInk 0.9.90 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
  $('autoReport').textContent=autoReport.join('\n');$('autoReportPanel').hidden=false;$('autoReportPanel').open=true;$('autoDownload').hidden=false;
  auditNotice(summary+'. Nenhuma alteração aplicada.');
  $('autoReportPanel').scrollIntoView({block:'start'});
@@ -1158,7 +1158,7 @@ $('testSplit').onclick=async()=>{
  batchRunning=autoRunning=true;batchStop='';batchLock(true);
  button.disabled=true;$('autoReview').disabled=true;stop.hidden=false;stop.disabled=false;
  stop.textContent='Interromper teste';$('autoReportPanel').hidden=true;
- autoReport=['BabelInk 0.9.89 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
+ autoReport=['BabelInk 0.9.90 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
   'Recuperação '+(restoreBlocked?'bloqueada':'liberada')+' · '+recoveryMessage,$('checkpointList').textContent];
  let count=0;
  try{
@@ -1184,7 +1184,7 @@ $('testSplit').onclick=async()=>{
   auditNotice((batchStop?'Teste interrompido. ':'Teste concluído. ')+count+' propostas aprovadas na simulação. Nenhuma alteração aplicada.');
  }
 };
-$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.89 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
+$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.90 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
  for(const p of initial)delete p.diagnostic;
  for(const p of initial){await autoYield();if(batchStop)break;auditNotice(`Página ${i+1} · ${p.kind} ${p.id} · ${done}/${targets.length}`);if(!d.coverage.proposals.includes(p))continue;
  if(p.kind==='nontext'&&p.targetKey){
@@ -1916,7 +1916,7 @@ async function saveWholeBalloons(rows,missing=[]){
 function splitReport(rows,saved,only,missing=[]){
  const selected=rows.filter(r=>r.chosen),n=selected.reduce((v,r)=>v+r.group.length,0);
  const all=rows.reduce((v,r)=>v+r.group.length,0);
- autoReport=['BabelInk 0.9.89 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
+ autoReport=['BabelInk 0.9.90 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
   'Análise local · '+(saved?'decisões salvas':'sem gravação'),
   new Set(rows.map(r=>r.i)).size+' páginas com separações · '+rows.length+(rows.length===1?' grupo · ':' grupos · ')+all+' propostas',
   (saved?'Grupos revisados':'Sugestões iniciais')+' · '+selected.length+' grupos · '+n+' propostas',
@@ -2711,10 +2711,11 @@ function compare86(left,right){
  const split=t=>t.match(/[\p{L}\p{M}\p{N}]+|\s+|[^\s]/gu)||[];
  const a=split(left),b=split(right),m=a.length,n=b.length;
  // Bound comparison work on unusually large OCR blocks.
- if(m+n>1400)return [[[left,left!==right]],[[right,left!==right]]];
+ if(m+n>1400)return [[[left,false]],[[right,false]]];
+ const fold=t=>t.normalize('NFC').toLowerCase(),left90=a.map(fold),right90=b.map(fold);
  const table=Array.from({length:m+1},()=>new Uint16Array(n+1));
  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
-  table[i][j]=a[i]===b[j]?1+table[i+1][j+1]:Math.max(table[i+1][j],table[i][j+1]);
+  table[i][j]=left90[i]===right90[j]?1+table[i+1][j+1]:Math.max(table[i+1][j],table[i][j+1]);
  const sides=[[],[]];
  function push(side,t,changed){
   const last=side[side.length-1];
@@ -2722,7 +2723,7 @@ function compare86(left,right){
   else side.push([t,changed]);
  }
  for(let i=0,j=0;i<m||j<n;){
-  if(i<m&&j<n&&a[i]===b[j]){
+  if(i<m&&j<n&&left90[i]===right90[j]){
    push(sides[0],a[i++],false);push(sides[1],b[j++],false);
   }else if(j===n||(i<m&&table[i+1][j]>=table[i][j+1]))push(sides[0],a[i++],true);
   else push(sides[1],b[j++],true);
@@ -2762,25 +2763,57 @@ function cost89(input,output){
  const cost=(input*rate('priceIn88')+output*rate('priceOut88'))/1e6;
  return Number.isFinite(cost)?money88(cost):'informe as duas tarifas em reais';
 }
-function guard89(row,text){
- const warnings=[];
- const digits=t=>(t.match(/\d+/g)||[]).sort().join('|');
- if(digits(text)!==digits(row.original))warnings.push('Confira os números do original.');
+function inspect90(row,text){
  const words=t=>' '+t.normalize('NFC').toLowerCase().replace(/[^\p{L}]+/gu,' ')+' ';
- const a=words(row.original),b=words(row.translation),c=words(text);
- for(const [src,pt,msg] of [
-  [/ (tous|toutes|all|todos|todas|tutti|tutte) /,/ (todos|todas|todo|toda|cada|inteiro|inteira) /,'Confira se a ideia de totalidade foi preservada.'],
-  [/ (pas|jamais|aucun|never|not|no|nunca|non|without|sans) /,/ (não|nunca|jamais|nem|sem|nenhum|nenhuma|ninguém|nada|tampouco) /,'Confira a negação.'],
-  [/ (sitôt|aussitôt|immediately|subito|enseguida) /,/ (logo|assim que|imediatamente|mal|tão logo|assim|ao) /,'Confira a sequência temporal.']
- ]){
-  if(src.test(a)&&!pt.test(c))warnings.push(msg);
+ const issues=[],notes=[];
+ const digits=t=>(t.match(/\d+/g)||[]).sort().join('|');
+ const source=row.original.replace(/\b5A(?=\s+VIRGINIT[EÉ]\b)/giu,'SA').replace(/\b5A(?=\s+[A-ZÀ-ÖØ-Þ]{3,}\b)/gu,'SA');
+ if(source!==row.original)notes.push('OCR incerto · “5A” pode ser “SA”. Confira a imagem.');
+ if(digits(text)!==digits(source))issues.push('Confira os números do original.');
+ const a=words(source),b=words(row.translation),c=words(text);
+ const total=/ (tous|toutes|all|todos|todas|tutti|tutte) /;
+ if(total.test(a)&&! / (todos|todas|todo|toda|cada|inteiro|inteira) /.test(c))issues.push('Confira se a ideia de totalidade foi preservada.');
+ if(/ (sitôt|aussitôt|immediately|subito|enseguida) /.test(a)&&! / (logo|assim que|imediatamente|mal|tão logo|assim|ao) /.test(c))issues.push('Confira a sequência temporal.');
+ // O substantivo pas e as restrições não devem mascarar outras negações.
+ const negative=a.replace(/ (?:à|aux) (?:petits |grands |longs )?pas (?=lents |rapides |pressés |mesurés |feutrés |de )/gu,' ').replace(/ (un|le|chaque|premier|deux|ses|les|mes|quelques) pas /gu,' ');
+ const simple=/ sans importance /.test(a)&&/ (banal|banais|insignificante|insignificantes|irrelevante|irrelevantes|trivial|triviais) /.test(c);
+ const polarity=s=>/ (não|jamais|nunca) /.test(s);
+ const restrictClause=a.match(/ (?:ne|n) (?:\p{L}+ ){1,8}?que /u)?.[0];
+ const restriction=!!restrictClause&&! / (pas|jamais|plus|aucun) /.test(restrictClause);
+ const restrictPT=s=>/ (apenas|só|somente|unicamente) /.test(s)||/ não (?:\p{L}+ ){0,6}senão /u.test(s);
+ const equivalent=restriction&&restrictPT(b)&&restrictPT(c);
+ if(/ (pas|jamais|aucun|never|not|no|nunca|non|without|sans) /.test(simple?negative.replace(' sans importance ',' '):negative)&&! / (não|nunca|jamais|nem|sem|nenhum|nenhuma|ninguém|nada|tampouco) /.test(c))issues.push('Confira a negação.');
+ else if(polarity(b)!==polarity(c)&&!equivalent)issues.push('Confira a mudança de negação.');
+ if(restriction&&restrictPT(b)&&!restrictPT(c))issues.push('Confira a restrição de sentido.');
+ if(text.length<row.translation.length*.52&&row.translation.length>30)issues.push('Texto muito mais curto. Confira possíveis omissões.');
+ const foreign=c.match(/ (gaucherie|maladroitement|pourtant|volontiers|désormais|néanmoins|quelqu un|auparavant|aujourd hui|malheureusement|cependant|lorsque|puisque|toujours|beaucoup|vraiment|aussitôt|maintenant|également|seulement) /u);
+ if(foreign&&a.includes(foreign[0]))notes.push('Possível termo francês sem tradução · '+foreign[1]+'.');
+ return {issues,notes};
+}
+function guard89(row,text){
+ const {issues,notes}=inspect90(row,text);
+ return [...issues,...notes].join(' ');
+}
+function reasoning90(model,mode,phase){
+ if(model.replace(/^models\//,'')!=='gemini-3.8-flash'||mode!=='balanced')return {};
+ return {thinkingConfig:{thinkingLevel:phase===1?'LOW':'MEDIUM'}};
+}
+function report90(rec){
+ const lines=['BabelInk 0.9.90 · Revisão editorial',rec.date,rec.range,rec.meter,
+  'Regiões revisadas · '+rec.results.length+' de '+rec.eligible,'Saída total inclui raciocínio. Estimativas sujeitas à cobrança do provedor.'];
+ for(const r of rec.results){
+  const ref=rec.refs.get(r.id);
+  lines.push('', 'Pág. '+(ref.p+1)+' · Região '+(ref.local+1)+' · '+['Essencial','Importante','Recomendada','Opcional','Preservada'][r.rank],
+   r.type+' · '+r.choice.criterion+' · '+labels87[r.choice.action],
+   'Situação · '+(r.done||(r.rank===4?'Preservada':'Pendente')),
+   'Original reconhecido · '+r.original,'Atual no início · '+r.translation,'Independente · '+r.independent,
+   'Síntese · '+r.choice.text,'Justificativa · '+r.choice.reason,'Evidência · '+(r.choice.evidence||'—'),
+   'Alertas · '+(r.warning||'—'),(r.done?'Decisão · ':'Campo editável · ')+(r.final??r.edit??''));
  }
- if(/ (não|jamais|nunca) /.test(b)!==/ (não|jamais|nunca) /.test(c)&&!warnings.includes('Confira a negação.'))warnings.push('Confira a mudança de negação.');
- if(text.length<row.translation.length*.52&&row.translation.length>30)warnings.push('Texto muito mais curto. Confira possíveis omissões.');
- return warnings.join(' ');
+ return lines.join('\n');
 }
 function rank89(r){
- if(r.warning)return 0;
+ if(r.warning)return r.technical?1:0;
  if(r.kind==='manter')return 4;
  const strip=t=>t.toLowerCase().replace(/[\s\p{P}]/gu,'');
  if(strip(r.translation)===strip(r.choice.text))return 3;
@@ -2790,7 +2823,7 @@ function rank89(r){
 function money88(n){return 'R$ '+n.toFixed(4).replace('.',',');}
 function report88(stats){
  const elapsed=((Date.now()-stats.start)/1000).toFixed(1);
- const parts=[stats.model.replace(/^models\//,''),elapsed+' s',stats.attempts+' tentativa(s)',...stats.steps];
+ const parts=[stats.model.replace(/^models\//,''),stats.strategy,elapsed+' s',stats.attempts+' tentativa(s)',...stats.steps];
  if(stats.responses){
   parts.push(stats.input+' tokens de entrada',stats.output+' de saída ('+stats.thoughts+' de raciocínio informados)','Estimativa · '+cost89(stats.input,stats.output));
  }
@@ -2812,8 +2845,10 @@ function setupReview82(){
  let shown=null;
  const names=['Essenciais','Importantes','Recomendadas','Opcionais','Preservadas'];
  const modelId=()=>($('reviewModel88').value||$('model').value).replace(/^models\//,'');
+ const mode90=()=>modelId()==='gemini-3.8-flash'&&$('reason90').value==='balanced'?'balanced':'default';
+ const sampleKey=()=>modelId()+'|'+mode90();
  function forecast(plan){
-  const m=modelId(),sample=samples.get(m)||(m==='gemini-3.8-flash'?{input:10931,output:12029,count:24}:null);
+  const m=modelId(),sample=samples.get(sampleKey())||(m==='gemini-3.8-flash'?{input:10931,output:12029,count:24}:null);
   if(!plan.targets.length)return '';
   if(!sample)return 'Sem amostra deste modelo. A primeira revisão completa com contagem de tokens servirá de referência. ';
   const ratio=plan.targets.length/sample.count,a=Math.ceil(sample.input*ratio),b=Math.ceil(sample.output*ratio);
@@ -2840,6 +2875,14 @@ function setupReview82(){
   const info=node(bar,'strong',''),label=node(bar,'label','Exibir'),filter=node(bar,'select','');
   label.htmlFor=filter.id='filter89';
   const nav=node(bar,'div',''),prev=node(nav,'button','‹ Anterior'),next=node(nav,'button','Próxima ›');
+  const download=node(bar,'button','Exportar revisão em TXT');
+  download.onclick=()=>{
+   if(!valid()){status.textContent='O bloco mudou. Confira a revisão antes de exportar.';return;}
+   const file=new Blob(['\uFEFF',report90(rec)],{type:'text/plain;charset=utf-8'});
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(file);a.download='BabelInk-revisao-0.9.90-'+rec.date.replace(/[:.]/g,'-')+'.txt';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  };
   const cards=[];
   let cursor=-1;
   function refresh(){
@@ -2935,6 +2978,7 @@ function setupReview82(){
  go.clear89=()=>{blocks.clear();shown=null;};
  const resume=$('resume88'),spanValue=()=>[2,3].includes(+$('span88').value)?+$('span88').value:1;
  function preview(){
+  $('reasonBox90').hidden=modelId()!=='gemini-3.8-flash';
   const selective=$('scope88').value==='risk',plan=reviewPlan88(index,spanValue(),selective);
   const count=plan.targets.length;
   $('plan88').textContent=(selective?'Indícios locais de OCR, encaixe, números, texto repetido ou tamanho atípico. A seleção pode deixar erros de fora. ':'')+
@@ -2950,7 +2994,7 @@ function setupReview82(){
  };
  $('stop88').onclick=()=>{if(go.disabled&&translationController){cancelTranslation();status.textContent='Revisão cancelada. Nenhuma sugestão aplicada.';}};
  if($('model').addEventListener)$('model').addEventListener('change',()=>{if(!$('reviewModel88').value)$('reviewModel88').onchange();});
- for(const id of ['span88','scope88'])$(id).onchange=()=>{reset();preview();};
+ for(const id of ['span88','scope88','reason90'])$(id).onchange=()=>{reset();preview();};
  $('reviewModel88').onchange=()=>{reset();[$('priceIn88').value,$('priceOut88').value]=prices.get(modelId())||['',''];preview();};
  if(go.closest)go.closest('details').addEventListener('toggle',go.preview88);
  go.onclick=()=>run(false);resume.onclick=()=>run(true);
@@ -2969,7 +3013,8 @@ function setupReview82(){
   const capture=()=>JSON.stringify([Array.from({length:span},(_,j)=>pageText82(ocrCache.get(i+j))),narrativeContext(i)]);
   let snapshot=capture();
   const fresh=()=>same()&&profile===profileInstruction()&&snapshot===capture();
-  const signature=JSON.stringify([i,profile,model,span,targets,snapshot]);
+  const mode=mode90(),strategy=mode==='balanced'?'Baixo na tradução e médio na síntese':'Padrão do modelo';
+  const signature=JSON.stringify([i,profile,model,mode,span,targets,snapshot]);
   if(reuse&&(!draft||draft.signature!==signature||draft.doc!==docs[0][1])){reset();status.textContent='A página, o contexto ou o modelo mudou. Inicie uma nova revisão.';return;}
   if(!reuse){
    const affected=new Set(docs.map(([p])=>blocks.get(p)).filter(Boolean));
@@ -2977,8 +3022,8 @@ function setupReview82(){
    reset();
   }
   shown=null;
-  const stats={model,start:Date.now(),steps:[],attempts:0,responses:0,input:0,output:0,thoughts:0,resume:reuse};
-  const controls=['apiKey','span88','scope88','reviewModel88','model','loadModels','priceIn88','priceOut88'];
+  const stats={model,strategy,start:Date.now(),steps:[],attempts:0,responses:0,input:0,output:0,thoughts:0,resume:reuse};
+  const controls=['reason90','apiKey','span88','scope88','reviewModel88','model','loadModels','priceIn88','priceOut88'];
   const unlock=controls.map(id=>{const el=$(id),old=el.disabled;el.disabled=true;return ()=>el.disabled=old;});
   $('stop88').hidden=false;
   const ticker=typeof setInterval==='function'?setInterval(()=>{if(same())report88(stats);},1000):null;
@@ -2992,14 +3037,15 @@ function setupReview82(){
     const schema={type:'OBJECT',properties:{items:{type:'ARRAY',items:{type:'OBJECT',properties,required:Object.keys(properties)}}},required:['items']};
     const text=base+prompt+' Dados — '+JSON.stringify(data);
     const begin=Date.now();
-    let r;
+    let r,usage=' · tokens indisponíveis';
     try{
-     r=await retryGemini(model+':generateContent',key,{method:'POST',signal:ctrl.signal,body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseMimeType:'application/json',responseSchema:schema}})},stats);
+     r=await retryGemini(model+':generateContent',key,{method:'POST',signal:ctrl.signal,body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{...reasoning90(model,mode,phase),responseMimeType:'application/json',responseSchema:schema}})},stats);
      const u=r?.usageMetadata;
      if(Number.isFinite(u?.promptTokenCount)&&Number.isFinite(u?.candidatesTokenCount)){
+      usage=' · entrada '+u.promptTokenCount+' · resposta '+u.candidatesTokenCount+' · raciocínio '+(u.thoughtsTokenCount??'não informado');
       stats.thoughts+=u.thoughtsTokenCount||0;stats.input+=u.promptTokenCount;stats.output+=u.candidatesTokenCount+(u.thoughtsTokenCount||0);stats.responses++;
      }
-    }finally{stats.steps.push('Etapa '+phase+' em '+((Date.now()-begin)/1000).toFixed(1)+' s');if(same())report88(stats);}
+    }finally{stats.steps.push('Etapa '+phase+' em '+((Date.now()-begin)/1000).toFixed(1)+' s'+usage);if(same())report88(stats);}
     if(!same())return;
     if(!fresh()){status.textContent='A página mudou. Revise novamente.';return;}
     if(r.candidates?.[0]?.finishReason&&r.candidates[0].finishReason!=='STOP')throw Error();
@@ -3011,9 +3057,8 @@ function setupReview82(){
      if(!targets.includes(x?.id)||byId.has(x.id)||typeof x.text!=='string'||!x.text.trim())throw Error();
      if(phase===2&&(!criteria.includes(x.criterion)||typeof x.evidence!=='string'||typeof x.reason!=='string'||!x.reason.trim()))throw Error();
      const source=rows.find(row=>row.id===x.id);
-     if(phase===2&&x.text==='@A')x.text=source.translation;
-     else if(phase===2&&x.text==='@I')x.text=independent.get(x.id).text;
-     else x.text=clean84(x.text,source);
+     if(phase===2&&/^@(A|I)$/.test(x.text.trim()))throw Error();
+     x.text=clean84(x.text,source);
      if(!x.text)throw Error();
      byId.set(x.id,x);
     }
@@ -3027,19 +3072,24 @@ function setupReview82(){
    phase=2;
    status.textContent='2/2 · Síntese editorial · '+range+'…';
    const current=rows.map(x=>({...x,independent:independent.get(x.id)?.text.trim()}));
-   const prompt=`Confronte original, translation e independent em ordem narrativa. Em text use @A para reproduzir translation, @I para independent ou escreva a reformulação completa. Em empate ou mera preferência, use @A. Não transfira conteúdo entre IDs. Confira quantificadores, negações, relações, nomes, números e sequência temporal. Evite omissões, acréscimos, arcaísmos forçados e suposições sobre lugares ou gênero. Em criterion use um de ${criteria.join(', ')}. Em evidence copie de 1 a 5 palavras exatas do texto final escolhido, nunca o código. Em reason explique o efeito concreto em até 15 palavras. Se o OCR ou contexto impedir decisão segura, use @A e evidence vazio.`;
+   const prompt=`Faça uma síntese editorial em PT-BR. Para cada ID de targets, escreva em text a melhor tradução completa daquele trecho, confrontando o original com translation (atual) e independent (rascunho). Devolva o texto completo sem códigos.
+   Leia as páginas em ordem. Não transfira texto entre IDs. Evite explicitar o que o original apenas sugere. Não especifique locais ou pessoas por conjectura. Leia a cena inteira. Interprete balões sucessivos em conjunto para resolver pronomes, mas mantenha o conteúdo no ID de origem. Não atribua a voz do narrador a uma fala apenas pelo perfil. Se faltar evidência, evite atribuir identidade ou gênero.
+   Examine a frase inteira. Se cada versão resolver apenas parte do problema, combine seus acertos e reconstrua o período. Se ambas falharem, volte ao original. Revise termos estrangeiros residuais, quantificadores, relações sociais e objetos de época, sem presumir fatos. Preserve mudanças de tempo, negações, aspecto, intensidade, humor e duplo sentido. Não converta um estado passageiro em afirmação absoluta. Prefira a designação precisa para a época sem imitar sintaxe estrangeira nem rebuscar o vocabulário.
+   Se uma versão já for a melhor solução, copie-a literalmente. Em empate, simples troca de sinônimos ou dúvida sem melhoria segura, copie translation. Não force mudanças. Em criterion use um de ${criteria.join(', ')}. Em evidence copie um trecho distintivo exato de text sem aspas externas. Em reason explique em português o efeito concreto desse trecho no sentido ou na leitura. Limite a justificativa a uma frase curta. Verifique se a justificativa sustenta o texto final.`;
    const decisions=await stage(prompt,{previous,current,targets},{criterion:{type:'STRING',enum:criteria},evidence:{type:'STRING'},reason:{type:'STRING'}});
    if(!decisions||!fresh())return;
    draft=null;
    const results=current.filter(r=>r.independent).map(r=>synthesis87(r,decisions.get(r.id)));
    for(const r of results){
-    const issue=guard89(r,r.choice.text);
+    const {issues,notes}=inspect90(r,r.choice.text);
+    r.technical=!r.warning&&!issues.length&&notes.length>0;
+    const issue=[...issues,...notes].join(' ');
     if(issue){r.warning=[r.warning,issue].filter(Boolean).join(' ');r.kind='conferir';r.proposal='';}
     r.rank=rank89(r);
    }
-   if(!reuse&&stats.responses===2&&stats.attempts===2)samples.set(modelId(),{input:stats.input,output:stats.output,count:targets.length});
+   if(!reuse&&stats.responses===2&&stats.attempts===2)samples.set(sampleKey(),{input:stats.input,output:stats.output,count:targets.length});
    report88(stats);
-   const rec={capture,snapshot,range,eligible,results,model:stats.model.replace(/^models\//,''),meter:$('meter88').textContent,
+   const rec={date:new Date().toISOString(),strategy,capture,snapshot,range,eligible,results,model:stats.model.replace(/^models\//,''),meter:$('meter88').textContent,
     filter:results.some(r=>r.rank!==4)?0:6,refs:new Map([...refs].map(([id,{p,local}])=>[id,{p,local}])),
     valid:()=>profile===profileInstruction()&&rec.snapshot===capture()};
    for(const [p] of docs){

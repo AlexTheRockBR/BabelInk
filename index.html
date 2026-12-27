@@ -160,7 +160,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 #languageResults details[open] summary small{display:none}
 #languageResults details[open] summary:only-child small{display:block}
 #languageResults details[open] strong{display:block;margin-top:10px}
-</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="mode77"></div>
+</style><style>#reasonBox90[hidden],#languageResults[hidden]{display:none}#reason90{box-sizing:border-box;width:100%;font-size:16px;margin:6px 0}#reasonBox90{margin-bottom:12px}#languageResults details{scroll-margin-top:70px}.review89 button{min-width:0}</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="mode77"></div>
 <dialog id="finder77" aria-label="Localizar cópias" style="width:min(94vw,700px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:8px">
 <button id="dismiss77" style="width:100%">Voltar ao BabelInk</button>
 <iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o BabelInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><h2>Seu quadrinho, seu idioma.</h2><p>Importe um arquivo para começar.</p><label class="pick" for="file">＋ Importar quadrinho</label><p><a href="./recuperacao.html" class="lookup77">Localizar cópias neste ambiente</a></p><label class="opt84"><input id="auto84" type="checkbox" autocomplete="off"> Identificar automaticamente o perfil da obra</label><p class="opt84">Se o álbum ainda não tiver perfil, envia até 5 imagens reduzidas ao Gemini na próxima importação. Pode gerar custos.</p><input id="file" type="file" hidden><p id="status" role="status" aria-live="polite">CBZ / CBR · arquivo original preservado</p></section><section id="reviewCenter" hidden><h2>Seu progresso</h2><p id="readySummary" aria-live="polite"></p><progress id="readyBar" aria-label="Páginas concluídas ou preservadas" max="1" value="0"></progress><button class="pick" id="openReading">Ler quadrinho</button><div class="workflow"><button id="jumpTranslate">Traduzir</button><button id="jumpReview">Revisar</button><button id="jumpExport">Exportar</button></div><p id="nextAction" role="status"></p><details id="profile84"><summary id="title84">Perfil editorial da obra</summary>
@@ -179,13 +179,16 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 <select id="span88"><option value="1">Página atual</option><option value="2">Atual e próxima</option><option value="3">Atual e duas seguintes</option></select>
 <label for="scope88">Trechos a revisar</label>
 <select id="scope88"><option value="all">Todos os traduzidos</option><option value="risk">Seletiva · só com indícios de problema</option></select>
+<div id="reasonBox90" hidden><label for="reason90">Raciocínio do Gemini 3.8 Flash</label>
+<select id="reason90"><option value="default">Padrão do modelo</option><option value="balanced">Teste · baixo e médio</option></select>
+<small>O teste reduz o raciocínio na tradução e usa nível médio na síntese. Confira a qualidade e o consumo.</small></div>
 <p id="plan88"></p>
 <details><summary>Como estimar o custo</summary>
 <p>Projeção proporcional ao último bloco completo do modelo nesta sessão. Para o Gemini 3.8 Flash, a amostra inicial tem 24 regiões, 10.931 tokens de entrada e 12.029 de saída. O contexto e o raciocínio podem variar. Para estimar por tokens, informe as duas tarifas do modelo de revisão em reais por milhão. Confira o valor cobrado no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
 <label>Saída, incluindo raciocínio (R$/milhão)<input id="priceOut88" inputmode="decimal" placeholder="Opcional"></label></details>
 <button id="resume88" hidden>Retomar síntese nesta sessão</button>
-<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.9.89 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.9.90 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -205,7 +208,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.9.89']){
+  for(const path of [src,src+'?v=0.9.90']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -270,7 +273,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 </script>
 <script>
 (()=>{
- const current='0.9.89',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.9.90',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -303,7 +306,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.9.89" integrity="sha256-WPVNWp0FJ6eFQuVyKEzjUvWWiHAqzyFSW0gN+yNHN7w=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.9.90" integrity="sha256-ZYiNlfFhj7Cb9kHVW2lzByNwDOY7BgNNcQwujNhBzyE=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.90 · Fidelidade editorial e relatório
+
+- Síntese completa com as orientações editoriais da 0.9.88 e interface compacta da 0.9.89.
+- Ajustes para restrições, expressões francesas, OCR e destaques de capitalização.
+- Medição por etapa e opção experimental de raciocínio para Gemini 3.8 Flash.
+- Exportação local do relatório de revisão em TXT.
+
 ## 0.9.89 · Revisão por prioridade
 
 - Cartões recolhidos com prévia, filtros e navegação entre pendências.
