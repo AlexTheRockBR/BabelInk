@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.84 · Perfil editorial da obra
+
+- Análise visual opcional ao importar ou sob demanda. Dez campos editáveis com prioridade para personalizações.
+- Perfil aceito incluído no progresso do álbum, no backup, nas traduções e nas duas etapas da revisão.
+- Pistas de geometria para distinguir caixas e balões. Filtragem de travessões iniciais indevidos e de sugestões que só alteram espaços e traços.
+- Ajuste automático da altura das sugestões. A validação visual no iPhone e a qualidade das inferências do Gemini dependem do teste com a obra.
+
 ## 0.9.83 · Revisão editorial em duas etapas
 
 - A tradução independente precede a comparação editorial. O painel exibe a alternativa, o critério principal e a justificativa. A aplicação continua manual.

@@ -1,3 +1,29 @@
+# BabelInk 0.9.84 — Perfil editorial da obra
+
+[Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
+
+Salve um backup JSON antes da atualização. Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** no app instalado e confira se o app e o exportador mostram 0.9.84.
+
+## Como usar
+
+- Para um álbum já aberto, expanda **Perfil editorial da obra** em **Seu progresso**. Selecione **Analisar obra com Gemini** ou crie um perfil manual.
+- Para iniciar a análise ao importar, marque a opção antes de escolher o arquivo. Ela vale para uma importação e exige modelo e chave configurados. Um perfil já salvo evita uma nova consulta automática.
+- A análise usa uma consulta com até cinco imagens originais reduzidas para até 1280 pixels no lado maior. O Gemini pode cobrar pela consulta. A seleção é distribuída pelo álbum e pode incluir cenas sensíveis ou revelações do enredo. A opção manual dispensa o envio dessas imagens.
+- Confira as dez categorias. Corrija campos duvidosos e toque em **Aceitar perfil sugerido** ou **Salvar perfil**. Só o perfil salvo orienta as próximas traduções e revisões. Ele acompanha as consultas ao Gemini e integra o progresso e o backup JSON. Os campos manuais prevalecem ao analisar novamente. Descartar alterações recupera o último perfil aceito.
+- Ao restaurar um backup anterior à v84, o perfil poderá estar ausente. Salve um novo backup após aceitar o perfil. O Safari e o app instalado podem ter cópias distintas.
+
+## Teste no iPhone
+
+Abra o mesmo arquivo original de Casanova. Em 61 páginas, a amostra seleciona as páginas 2, 17, 31, 46 e 60. Verifique época, voz e vocabulário. Salve, feche e reabra o álbum para conferir o perfil ativo. Em **Revisar** na página 40, mantenha o modelo e o estilo usados na versão anterior. A revisão em duas etapas envolve duas consultas de texto e possíveis novas tentativas. Confira os travessões nas regiões 2 e 3, a relação entre os diálogos 5 e 6 e o vocabulário de época na região 7. Compare com a arte antes de aceitar alterações. A revisão global e a memória entre volumes ainda estão em planejamento.
+
+## GitHub
+
+```text
+BabelInk 0.9.84 — Add per-book editorial profiles and context-aware comic review
+```
+
+## Histórico das versões anteriores
+
 # BabelInk 0.9.83 — Revisão editorial em duas etapas
 
 [Histórico](CHANGELOG.md) · [Auditoria do Narrative Engine](ROADMAP.md)
