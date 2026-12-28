@@ -1,8 +1,29 @@
-# BabelInk 0.9.94 — Otimização e estabilização
+# BabelInk 0.10.0 — Memória narrativa por obra
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.94 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.0 do app e do exportador.
+
+## Memória narrativa por obra
+
+Antes de atualizar, exporte o JSON da obra. Mantenha a mesma origem e o mesmo navegador. Uma versão antiga do app pode descartar a memória ao salvar o projeto.
+
+1. Abra **Seu progresso → Memória narrativa da obra** e escolha Personagem, Glossário, Tratamento entre personagens ou Tradução aprovada. Preencha os campos e toque em **Confirmar e guardar**. Aguarde a mensagem de gravação.
+2. Para registrar uma região, use **Guardar na memória** no editor ou em um cartão resolvido ou preservado. Confira a página e a região antes de confirmar. O cadastro manual usa a página atual. Uma proposta da IA só entra na memória após sua confirmação.
+3. Pesquise uma entrada e abra seu resumo para editar ou excluir. A alteração vale para consultas futuras. Nenhuma página é reescrita em lote.
+4. Em **Memória na revisão**, veja o que vai nas duas etapas. Desativar o envio mantém os avisos locais. O perfil editorial, os textos e o contexto normal da consulta continuam ativos. O JSON inclui a memória e a preferência de envio. Restaurar um JSON anterior deixa a memória vazia.
+
+### Teste local sem API
+
+Cadastre Tivoli → Tívoli no glossário da página 40. Exporte o JSON, feche e reabra a obra. Na página 42 já reconhecida, confira a referência e o aviso se a grafia salva divergir. Abra outro álbum e confira o isolamento. Compare o backup antes de restaurar. Na obra de teste, restaure, confirme a recuperação e repita a consulta.
+
+### Limites desta prévia
+
+Até 1.000 escolhas por obra. Uma tradução aprovada exige o mesmo original após normalização de espaços e Unicode. Para nomes e termos, a busca respeita acentos e ignora maiúsculas. Cadastre variantes separadas por vírgulas. Tratamentos exigem menções aos dois nomes ou variantes no bloco. A identificação de quem fala ainda depende do contexto.
+
+Cada consulta recebe até 12 referências relevantes que caibam em 1.200 caracteres de JSON, além da orientação fixa. Decisões têm prioridade, seguidas de tratamentos, personagens e termos. Uma referência longa pode ficar só na memória local. A estimativa de tokens adicionais é aproximada. O histórico usa o consumo total informado pelo provedor. O cadastro e a consulta local dispensam chamadas externas.
+
+As escolhas orientam o modelo e ajudam a identificar divergências. A proteção de traduções aprovadas cobre a revisão automática de texto e pede confirmação em alterações editoriais e no novo OCR da página. Mantenha backups antes de operações em lote. A memória ainda não abrange outros volumes.
 
 ## Acompanhar alertas da revisão
 
@@ -89,7 +110,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.94 — Add experimental economy mode and per-book forecasts
+BabelInk 0.10.0 — Persist confirmed narrative choices per book
 ```
 
 ## Histórico das versões anteriores

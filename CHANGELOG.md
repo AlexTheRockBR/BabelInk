@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.0 · Memória narrativa por obra
+
+- Cadastro local de personagens, variantes, termos, tratamentos e traduções confirmadas com origem.
+- Busca, edição, exclusão e restauração pelo backup JSON, com leitura de projetos anteriores.
+- Seleção de referências para tradução e revisão, prévia do contexto, estimativa do acréscimo e controle de envio.
+- Alertas locais de divergência e registro da quantidade de referências no TXT da revisão.
+
 ## 0.9.94 · Otimização e estabilização
 
 - Modo econômico experimental no Gemini 3.8 Flash e síntese com instruções mais curtas.
