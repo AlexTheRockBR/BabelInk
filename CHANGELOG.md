@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.2 · Painel unificado da obra
+
+- Nove atalhos, progresso compacto, contadores de referências e páginas pendentes, ajuda recolhível e retorno às ferramentas.
+- Painéis sobrepostos com página ativa e acesso direto aos ajustes. O editor permanece junto à imagem.
+- Leitor e editor compartilham a posição na navegação manual. Revisões começam na página ativa. O intervalo de processamento em lote continua independente.
+- A atualização mantém o formato do backup, os modelos e as regras de tradução e revisão.
+
 ## 0.10.1 · Auditoria de grafias confirmadas
 
 - A conferência de nomes reconhece grafias aprovadas no glossário e no cadastro de personagens, inclusive variantes do original.

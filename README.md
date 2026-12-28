@@ -1,8 +1,30 @@
-# BabelInk 0.10.1 — Memória narrativa por obra
+# BabelInk 0.10.2 — Painel unificado da obra
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.1 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.2 do app e do exportador.
+
+## Ferramentas da obra
+
+Ao abrir a obra, o editor procura o marcador de leitura deste ambiente. Use a barra de páginas ou Anterior e Próxima para escolher uma página. O leitor em tela cheia acompanha a página ativa. A posição de leitura e a página de trabalho passam a compartilhar o mesmo marcador durante a navegação manual. Os lotes mantêm seu próprio intervalo.
+
+| Atalho | Funções |
+|---|---|
+| Traduzir | Traduzir pendências da página, acessar OCR e iniciar ou retomar lotes. |
+| Revisar | Rever a página ou o bloco, conferir ordem, memória e consumo, auditar e revisar em lote. |
+| Editar | Trabalhar junto à imagem com regiões, máscaras, OCR, lettering e propostas de cobertura. |
+| Memória | Gerir as referências desta obra. O contador mostra entradas cadastradas. |
+| Perfil | Editar o perfil editorial ou solicitar análise pelo Gemini. |
+| Pendências | Ver páginas a conferir e filtrar o estado da obra. O contador indica páginas. |
+| Exportar | Gerar e compartilhar o CBZ. |
+| Backup | Recuperar, comparar e transferir o progresso. |
+| Ajustes | Configurar chave, modelos, câmbio e tarifas. |
+
+Fechar um painel mantém o álbum aberto. Para parar uma tarefa use o comando de cancelamento da ferramenta. O botão Fechar ao lado do título da obra encerra o álbum. Guarde o JSON e exporte as propostas em TXT antes de atualizar.
+
+### Verificação rápida sem API
+
+Retome um álbum com marcador na página 40. Confira a página na imagem e nos painéis. Em Revisar, selecione Atual e duas seguintes e confira as páginas elegíveis. Abra Tarifas e ajustes, volte e verifique o intervalo. Avance no leitor e toque em Revisar. Confira a nova página no título. No editor toque em Fechar editor para recolher as ferramentas. Teste o modo claro e o escuro.
 
 ## Auditoria de grafias na 0.10.1
 
@@ -16,7 +38,7 @@ Com Tivoli → Tívoli cadastrado, a proposta “em Tívoli” atende à prefer�
 
 Antes de atualizar, exporte o JSON da obra. Mantenha a mesma origem e o mesmo navegador. Uma versão antiga do app pode descartar a memória ao salvar o projeto.
 
-1. Abra **Seu progresso → Memória narrativa da obra** e escolha Personagem, Glossário, Tratamento entre personagens ou Tradução aprovada. Preencha os campos e toque em **Confirmar e guardar**. Aguarde a mensagem de gravação.
+1. Abra **Memória** e escolha Personagem, Glossário, Tratamento entre personagens ou Tradução aprovada. Preencha os campos e toque em **Confirmar e guardar**. Aguarde a mensagem de gravação.
 2. Para registrar uma região, use **Guardar na memória** no editor ou em um cartão resolvido ou preservado. Confira a página e a região antes de confirmar. O cadastro manual usa a página atual. Uma proposta da IA só entra na memória após sua confirmação.
 3. Pesquise uma entrada e abra seu resumo para editar ou excluir. A alteração vale para consultas futuras. Nenhuma página é reescrita em lote.
 4. Em **Memória na revisão**, veja o que vai nas duas etapas. Desativar o envio mantém os avisos locais. O perfil editorial, os textos e o contexto normal da consulta continuam ativos. O JSON inclui a memória e a preferência de envio. Restaurar um JSON anterior deixa a memória vazia.
@@ -118,7 +140,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.1 — Respect approved spellings in local review
+BabelInk 0.10.2 — Unify book tools and synchronize the active page
 ```
 
 ## Histórico das versões anteriores

@@ -1,11 +1,15 @@
 # BabelInk · Roadmap de produto
 
 **Same Art. New Language.** · Atualizado em 28 de dezembro de 2026  
-Base testada em desenvolvimento · 0.10.0  |  Em validação · 0.10.1
+Base testada em desenvolvimento · 0.10.0  |  Em validação · 0.10.2
 
 O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinhos em português brasileiro, preservando a arte, a voz dos personagens e a continuidade da história. O usuário controla o texto final e mantém acesso ao trabalho já feito. A ferramenta trabalha com os arquivos do usuário, sem oferecer catálogo de obras para distribuição.
 
 **Fluxo do produto** — Importar → Compreender → Traduzir → Revisar → Ler → Exportar.
+
+## Interface 0.10.2
+
+Validar no iPhone a retomada do marcador, os nove atalhos, a edição junto à imagem e o retorno da leitura à revisão. Conferir se o bloco começa na página exibida e se o intervalo do lote permanece independente.
 
 ## Decisões de prioridade
 
