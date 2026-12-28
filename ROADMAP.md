@@ -1,7 +1,7 @@
 # BabelInk · Roadmap de produto
 
 **Same Art. New Language.** · Atualizado em 28 de dezembro de 2026  
-Base testada em desenvolvimento · 0.9.94  |  Em validação · 0.10.0
+Base testada em desenvolvimento · 0.10.0  |  Em validação · 0.10.1
 
 O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinhos em português brasileiro, preservando a arte, a voz dos personagens e a continuidade da história. O usuário controla o texto final e mantém acesso ao trabalho já feito. A ferramenta trabalha com os arquivos do usuário, sem oferecer catálogo de obras para distribuição.
 
@@ -15,13 +15,14 @@ O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinh
 | Obrigatório para 1.0 | Seis requisitos do Narrative Engine™, BabelInk Manual, proteção do progresso, obras longas e exportação fiel | Validar o percurso completo em obras e dispositivos distintos. Registrar erros, custos e limitações. |
 | Candidatos antes da 1.0 | OpenRouter como segunda integração e sincronização opcional pela nuvem do usuário | Entram se passarem pelos testes abaixo sem comprometer o núcleo. A ausência de um deles não bloqueia o lançamento. |
 | Após a 1.0 | Avaliar integrações diretas com OpenAI e Anthropic, modelos locais via Ollama, etiquetas, filtros e estatísticas | Priorizar apenas demandas observadas que melhorem tradução, organização ou leitura. |
+| Após a 1.0 | **BabelInk Community Lexicon** · glossários comunitários opcionais | Validar a curadoria, o uso offline e a prioridade das escolhas individuais. |
 | Pesquisa futura | Universe Memory e Canon Intelligence | Explorar relações entre séries, spin-offs, cronologias e continuidades alternativas com escopo explícito e origem verificável. |
 
 Os horizontes podem mudar conforme os testes. Os itens planejados abaixo ainda precisam de validação ou implementação.
 
 ## 0.10.0 · Memória narrativa persistente
 
-**Prévia 0.10.0** — Cadastro, seleção e backup implementados. Pendem testes no Safari e entre dispositivos, além da medição isolada de tokens. As caixas abaixo registram o aceite em uso real.
+**Validação 0.10.1** — Na 0.10.0, a grafia confirmada na página 40 persistiu após reabertura no iPhone. As duas etapas usaram Tívoli nas páginas 40 e 42. Na 0.10.1, a repetição local com essas respostas resolveu os dois alertas de memória. Falta validar a correção no iPhone, a restauração entre dispositivos e a medição isolada de tokens.
 
 O BabelInk manterá um formato próprio e versionado para a memória. O provedor receberá apenas as informações relevantes à tarefa. A obra e o backup continuarão utilizáveis mesmo se o modelo mudar.
 
@@ -40,6 +41,30 @@ O BabelInk manterá um formato próprio e versionado para a memória. O provedor
 - [ ] Identificar traduções humanas e protegê-las em reprocessamentos. Permitir combinar Manual, Standard e BYOK na mesma obra, com controle explícito das regiões enviadas.
 
 **Teste de aceite** — Sem rede e com o app carregado, traduzir uma página sem OCR, salvar, reabrir e exportar. Em seguida, processar outra região com IA e verificar que o texto manual, a composição e a origem continuam intactos.
+
+## BabelInk Community Lexicon · Após a 1.0
+
+Leitores e tradutores poderão baixar glossários por idioma, série ou universo e escolher quais usar em cada obra. Por exemplo, um glossário pode sugerir “Coringa” para “The Joker”. Se o leitor confirmar “The Joker” em um álbum, essa escolha permanece mesmo após uma atualização do glossário.
+
+### Como resolver divergências
+
+A primeira fonte aplicável prevalece. Em caso de empate dentro da mesma fonte, mostrar as alternativas e pedir uma decisão ao usuário.
+
+1. Decisão confirmada na obra.
+2. Glossário pessoal, reutilizável na biblioteca.
+3. Memória do universo narrativo, respeitando a continuidade escolhida.
+4. Glossário comunitário validado e ativado pelo usuário.
+5. Sugestão do modelo de IA.
+
+### Entregas e critérios de aceite
+
+- [ ] Até a 1.0, preparar a memória local para distinguir origem, escopo e versão das referências. O lançamento da 1.0 independe do serviço comunitário.
+- [ ] Permitir baixar, ativar, desativar e consultar glossários offline. Separar a adesão ao uso da autorização para contribuir.
+- [ ] Mostrar o conteúdo exato antes da publicação voluntária de termos e equivalências autorizados. Excluir páginas, imagens, diálogos completos e dados privados. Nunca enviar automaticamente a memória pessoal ou da obra.
+- [ ] Aceitar variantes por país, editora e época. Registrar procedência e histórico de alterações. Oferecer votação, moderação e revisão editorial antes de publicar uma versão validada.
+- [ ] Mostrar mudanças antes de atualizar, permitir voltar à versão anterior e preservar traduções aplicadas. Usar a mesma prioridade na seleção de contexto e na auditoria linguística, independentemente do provedor.
+
+**Teste de aceite** — Ativar um glossário em dois álbuns e registrar uma exceção em apenas um deles. Atualizar o glossário, desligar a rede e reabrir ambos. Conferir a exceção no primeiro álbum e a sugestão comunitária no segundo. A auditoria deve aceitar as duas escolhas em seus respectivos contextos. Desativar o pacote e confirmar que as decisões locais continuam disponíveis.
 
 ## Como acompanhar a concorrência
 

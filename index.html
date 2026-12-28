@@ -166,6 +166,9 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  #mem100 input,#mem100 textarea,#mem100 select,#mem100 button{box-sizing:border-box;display:block;width:100%;min-width:0;margin:6px 0;font-size:16px;padding:10px;border-radius:10px}
  #mem100 input,#mem100 textarea,#mem100 select{background:var(--bg);color:inherit;border:1px solid currentColor}
  #mem100 #save100{background:var(--gold);color:var(--bg)}#list100 details{padding:12px 0;border-top:1px solid #8886}#status100{color:var(--gold)}
+ </style><style>
+ #flags92 p.memory101,#flags92 p.language101,#languageResults strong.memory101,#languageResults strong.language101{display:block;padding:.45em .7em;margin:.55em 0;border-inline-start:4px solid var(--gold);overflow-wrap:anywhere}
+ #flags92 p.language101,#languageResults strong.language101{border-color:#629dd0}
  </style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="mode77"></div>
 <dialog id="finder77" aria-label="Localizar cópias" style="width:min(94vw,700px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:8px">
 <button id="dismiss77" style="width:100%">Voltar ao BabelInk</button>
@@ -219,7 +222,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 <small role="status" id="storage92"></small>
 <details><summary id="flagCount92">Conferência local</summary><small>Sem API. Confira possíveis variações de tratamento e nomes, omissões e acréscimos. A análise é parcial e não altera o texto.</small><div id="flags92"></div></details>
 <details id="sequence91"  hidden><summary>Conferir ordem de leitura</summary><small>Prévia local sem uso da API. A ordem recomeça a cada página. R identifica a região e os pontos indicam suas divisões.</small><div id="sequenceRows91" style="overflow-wrap:anywhere"></div></details>
-<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.0 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.1 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -239,7 +242,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.10.0']){
+  for(const path of [src,src+'?v=0.10.1']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -304,7 +307,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 </script>
 <script>
 (()=>{
- const current='0.10.0',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.10.1',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -337,7 +340,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.10.0" integrity="sha256-p6SF+uKhJFKaaOqvVuUhaDgqy7tlMwdtSxzpmsGWEvs=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.10.1" integrity="sha256-ckWNaJAG5PDLaVgs9nvsndUSXQcB8QYlISuRtyToNMM=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

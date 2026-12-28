@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.1 · Auditoria de grafias confirmadas
+
+- A conferência de nomes reconhece grafias aprovadas no glossário e no cadastro de personagens, inclusive variantes do original.
+- O cartão e o TXT registram a resolução de alertas de memória quando a proposta atende à escolha. Outros alertas permanecem independentes.
+- Identificação visual e textual para memória e linguagem. Ajuste do singular em contagens de referências e indícios.
+- Validação local das 24 regiões das páginas 40–42 com respostas gravadas na 0.10.0. Nenhuma chamada adicional à API.
+
 ## 0.10.0 · Memória narrativa por obra
 
 - Cadastro local de personagens, variantes, termos, tratamentos e traduções confirmadas com origem.

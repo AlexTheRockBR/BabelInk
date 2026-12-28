@@ -1,8 +1,16 @@
-# BabelInk 0.10.0 — Memória narrativa por obra
+# BabelInk 0.10.1 — Memória narrativa por obra
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.0 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.1 do app e do exportador.
+
+## Auditoria de grafias na 0.10.1
+
+Antes de atualizar, exporte a revisão pendente em TXT e o progresso em JSON. Recarregar o app encerra as propostas em aberto. O TXT serve para consulta. O JSON guarda as escolhas confirmadas.
+
+O dourado identifica alertas de memória e o azul identifica alertas linguísticos. Ambos trazem rótulos em texto. A conferência local avalia a tradução salva. O cartão avalia separadamente a síntese e a edição proposta. “Resolvido” no cartão indica que a proposta atende ao alerta. Para mudar a página, use **Aplicar alteração**.
+
+Com Tivoli → Tívoli cadastrado, a proposta “em Tívoli” atende à preferência. Se outro nome desaparecer do trecho, a conferência de nomes continua ativa. Para testar sem API, abra uma região com o termo, compare a prévia antes e depois de editar o texto e restaure a grafia inicial se desejar. Alterações no editor da região afetam o texto da obra.
 
 ## Memória narrativa por obra
 
@@ -110,7 +118,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.0 — Persist confirmed narrative choices per book
+BabelInk 0.10.1 — Respect approved spellings in local review
 ```
 
 ## Histórico das versões anteriores
