@@ -1,8 +1,21 @@
-# BabelInk 0.9.92 — Conferência editorial e consumo por obra
+# BabelInk 0.9.93 — Consolidação editorial
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.92 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.93 do app e do exportador.
+
+## Acompanhar alertas da revisão
+
+Abra **Conferência local** para ver os indícios na tradução salva. A revisão usa as mesmas duas etapas, com orientações sobre tempos verbais, metáforas, tratamento e mudanças de sentido. Os avisos locais acompanham a síntese como hipóteses. O número de tokens pode variar.
+
+Após a revisão, use **Exibir → Alertas em aberto**. O filtro conta regiões, o resumo conta alertas. Cada aviso compara o texto inicial com a síntese e com o campo editado ou a decisão final. Se o campo estiver vazio, vale a proposta. Manter o texto inicial recupera a avaliação daquele texto. Uma decisão sobre o texto pode deixar um alerta em aberto.
+
+- **Resolvido** indica que uma regra encontrou sinal de correção ou que você confirmou a resolução. Use **Pedir conferência manual** para questionar uma resolução automática.
+- **Persistente** indica que o indício original continua presente.
+- **Inconclusivo** pede leitura humana, inclusive quando surge um indício novo na síntese ou faltam evidências de correção.
+- **Descartado** registra que você considerou o alerta improcedente. Você pode reabri-lo em **Todas**.
+
+Confirmar ou descartar um alerta vale para aquele texto e não aplica uma tradução. Use **Aplicar alteração** para mudar a obra. Antes de fechar, recarregar, alterar o contexto ou revisar o bloco novamente, use **Exportar revisão em TXT**. A trilha da revisão fica na sessão e no TXT. O backup JSON conserva o progresso da obra, sem os cartões da revisão.
 
 ## Conferir antes de gastar
 
@@ -74,7 +87,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.92 — Add local editorial checks and per-book Gemini usage estimates
+BabelInk 0.9.93 — Track editorial alerts through review and export
 ```
 
 ## Histórico das versões anteriores

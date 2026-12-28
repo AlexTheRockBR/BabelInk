@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.93 · Consolidação editorial
+
+- Orientações de fidelidade nas duas etapas e conferência local de possíveis mudanças de tempo narrativo e perda de metáforas em francês.
+- Acompanhamento por alerta desde o início até a decisão, com filtro de alertas em aberto, confirmação, descarte e reabertura.
+- TXT com avaliação inicial, síntese, estado do campo ou decisão. Mesmo formato de progresso e histórico de consumo da v92.
+
 ## 0.9.92 · Conferência e consumo
 
 - Conferência local, seleção de trechos e alertas sobre nomes, tratamento e possíveis alterações de sentido.

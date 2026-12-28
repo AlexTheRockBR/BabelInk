@@ -1,6 +1,10 @@
 # BabelInk · Caminho até a versão 1.0
 
-A base atual é a [0.9.92](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0.
+A base atual é a [0.9.93](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0.
+
+## Validação da 0.9.93
+
+Conferir alertas e decisões no iPhone e no TXT. Comparar sentido, tempo, tokens e qualidade em um bloco conhecido. Avaliar falsos positivos em outras obras.
 
 ## Marco proposto para 0.10.0
 
