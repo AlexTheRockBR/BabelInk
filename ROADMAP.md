@@ -1,6 +1,14 @@
 # BabelInk · Caminho até a versão 1.0
 
-Base de referência: [0.9.91](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0. As etapas abaixo não têm datas ou números de versão definidos.
+A base atual é a [0.9.92](CHANGELOG.md). As prioridades são revisáveis. A inteligência contextual da obra é requisito de lançamento da 1.0.
+
+## Marco proposto para 0.10.0
+
+Salvar nomes, personagens e formas de tratamento confirmados por obra. Ao reabrir o projeto, reutilizar essas decisões em traduções e revisões além das quatro páginas de contexto. Permitir corrigir a memória e verificar que ela não se mistura entre obras.
+
+## Validação da 0.9.92
+
+Conferir localmente as páginas 40 a 42 e 58. Comparar as sugestões com o original e verificar o histórico por obra antes de ampliar os testes pagos.
 
 ## Validação da 0.9.91
 

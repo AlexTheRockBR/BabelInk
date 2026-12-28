@@ -1,8 +1,14 @@
-# BabelInk 0.9.91 — Ordem de leitura e regiões hierárquicas
+# BabelInk 0.9.92 — Conferência editorial e consumo por obra
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.91 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.92 do app e do exportador.
+
+## Conferir antes de gastar
+
+Abra a revisão e expanda **Conferência local**. Os avisos apontam possíveis misturas de tratamento, mudanças de nomes em propostas e alguns casos de perda ou acréscimo de sentido. As regras têm cobertura parcial, sobretudo para francês e português. Confira o original antes de decidir. Abrir o painel não chama a API nem aplica alterações.
+
+Em **Consumo desta obra**, confira as 200 chamadas de geração mais recentes desta obra neste navegador a partir da versão 0.9.92. Cada tentativa fica registrada mesmo sem contagem disponível. Os totais podem estar incompletos. O histórico fica fora do JSON, sem a chave e sem os textos. Apagar os dados do site remove o histórico.
 
 ## Conferir a sequência sem chamar a API
 
@@ -34,13 +40,13 @@ O BabelInk prioriza alertas, sentido e continuidade como essenciais. Gramática 
 
 A síntese volta a receber instruções editoriais detalhadas e solicita o texto final por extenso. Confira registro histórico, relações sociais, quantificadores e expressões idiomáticas. A classificação é uma triagem. As heurísticas são limitadas, especialmente fora do francês. O app verifica alguns resíduos de francês na síntese e sinaliza possíveis confusões de OCR como “5A”. Um aviso técnico isolado entra em Importantes. O original fica intacto. O destaque visual ignora a caixa das letras e preserva acentos. Trechos acima de 1.400 unidades de comparação somadas aparecem sem destaques.
 
-O Gemini 3.8 Flash usa o padrão do provedor ao iniciar. O seletor **Teste · baixo e médio** pede raciocínio baixo na tradução independente e médio na síntese. A seleção vale nesta sessão. Outros modelos seguem o comportamento padrão. Os dois modos mantêm amostras de consumo separadas. Não há garantia de economia. Confira a [documentação do Gemini](https://ai.google.dev/gemini-api/docs/thinking).
+Na revisão com Gemini 3.8 Flash, o padrão passa a ser raciocínio baixo na tradução independente e médio na síntese. Você pode selecionar o padrão do provedor nesta sessão. Outros modelos conservam o padrão do provedor. As amostras de consumo são separadas por modo.
 
 Após a revisão, toque em **Exportar revisão em TXT**. O arquivo contém todos os trechos revisados do bloco, inclusive preservados e ocultos pelo filtro, versões, alertas, justificativas, decisões, duração e tokens informados por etapa. A exportação local dispensa nova consulta. O TXT inclui o conteúdo da obra. Confira antes de compartilhar. Em caso de retomada, o medidor e o TXT indicam somente o consumo da retomada. Guarde as métricas anteriores à parte.
 
 ### Tempo e consumo
 
-O painel mostra duração total, tempos por etapa, tentativas e tokens informados pelo Gemini. A retomada registra somente seu próprio consumo. A prévia extrapola por região os tokens do último bloco completo do modelo sem repetição ou retomada nesta sessão. No Gemini 3.8 Flash a amostra inicial é de 10.931 tokens de entrada e 12.029 de saída em 24 regiões. Outros modelos precisam de uma primeira medição. A extensão dos textos e o contexto podem alterar bastante o consumo. Para obter uma estimativa por tokens, preencha as duas tarifas em R$ por milhão antes de iniciar. O cálculo soma entrada e saída, incluindo tokens de raciocínio reportados. Descontos, cache, falhas sem dados de uso e outros ajustes podem alterar a cobrança. Consulte o AI Studio para confirmar. As tarifas são temporárias.
+A projeção usa o último bloco completo sem retomada ou repetição nesta sessão. A referência inicial em modo baixo e médio no Flash 3.8 usa 11.042 tokens de entrada e 8.210 de saída em 24 regiões. A saída já inclui o raciocínio informado. Em **Conferir tarifas e estimativa**, consulte a [tarifa padrão do Flash 3.8](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). O app muda os valores em 1º de janeiro de 2027 UTC. Para exibir reais, informe o câmbio. Duas tarifas manuais em reais por milhão substituem a tabela para o modelo selecionado. Apague as duas para restaurar o automático. Outros modelos precisam de tarifas manuais. Mudanças não recalculam chamadas anteriores. Confira a cobrança no AI Studio, pois cache, impostos e outros ajustes podem alterar o total.
 
 ### Teste sugerido
 
@@ -68,7 +74,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.91 — Preserve region ancestry and spatial reading order
+BabelInk 0.9.92 — Add local editorial checks and per-book Gemini usage estimates
 ```
 
 ## Histórico das versões anteriores

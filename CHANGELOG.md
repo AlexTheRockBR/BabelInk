@@ -2,6 +2,12 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.92 · Conferência e consumo
+
+- Conferência local, seleção de trechos e alertas sobre nomes, tratamento e possíveis alterações de sentido.
+- Orientações de fidelidade na síntese e padrão baixo/médio na revisão com Gemini 3.8 Flash.
+- Estimativas em dólar para o Flash 3.8, câmbio opcional, tarifas manuais por modelo e histórico local das últimas 200 chamadas por obra.
+
 ## 0.9.91 · Sequência e origem
 
 - Ordenação espacial por faixas e por grupo de origem na tradução, no contexto e na revisão em duas etapas.
