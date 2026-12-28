@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);let pages=[],index=0,url=null,job=0;const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});const isImage=n=>/\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(n)&&!n.split('/').some(p=>p.startsWith('.')||p==='__MACOSX');
-$('engine81').textContent='Exportador 0.9.93 carregado';
+$('engine81').textContent='Exportador 0.9.94 carregado';
 setupReview82();queueMicrotask(setup84);queueMicrotask(setup92);
 function clear(){resetTransfer77();reset74();$('compareResult70').textContent='';$('previewStatus68').hidden=true;$('reviewCenter').hidden=true;clearExport();$('exportStatus').textContent='';$('exportProgress').value=0;preferTranslated=false;saveBatch();bookKey=null;setDir91(false);restore84(null);$('profile84').open=false;restoreBlocked=false;historyRuns=[];activeRun=null;renderHistory();batchStates.clear();resetOCR(true);job++;if(url)URL.revokeObjectURL(url);url=null;pages=[];$('page').removeAttribute('src');$('reader').hidden=true;$('batch').hidden=true;$('importPanel').hidden=false;$('intro').hidden=false;$('ocr').hidden=true;$('file').value='';}
 async function show(i,signal){if(!restoringBook&&!autoRunning&&(ocrCache.size||selections.size||batchStates.size))saveBatch();if(!pages.length)return;resetOCR(false);index=Math.max(0,Math.min(i,pages.length-1));const token=++job;const entry=pages[index];$('analyze').disabled=true;$('count').textContent=`${index+1} / ${pages.length}`;$('seek').value=index+1;if($('languageTitle'))$('languageTitle').textContent='Revisão linguística · página '+(index+1);$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;try{const blob=await entry.get();if(token!==job||signal?.aborted)return;if(autoRunning)autoPageBlob=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('page').src=url;await $('page').decode();if(token!==job||signal?.aborted)return;$('ocr').hidden=false;$('intro').hidden=true;$('analyze').disabled=false;if(!autoRunning)renderOCR();if(preferTranslated&&!batchRunning&&!exportRunning&&!$('translatedView').disabled){try{previewTranslation()}catch{hideTranslated()}}$('status').textContent='Quadrinho aberto · '+pages.length+' páginas';}catch(e){if(token===job)$('status').textContent='Falha ao ler página: '+e.message;}}
@@ -8,7 +8,7 @@ if(pages.length&&bookKey&&$('profile84').refresh84){
  $('profile84').refresh84();
  if(analyze){$('profile84').open=true;if(!editorial84&&!restoreBlocked)$('analyze84').onclick();}
 }}catch(e){if(token===job)$('status').textContent='Não foi possível abrir: '+e.message+'\nPara CBR, tente converter para CBZ caso o leitor RAR experimental falhe.';}};
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.93',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('seek').oninput=e=>show(Number(e.target.value)-1);$('close').onclick=()=>{clear();$('status').textContent='Importe outro quadrinho.'};$('page').onerror=()=>{$('status').textContent='Imagem incompatível ou danificada.'};let x=0;$('page').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});$('page').addEventListener('touchend',e=>{if(batchRunning||exportRunning||readerZoom>1)return;const d=e.changedTouches[0].clientX-x;if(!marking&&!$('stage').classList.contains('proposalAdjust')&&Math.abs(d)>70)show(index+(d<0?1:-1));},{passive:true});$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{document.body.classList.toggle('light',localStorage.getItem('theme')==='light')}catch{}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=0.9.94',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 
 
 const ocrCache=new Map(), selections=new Map();let selected=-1,maskMode=false,ocrRun=0,activeWorker=null,marking=false,start=null,preview=null;
@@ -102,9 +102,9 @@ let translationController=null;
 function cancelTranslation(){if($('languageGo')){$('languageGo').reset88?.();$('cancelTranslation').textContent='Cancelar tradução';$('languageGo').disabled=false;$('languageResults').replaceChildren();$('languageStatus').textContent='';}$('translationProgress').hidden=true;$('cancelTranslation').hidden=true;if(translationController){translationController.abort();translationController=null;}$('translationStatus').textContent='';$('translate').disabled=!ocrCache.get(index)?.lines.length;}
 const apiBase='https://generativelanguage.googleapis.com/v1beta/';
 async function geminiRequest(path,key,options={}){
- const {op92,range92,...request}=options;
+ const {op92,range92,review94,...request}=options;
  const book=bookKey,model=model92(path.split(':')[0]),at=Date.now();
- const event={at,model,op:op92,range:range92||'Pág. '+(index+1),status:'Sem resposta',rate:rates92(model,at)};
+ const event={at,model,...(review94?{review94}:{}),op:op92,range:range92||'Pág. '+(index+1),status:'Sem resposta',rate:rates92(model,at)};
  try{
   const r=await fetch(apiBase+path,{...request,headers:{'Content-Type':'application/json','x-goog-api-key':key}});
   event.status='HTTP '+r.status;
@@ -634,7 +634,7 @@ function environment77(){
  return globalThis.navigator?.standalone===true||globalThis.matchMedia?.('(display-mode: standalone)')?.matches?'App instalado':'Navegador';
 }
 function origin77(kind){
- return {environment:environment77(),version:'0.9.93',exportedAt:new Date().toISOString(),kind};
+ return {environment:environment77(),version:'0.9.94',exportedAt:new Date().toISOString(),kind};
 }
 function source77(b){
  const o=b.origin;
@@ -706,7 +706,7 @@ function cbzMetadata(filename,count){
   '  <PageCount>'+count+'</PageCount>\n  <LanguageISO>pt-BR</LanguageISO>\n</ComicInfo>\n';
  return {name:safe+' (PTBR).cbz',xml};
 }
-$('exportGo').onclick=async()=>{if(exportRunning||batchRunning||!pages.length)return;const pending=pages.filter((_,i)=>!resolvedStatus(pageStatus(i))).length;if(pending&&!confirm(`${pending} páginas têm pendências ou não foram verificadas. Exportar mesmo assim, preservando regiões não substituídas?`))return;clearExport();exportRunning=true;requestWake();exportCancelled=false;const controls=['close','prev','next','seek','batchGo','reviewGo','coverageGo','translationProfile','exportGo','originalView','translatedView','letterFont','letterScale','letterUpper'];const old=controls.map(id=>$(id).disabled);controls.forEach(id=>$(id).disabled=true);$('ocr').inert=true;$('pageStatuses').inert=true;$('stage').inert=true;$('exportCancel').hidden=false;$('exportProgress').max=pages.length;$('exportProgress').value=0;let partial=0,changed=0;try{const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=new JSZip();for(let i=0;i<pages.length;i++){if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent=`Preparando página ${i+1}/${pages.length}…`;const entry=pages[i],blob=await entry.get(),data=ocrCache.get(i);let out=blob,ext=entry.name.split('.').pop().toLowerCase();if(!data?.preservePage&&activeLines(data).some(l=>l.translation?.trim())){const img=new Image(),u=URL.createObjectURL(blob),c=document.createElement('canvas');try{img.src=u;await img.decode();const result=renderTranslation(img,structuredClone(data),c,true);if(result?.done){out=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Falha ao gerar PNG')),'image/png'));ext='png';changed++;}if(!result||result.done!==activeLines(data).length||activeLines(data).some(l=>l.confidence<75&&l.qualityReview!=='confirmed'))partial++;}catch(e){throw Error(`Página ${i+1}: ${e.message}`);}finally{URL.revokeObjectURL(u);c.width=c.height=1;}}else if(!resolvedStatus(pageStatus(i)))partial++;zip.file(String(i+1).padStart(Math.max(4,String(pages.length).length),'0')+'.'+ext,out);$('exportProgress').value=i+1;await new Promise(r=>setTimeout(r,0));}if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent='Montando CBZ…';const meta=cbzMetadata($('name').textContent,pages.length);zip.file('ComicInfo.xml',meta.xml);const blob=await zip.generateAsync({type:'blob',compression:'STORE',mimeType:'application/vnd.comicbook+zip'});if(exportCancelled)throw Error('Exportação cancelada');const name=meta.name;exportFile=new File([blob],name,{type:'application/vnd.comicbook+zip'});exportURL=URL.createObjectURL(exportFile);$('exportSave').href=exportURL;$('exportSave').download=name;$('exportSave').hidden=false;$('exportShare').hidden=!(navigator.canShare?.({files:[exportFile]}));$('exportStatus').textContent=`Exportador 0.9.93 · ${name} · ${pages.length} páginas, ${changed} com substituições, ${partial} sem tradução ou com revisão. Original intacto.`;}catch(e){$('exportStatus').textContent=e.message;}finally{exportRunning=false;releaseWake();controls.forEach((id,i)=>$(id).disabled=old[i]);$('ocr').inert=false;$('pageStatuses').inert=false;$('stage').inert=false;$('exportCancel').hidden=true;}};
+$('exportGo').onclick=async()=>{if(exportRunning||batchRunning||!pages.length)return;const pending=pages.filter((_,i)=>!resolvedStatus(pageStatus(i))).length;if(pending&&!confirm(`${pending} páginas têm pendências ou não foram verificadas. Exportar mesmo assim, preservando regiões não substituídas?`))return;clearExport();exportRunning=true;requestWake();exportCancelled=false;const controls=['close','prev','next','seek','batchGo','reviewGo','coverageGo','translationProfile','exportGo','originalView','translatedView','letterFont','letterScale','letterUpper'];const old=controls.map(id=>$(id).disabled);controls.forEach(id=>$(id).disabled=true);$('ocr').inert=true;$('pageStatuses').inert=true;$('stage').inert=true;$('exportCancel').hidden=false;$('exportProgress').max=pages.length;$('exportProgress').value=0;let partial=0,changed=0;try{const {default:JSZip}=await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');const zip=new JSZip();for(let i=0;i<pages.length;i++){if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent=`Preparando página ${i+1}/${pages.length}…`;const entry=pages[i],blob=await entry.get(),data=ocrCache.get(i);let out=blob,ext=entry.name.split('.').pop().toLowerCase();if(!data?.preservePage&&activeLines(data).some(l=>l.translation?.trim())){const img=new Image(),u=URL.createObjectURL(blob),c=document.createElement('canvas');try{img.src=u;await img.decode();const result=renderTranslation(img,structuredClone(data),c,true);if(result?.done){out=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Falha ao gerar PNG')),'image/png'));ext='png';changed++;}if(!result||result.done!==activeLines(data).length||activeLines(data).some(l=>l.confidence<75&&l.qualityReview!=='confirmed'))partial++;}catch(e){throw Error(`Página ${i+1}: ${e.message}`);}finally{URL.revokeObjectURL(u);c.width=c.height=1;}}else if(!resolvedStatus(pageStatus(i)))partial++;zip.file(String(i+1).padStart(Math.max(4,String(pages.length).length),'0')+'.'+ext,out);$('exportProgress').value=i+1;await new Promise(r=>setTimeout(r,0));}if(exportCancelled)throw Error('Exportação cancelada');$('exportStatus').textContent='Montando CBZ…';const meta=cbzMetadata($('name').textContent,pages.length);zip.file('ComicInfo.xml',meta.xml);const blob=await zip.generateAsync({type:'blob',compression:'STORE',mimeType:'application/vnd.comicbook+zip'});if(exportCancelled)throw Error('Exportação cancelada');const name=meta.name;exportFile=new File([blob],name,{type:'application/vnd.comicbook+zip'});exportURL=URL.createObjectURL(exportFile);$('exportSave').href=exportURL;$('exportSave').download=name;$('exportSave').hidden=false;$('exportShare').hidden=!(navigator.canShare?.({files:[exportFile]}));$('exportStatus').textContent=`Exportador 0.9.94 · ${name} · ${pages.length} páginas, ${changed} com substituições, ${partial} sem tradução ou com revisão. Original intacto.`;}catch(e){$('exportStatus').textContent=e.message;}finally{exportRunning=false;releaseWake();controls.forEach((id,i)=>$(id).disabled=old[i]);$('ocr').inert=false;$('pageStatuses').inert=false;$('stage').inert=false;$('exportCancel').hidden=true;}};
 $('exportShare').onclick=async()=>{if(!exportFile)return;try{await navigator.share({files:[exportFile],title:exportFile.name});}catch(e){if(e.name!=='AbortError')$('exportStatus').textContent='Compartilhamento indisponível. Use Baixar CBZ.';}};
 
 function region84(line){
@@ -1186,13 +1186,13 @@ let workerPhase='';let autoPageBlob=null;let autoReport=[];let autoRunning=false
 const autoYield=()=>new Promise(r=>setTimeout(r,0));
 async function autoStep(label,ms,fn){workerPhase='';const controller=new AbortController();autoController=controller;let timer,abort;try{return await Promise.race([new Promise((_,reject)=>{abort=()=>reject(Error(batchStop?'Pausa solicitada':label+(workerPhase?' · '+workerPhase:'')+' · tempo limite'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>controller.abort(),ms);}),Promise.resolve().then(()=>fn(controller.signal))]);}finally{clearTimeout(timer);controller.signal.removeEventListener('abort',abort);if(autoController===controller)autoController=null;}}
 
-async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.93');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
+async function isolatedReview(d,p,operation,signal,blob=autoPageBlob,pageIndex=index){if(!blob)throw Error('Imagem indisponível');return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('Cancelado'));return;}let worker;try{worker=new Worker('./review-worker.js?v=0.9.94');}catch(e){reject(e);return;}const finish=(err,result)=>{signal.removeEventListener('abort',abort);worker.terminate();err?reject(err):resolve(result);};const abort=()=>finish(Error('Worker interrompido'));signal.addEventListener('abort',abort,{once:true});worker.onerror=e=>finish(Error(e.message||'Falha no Worker'));worker.onmessage=e=>{
  if(e.data.phase){workerPhase=e.data.phase;if(!batchStop)auditNotice('Página '+(pageIndex+1)+' · '+workerPhase);return;}
  e.data.error?finish(Error(e.data.error)):finish(null,e.data);
 };try{worker.postMessage({rtl91,blob,data:d,operation,proposalIndex:d.coverage?.proposals?.indexOf(p)??-1,settings:Object.fromEntries(['letterFont','letterScale','letterUpper'].map(id=>[id,{value:$(id).value,checked:$(id).checked}]))});}catch(e){finish(e);}});}
 function mergeIsolated(d,result){const next=result.data;const remaining=next.coverage.proposals.map(q=>{const old=d.coverage.proposals.find(p=>p.kind===q.kind&&p.id===q.id&&p.targetKey===q.targetKey&&JSON.stringify(p.box)===JSON.stringify(q.box)&&p.original===q.original);if(old){Object.assign(old,q);return old;}return q;});d.lines=next.lines;if(next.parents91)d.parents91=next.parents91;d.coverage={...next.coverage,proposals:remaining};d.renderChecked=next.renderChecked;return result.resolved;}
 $('autoStop').onclick=()=>{if(autoRunning){batchStop='pause';$('autoStop').disabled=true;$('autoStop').textContent='Interrompendo…';auditNotice('Interrompendo revisão…');autoController?.abort();}};
-$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.93-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+$('autoDownload').onclick=()=>{const blob=new Blob([autoReport.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BabelInk-'+(autoReport[0]?.includes('triagem local')?'triagem-OCR':autoReport[0]?.includes('separação de balões')?'separacoes':'revisao')+'-0.9.94-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
 function reviewUnavailable(){
  const cause=restoringBook?'carregamento do quadrinho':confirmingRecovery?'confirmação do progresso':
   exportRunning?'exportação':activeWorker?'reconhecimento de texto':translationController?'tradução ou auditoria':batchRunning?'processamento em lote':'';
@@ -1221,7 +1221,7 @@ $('noiseScan').onclick=()=>{
    rows.push('Página '+(i+1)+' | Região '+proposalLabel91(ocrCache.get(i),p)+' | '+kind+' · '+reason+' | '+group.length+' proposta(s) | '+fragments.join(' / ').replace(/\s+/g,' '));
   }
  const summary=nPages+' páginas · '+total+' propostas em '+rows.length+' grupos';
- autoReport=['BabelInk 0.9.93 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
+ autoReport=['BabelInk 0.9.94 — triagem local de ruído do OCR','Somente texto e dados da auditoria. Sem gravação ou chamadas à IA.',summary,...Array.from(counts,([k,n])=>k+' · '+n+' grupos'),...rows];
  $('autoReport').textContent=autoReport.join('\n');$('autoReportPanel').hidden=false;$('autoReportPanel').open=true;$('autoDownload').hidden=false;
  auditNotice(summary+'. Nenhuma alteração aplicada.');
  $('autoReportPanel').scrollIntoView({block:'start'});
@@ -1241,7 +1241,7 @@ $('testSplit').onclick=async()=>{
  batchRunning=autoRunning=true;batchStop='';batchLock(true);
  button.disabled=true;$('autoReview').disabled=true;stop.hidden=false;stop.disabled=false;
  stop.textContent='Interromper teste';$('autoReportPanel').hidden=true;
- autoReport=['BabelInk 0.9.93 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
+ autoReport=['BabelInk 0.9.94 — teste sem gravação','Página '+(i+1)+' | Nenhuma alteração aplicada',
   'Recuperação '+(restoreBlocked?'bloqueada':'liberada')+' · '+recoveryMessage,$('checkpointList').textContent];
  let count=0;
  try{
@@ -1267,7 +1267,7 @@ $('testSplit').onclick=async()=>{
   auditNotice((batchStop?'Teste interrompido. ':'Teste concluído. ')+count+' propostas aprovadas na simulação. Nenhuma alteração aplicada.');
  }
 };
-$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.93 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
+$('autoReview').onclick=async()=>{if(reviewUnavailable())return;if(restoreBlocked){showRecoveryBlock();return;}const only=$('autoOnly').value.trim();if(only&&(!/^\d+$/.test(only)||Number(only)<1||Number(only)>pages.length)){auditNotice('Página de teste inválida.');return;}const targets=pages.map((_,i)=>i).filter(i=>(!only||i+1===Number(only))&&!ocrCache.get(i)?.preservePage&&ocrCache.get(i)?.coverage?.proposals?.length);if(!targets.length){auditNotice('Nenhuma proposta no intervalo selecionado.');return;}batchRunning=true;autoRunning=true;batchStop=false;batchLock(true);$('autoReview').disabled=true;$('autoStop').hidden=false;$('autoStop').disabled=false;$('autoStop').textContent='Pausar revisão automática';$('autoProgress').hidden=false;$('autoProgress').max=targets.length;$('autoProgress').value=0;$('autoDownload').hidden=true;autoReport=['BabelInk 0.9.94 — revisão automática'];let done=0,resolved=0;const reasons=new Map();try{beginRun('autoReview',targets);for(const i of targets){if(batchStop)break;auditNotice(`Revisão automática: carregando página ${i+1} · ${done}/${targets.length}`);await autoYield();try{await autoStep('Carregamento da página',25000,signal=>show(i,signal));if(index!==i||!$('page').naturalWidth||!$('page').complete||$('analyze').disabled)throw Error('Página não carregada');}catch(e){job++;autoReport.push(`Página ${i+1} | carregamento | ${e.message}`);if(batchStop)break;done++;$('autoProgress').value=done;continue;}if(batchStop)break;batchLock(true);const d=ocrCache.get(i);auditNotice(`Revisão automática: página ${i+1} · ${done}/${targets.length}`);try{auditNotice(`Página ${i+1} · reconstruindo grupos · ${done}/${targets.length}`);await autoStep('Reconstrução de grupos',60000,signal=>autoRepairGroups(d,signal));}catch(e){autoReport.push(`Página ${i+1} | reconstrução de grupos: ${e.message}`);}const initial=[...d.coverage.proposals],attempted=new Set(),noiseSeen=new Set();
  const names91=new Map(initial.map(p=>[p,proposalLabel91(d,p)]));for(const p of initial)delete p.diagnostic;
  for(const p of initial){await autoYield();if(batchStop)break;auditNotice(`Página ${i+1} · ${p.kind} ${names91.get(p)} · ${done}/${targets.length}`);if(!d.coverage.proposals.includes(p))continue;
  if(p.kind==='nontext'&&p.targetKey){
@@ -2005,7 +2005,7 @@ async function saveWholeBalloons(rows,missing=[]){
 function splitReport(rows,saved,only,missing=[]){
  const selected=rows.filter(r=>r.chosen),n=selected.reduce((v,r)=>v+r.group.length,0);
  const all=rows.reduce((v,r)=>v+r.group.length,0);
- autoReport=['BabelInk 0.9.93 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
+ autoReport=['BabelInk 0.9.94 — separação de balões · '+(only?'página '+only:'quadrinho inteiro'),
   'Análise local · '+(saved?'decisões salvas':'sem gravação'),
   new Set(rows.map(r=>r.i)).size+' páginas com separações · '+rows.length+(rows.length===1?' grupo · ':' grupos · ')+all+' propostas',
   (saved?'Grupos revisados':'Sugestões iniciais')+' · '+selected.length+' grupos · '+n+' propostas',
@@ -2906,7 +2906,7 @@ function showUsage92(){
  const more=document.createElement('details'),h=document.createElement('summary');h.textContent='Detalhes por chamada';more.append(h);
  for(const e of rows){
   const p=document.createElement('p');
-  p.textContent=[new Date(e.at).toLocaleString('pt-BR'),e.op,e.range,e.model,e.status,e.u?e.u.input+' entrada · '+e.u.output+' saída · '+quote92(e.u.input,e.u.output,e.rate):'consumo indisponível'].join(' · ');
+  p.textContent=[new Date(e.at).toLocaleString('pt-BR'),e.op,e.range,e.model,e.review94?.strategy||'',e.status,e.u?e.u.input+' entrada · '+e.u.output+' saída · '+quote92(e.u.input,e.u.output,e.rate):'consumo indisponível'].filter(Boolean).join(' · ');
   more.append(p);
  }
  root.append(more);
@@ -2918,7 +2918,7 @@ function setup92(){
  $('clear92').onclick=()=>{
   if(bookKey&&confirm('Apagar só o histórico de consumo desta obra neste dispositivo?')){
    if(!write92('bi92:usage:'+bookKey,[]))$('storage92').textContent='Não foi possível apagar.';
-   showUsage92();
+   showUsage92();$('languageGo').preview88();
   }
  };
 }
@@ -3012,11 +3012,11 @@ function lines93(r){
  return list.length?list.map(a=>'Alerta · '+a.k+' | Início · '+(a.initial?'Detectado':'—')+' | Síntese · '+a.proposal+' | '+(r.done?'Decisão':r.edit?.trim()?'Campo':'Proposta')+' · '+a.status+(a.human?' (confirmação manual)':'')):['Alertas locais · —'];
 }
 function reasoning90(model,mode,phase){
- if(model.replace(/^models\//,'')!=='gemini-3.8-flash'||mode!=='balanced')return {};
- return {thinkingConfig:{thinkingLevel:phase===1?'LOW':'MEDIUM'}};
+ if(model.replace(/^models\//,'')!=='gemini-3.8-flash'||!['balanced','economy'].includes(mode))return {};
+ return {thinkingConfig:{thinkingLevel:phase===1||mode==='economy'?'LOW':'MEDIUM'}};
 }
 function report90(rec){
- const lines=['BabelInk 0.9.93 · Revisão editorial',rec.date,rec.range,rec.meter,
+ const lines=['BabelInk 0.9.94 · Revisão editorial',rec.date,rec.range,rec.meter,
   'Regiões revisadas · '+rec.results.length+' de '+rec.eligible,'Saída total inclui raciocínio. Estimativas sujeitas à cobrança do provedor.'];
  for(const r of rec.results){
   const ref=rec.refs.get(r.id);
@@ -3025,7 +3025,7 @@ function report90(rec){
    'Situação · '+(r.done||(r.rank===4?'Preservada':'Pendente')),
    'Original reconhecido · '+r.original,'Atual no início · '+r.translation,'Independente · '+r.independent,
    'Síntese · '+r.choice.text,'Justificativa · '+r.choice.reason,'Evidência · '+(r.choice.evidence||'—'),
-   'Aviso da síntese · '+(r.warning||'—'),...lines93(r),(r.done?'Decisão · ':'Campo editável · ')+(r.final??r.edit??''));
+   ...(r.support93?['Aviso da síntese · '+r.support93]:[]),...lines93(r),(r.done?'Decisão · ':'Campo editável · ')+(r.final??r.edit??''));
  }
  return lines.join('\n');
 }
@@ -3059,18 +3059,26 @@ function setupReview82(){
  const go=$('languageGo'),out=$('languageResults'),status=$('languageStatus');
  const locked=()=>batchRunning||exportRunning||autoRunning||activeWorker||translationController||restoreBlocked||restoringBook;
  let draft=null;
- const blocks=new Map(),samples=new Map();let displayed92=null;
+ const blocks=new Map();let displayed92=null;
  let shown=null;
  const names=['Essenciais','Importantes','Recomendadas','Opcionais','Preservadas'];
  const modelId=()=>($('reviewModel88').value||$('model').value).replace(/^models\//,'');
- const mode90=()=>modelId()==='gemini-3.8-flash'&&$('reason90').value==='balanced'?'balanced':'default';
- const sampleKey=()=>modelId()+'|'+mode90();
+ const mode90=()=>modelId()==='gemini-3.8-flash'&&['balanced','economy'].includes($('reason90').value)?$('reason90').value:'default';
  function forecast(plan){
-  const m=modelId(),sample=samples.get(sampleKey())||(m==='gemini-3.8-flash'?(mode90()==='balanced'?{input:11042,output:8210,count:24}:{input:10931,output:12029,count:24}):null);
-  if(!plan.targets.length)return '';
-  if(!sample)return 'Sem amostra deste modelo. A primeira revisão completa com contagem de tokens servirá de referência. ';
-  const ratio=plan.targets.length/sample.count,a=Math.ceil(sample.input*ratio),b=Math.ceil(sample.output*ratio);
-  return 'Projeção por região · '+a+' tokens de entrada e '+b+' de saída · '+cost89(a,b)+'. ';
+  const m=modelId(),mode=mode90(),risk=$('scope88').value==='risk',n=plan.targets.length;
+  $('hint94').textContent=mode==='economy'?'Baixo nas duas etapas. Compare a fidelidade e o consumo. A economia pode variar.':mode==='balanced'?'Baixo na tradução independente e médio na síntese.':'O modelo define o raciocínio nas duas etapas.';
+  if(!n)return '';
+  const log=bookKey?read92('bi92:usage:'+bookKey,[]):[];
+  const blocks=(Array.isArray(log)?log:[]).filter(e=>e?.model===m&&e.review94?.mode===mode&&e.review94?.risk===risk&&e.sample94?.count>0&&Number.isFinite(e.sample94.input)&&Number.isFinite(e.sample94.output)).slice(0,5).map(e=>e.sample94);
+  let label='Histórico desta obra · '+blocks.length+(blocks.length===1?' bloco':' blocos');
+  if(!blocks.length){
+   if(m!=='gemini-3.8-flash')return 'Sem amostra para este modelo e modo. ';
+   label=mode==='economy'?'Referência baixo/médio até medir o econômico':'Referência inicial';
+   blocks.push(mode==='default'?{input:10931,output:12029,count:24}:{input:11127,output:8433,count:24});
+  }
+  const sum=k=>blocks.reduce((v,x)=>v+x[k],0);
+  const a=Math.ceil(sum('input')*n/sum('count')),b=Math.ceil(sum('output')*n/sum('count'));
+  return label+' · Projeção para o bloco · '+a+' tokens de entrada e '+b+' de saída · '+cost89(a,b)+'. ';
  }
  function restore(){
   if(go.disabled||!ocrCache.size)return;
@@ -3098,7 +3106,7 @@ function setupReview82(){
    if(!valid()){status.textContent='O bloco mudou. Confira a revisão antes de exportar.';return;}
    const file=new Blob(['\uFEFF',report90(rec)],{type:'text/plain;charset=utf-8'});
    const a=document.createElement('a');
-   a.href=URL.createObjectURL(file);a.download='BabelInk-revisao-0.9.93-'+rec.date.replace(/[:.]/g,'-')+'.txt';
+   a.href=URL.createObjectURL(file);a.download='BabelInk-revisao-0.9.94-'+rec.date.replace(/[:.]/g,'-')+'.txt';
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   };
   const audit=node(bar,'p','');
@@ -3282,7 +3290,7 @@ function setupReview82(){
   const capture=()=>JSON.stringify([rtl91,Array.from({length:span},(_,j)=>pageText82(ocrCache.get(i+j))),narrativeContext(i)]);
   let snapshot=capture();
   const fresh=()=>same()&&profile===profileInstruction()&&snapshot===capture();
-  const mode=mode90(),strategy=mode==='balanced'?'Baixo na tradução e médio na síntese':'Padrão do modelo';
+  const mode=mode90(),strategy=mode==='economy'?'Econômico · baixo nas duas etapas':mode==='balanced'?'Baixo na tradução e médio na síntese':'Padrão do modelo';
   const signature=JSON.stringify([i,profile,model,mode,span,targets,snapshot]);
   if(reuse&&(!draft||draft.signature!==signature||draft.doc!==docs[0][1])){reset();status.textContent='A página, o contexto ou o modelo mudou. Inicie uma nova revisão.';return;}
   if(!reuse){
@@ -3291,6 +3299,7 @@ function setupReview82(){
    reset();
   }
   shown=null;
+  const book94=bookKey,review94={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),mode,strategy,risk:selective};
   const stats={model,strategy,start:Date.now(),steps:[],attempts:0,responses:0,input:0,output:0,thoughts:0,resume:reuse};
   const controls=['reason90','apiKey','span88','scope88','reviewModel88','model','loadModels','priceIn88','priceOut88','fx92'];
   const unlock=controls.map(id=>{const el=$(id),old=el.disabled;el.disabled=true;return ()=>el.disabled=old;});
@@ -3308,7 +3317,7 @@ function setupReview82(){
     const begin=Date.now();
     let r,usage=' · tokens indisponíveis';
     try{
-     r=await retryGemini(model+':generateContent',key,{op92:phase===1?'Tradução independente':'Síntese',range92:range,method:'POST',signal:ctrl.signal,body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{...reasoning90(model,mode,phase),responseMimeType:'application/json',responseSchema:schema}})},stats);
+     r=await retryGemini(model+':generateContent',key,{op92:phase===1?'Tradução independente':'Síntese',range92:range,review94,method:'POST',signal:ctrl.signal,body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{...reasoning90(model,mode,phase),responseMimeType:'application/json',responseSchema:schema}})},stats);
      const u=r?.usageMetadata,units=units92(u);
      if(units){
       usage=' · entrada '+u.promptTokenCount+' · resposta '+(units.output-units.thoughts)+' · raciocínio '+(u.thoughtsTokenCount??'não informado');
@@ -3341,11 +3350,9 @@ function setupReview82(){
    phase=2;
    status.textContent='2/2 · Síntese editorial · '+range+'…';
    const current=rows.map(x=>{const alerts=targets.includes(x.id)?alerts93(x,x.translation):[];return {...x,...(alerts.length?{alerts}:{}),independent:independent.get(x.id)?.text.trim()}});
-   const prompt=`Faça uma síntese editorial em PT-BR. Para cada ID de targets, escreva em text a melhor tradução completa daquele trecho, confrontando o original com translation (atual) e independent (rascunho). Devolva o texto completo sem códigos.
-   Avalie alerts como hipóteses. Confira o trecho mesmo se a tradução alternativa só trocar o sinônimo sinalizado. Compare os tempos de cada oração com o original, inclusive o presente histórico. Preserve elipses, ironia, metáforas e ambiguidades sem explicar o subtexto. Reserve Sentido e Continuidade para erro demonstrável que altera fatos, relações ou interpretação. Se houver apenas preferência de estilo, mantenha a tradução atual. Evite repetições de títulos e pronomes.
-   Leia as páginas em ordem. Não transfira texto entre IDs. Evite explicitar o que o original apenas sugere. Não especifique locais ou pessoas por conjectura. Leia a cena inteira. Interprete balões sucessivos em conjunto para resolver pronomes, mas mantenha o conteúdo no ID de origem. Não atribua a voz do narrador a uma fala apenas pelo perfil. Se faltar evidência, evite atribuir identidade ou gênero.
-   Examine a frase inteira. Se cada versão resolver apenas parte do problema, combine seus acertos e reconstrua o período. Se ambas falharem, volte ao original. Revise termos estrangeiros residuais, quantificadores, relações sociais e objetos de época, sem presumir fatos. Preserve mudanças de tempo, negações, aspecto, intensidade, humor e duplo sentido. Não converta um estado passageiro em afirmação absoluta. Prefira a designação precisa para a época sem imitar sintaxe estrangeira nem rebuscar o vocabulário.
-   Se uma versão já for a melhor solução, copie-a literalmente. Em empate, simples troca de sinônimos ou dúvida sem melhoria segura, copie translation. Não force mudanças. Verifique quem fala e a quem. Mantenha nomes, títulos e tratamento de cada interlocutor conforme a cena, respeitando mudanças intencionais. Confira omissões, agentes, relações, lugar, tempo e intensidade. Não acrescente certezas ou qualificativos por elegância. Diferencie posse de administração e chegada de retorno. Em criterion use um de ${criteria.join(', ')}. Em evidence copie um trecho distintivo exato de text sem aspas externas. Em reason explique em português o efeito concreto desse trecho no sentido ou na leitura. Limite a justificativa a uma frase curta. Verifique se a justificativa sustenta o texto final.`;
+   const prompt=`Para cada ID de targets, compare o original, translation (atual) e independent (rascunho). Em text copie integralmente a melhor versão, sem códigos. Se ambas falharem, reformule. Em empate, dúvida ou mera preferência estilística, copie translation.
+   Avalie alerts como hipóteses. Preserve tempos de cada oração, presente histórico, aspecto, negação, quantificadores, intensidade, ironia e elipses. Não explicite metáforas nem invente locais, motivos ou identidades. Distinga posse de administração e chegada de retorno. Confira estrangeirismos residuais, objetos de época, nomes e tratamento de cada interlocutor no contexto, sem rebuscamento.
+   Em criterion escolha entre ${criteria.join(', ')}. Reserve Sentido e Continuidade para erros demonstráveis de interpretação, fatos ou relações. Em evidence copie trecho distintivo exato de text sem aspas externas. Em reason explique seu efeito em uma frase curta em português.`;
    const decisions=await stage(prompt,{previous,current,targets},{criterion:{type:'STRING',enum:criteria},evidence:{type:'STRING'},reason:{type:'STRING'}});
    if(!decisions||!fresh())return;
    draft=null;
@@ -3355,11 +3362,18 @@ function setupReview82(){
     const {issues,notes}=inspect90(r,r.choice.text);
     for(const a of trace93(r))if(a.status==='Inconclusivo')notes.push(a.k);
     r.technical=!r.warning&&!issues.length&&notes.length>0;
-    const issue=[...issues,...notes].join(' ');
+    const issue=[...new Set([...issues,...notes])].join(' ');
     if(issue){r.warning=[r.warning,issue].filter(Boolean).join(' ');r.kind='conferir';r.proposal='';}
     r.rank=rank89(r);
    }
-   if(!reuse&&stats.responses===2&&stats.attempts===2)samples.set(sampleKey(),{input:stats.input,output:stats.output,count:targets.length});
+   if(!reuse&&stats.responses===2&&stats.attempts===2&&book94&&bookKey===book94){
+    const key94='bi92:usage:'+book94,log=read92(key94,[]);
+    const pair=Array.isArray(log)?log.filter(e=>e?.review94?.id===review94.id):[];
+    if(pair.length===2&&pair[0].op==='Síntese'&&pair[1].op==='Tradução independente'){
+     pair[0].sample94={input:stats.input,output:stats.output,count:targets.length};
+     if(!write92(key94,log))$('storage92').textContent='Não foi possível salvar a amostra.';
+    }
+   }
    report88(stats);
    const rec={date:new Date().toISOString(),strategy,capture,snapshot,range,eligible,results,model:stats.model.replace(/^models\//,''),meter:$('meter88').textContent,
     filter:results.some(r=>r.rank!==4)?0:6,refs:new Map([...refs].map(([id,{p,local,key,parent,order}])=>[id,{p,local,key,parent,order}])),

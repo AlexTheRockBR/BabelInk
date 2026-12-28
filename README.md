@@ -1,8 +1,8 @@
-# BabelInk 0.9.93 — Consolidação editorial
+# BabelInk 0.9.94 — Otimização e estabilização
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.93 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.9.94 do app e do exportador.
 
 ## Acompanhar alertas da revisão
 
@@ -53,13 +53,15 @@ O BabelInk prioriza alertas, sentido e continuidade como essenciais. Gramática 
 
 A síntese volta a receber instruções editoriais detalhadas e solicita o texto final por extenso. Confira registro histórico, relações sociais, quantificadores e expressões idiomáticas. A classificação é uma triagem. As heurísticas são limitadas, especialmente fora do francês. O app verifica alguns resíduos de francês na síntese e sinaliza possíveis confusões de OCR como “5A”. Um aviso técnico isolado entra em Importantes. O original fica intacto. O destaque visual ignora a caixa das letras e preserva acentos. Trechos acima de 1.400 unidades de comparação somadas aparecem sem destaques.
 
-Na revisão com Gemini 3.8 Flash, o padrão passa a ser raciocínio baixo na tradução independente e médio na síntese. Você pode selecionar o padrão do provedor nesta sessão. Outros modelos conservam o padrão do provedor. As amostras de consumo são separadas por modo.
+Na revisão com Gemini 3.8 Flash, **Baixo e médio** continua sendo o padrão. O modo **Econômico · baixo e baixo (teste)** solicita raciocínio baixo nas duas etapas. A economia e a qualidade variam. Também é possível usar o padrão do provedor. Outros modelos seguem o padrão do provedor. Mudar a seleção não inicia uma consulta.
 
 Após a revisão, toque em **Exportar revisão em TXT**. O arquivo contém todos os trechos revisados do bloco, inclusive preservados e ocultos pelo filtro, versões, alertas, justificativas, decisões, duração e tokens informados por etapa. A exportação local dispensa nova consulta. O TXT inclui o conteúdo da obra. Confira antes de compartilhar. Em caso de retomada, o medidor e o TXT indicam somente o consumo da retomada. Guarde as métricas anteriores à parte.
 
 ### Tempo e consumo
 
-A projeção usa o último bloco completo sem retomada ou repetição nesta sessão. A referência inicial em modo baixo e médio no Flash 3.8 usa 11.042 tokens de entrada e 8.210 de saída em 24 regiões. A saída já inclui o raciocínio informado. Em **Conferir tarifas e estimativa**, consulte a [tarifa padrão do Flash 3.8](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). O app muda os valores em 1º de janeiro de 2027 UTC. Para exibir reais, informe o câmbio. Duas tarifas manuais em reais por milhão substituem a tabela para o modelo selecionado. Apague as duas para restaurar o automático. Outros modelos precisam de tarifas manuais. Mudanças não recalculam chamadas anteriores. Confira a cobrança no AI Studio, pois cache, impostos e outros ajustes podem alterar o total.
+A partir da v94, a projeção usa até cinco blocos recentes da obra na janela das últimas 200 chamadas locais. Cada amostra exige duas etapas concluídas com contagens completas, sem repetição ou retomada. O cálculo divide a soma dos tokens pela soma das regiões revisadas e multiplica pelo número de alvos. Só entram blocos do mesmo modelo, modo e tipo de seleção (todos ou seletiva). O contexto e a extensão dos textos podem causar desvios. Os registros anteriores continuam visíveis, sem compor a média. Limpar o histórico também remove as amostras.
+
+Até haver dados compatíveis, o Flash 3.8 nos modos baixo/médio e econômico usa a referência baixo/médio da v92 de 11.127 tokens de entrada e 8.433 de saída em 24 regiões. Essa referência não mede o desempenho do econômico. A saída já inclui o raciocínio informado. Em **Conferir tarifas e estimativa**, consulte a [tarifa padrão do Flash 3.8](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). O app muda os valores em 1º de janeiro de 2027 UTC. Para exibir reais, informe o câmbio. Duas tarifas manuais em reais por milhão substituem a tabela para o modelo selecionado. Apague as duas para restaurar o automático. Outros modelos precisam de tarifas manuais. Mudanças não recalculam chamadas anteriores. Confira a cobrança no AI Studio, pois cache, impostos e outros ajustes podem alterar o total.
 
 ### Teste sugerido
 
@@ -87,7 +89,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.9.93 — Track editorial alerts through review and export
+BabelInk 0.9.94 — Add experimental economy mode and per-book forecasts
 ```
 
 ## Histórico das versões anteriores

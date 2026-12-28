@@ -180,12 +180,12 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 <label for="scope88">Trechos a revisar</label>
 <select id="scope88"><option value="all">Todos os traduzidos</option><option value="risk">Seletiva · só com indícios de problema</option></select>
 <div id="reasonBox90" hidden><label for="reason90">Raciocínio do Gemini 3.8 Flash</label>
-<select id="reason90"><option value="default">Padrão do modelo</option><option value="balanced" selected>Baixo e médio</option></select>
-<small>Esta opção reduz o raciocínio na tradução e usa nível médio na síntese. Confira a qualidade e o consumo.</small></div>
+<select id="reason90"><option value="default">Padrão do modelo</option><option value="balanced" selected>Baixo e médio</option><option value="economy">Econômico · baixo e baixo (teste)</option></select>
+<small id="hint94">Baixo na tradução independente e médio na síntese.</small></div>
 <p id="plan88"></p>
 <details><summary>Conferir tarifas e estimativa</summary>
 <p id="rate92"></p>
-<p>Projeção pelo último bloco completo desta sessão. Para o Flash 3.8, a amostra inicial usa 24 regiões. Tarifa padrão em US$ por milhão até 31/12/2026 de 0,75 e 3,75. A partir de 01/01/2027, 1,50 e 7,50 (UTC). O raciocínio já integra a saída.</p>
+<p>Média por região dos últimos cinco blocos válidos desta obra com o mesmo modelo, modo e seleção de trechos desde a v94. Sem histórico compatível, o Flash 3.8 usa uma referência inicial de 24 regiões. A extensão dos textos e o raciocínio podem alterar o consumo. Tarifa padrão em US$ por milhão até 31/12/2026 de 0,75 e 3,75. A partir de 01/01/2027, 1,50 e 7,50 (UTC). O raciocínio já integra a saída.</p>
 <label>Câmbio opcional (R$ por US$)<input id="fx92" inputmode="decimal" placeholder="Manter em dólar" style="width:100%;box-sizing:border-box;font-size:16px"></label>
 <p>Para substituir a estimativa automática, preencha ambas as tarifas abaixo para o modelo selecionado. Apague ambas para voltar ao automático. Valores salvos neste dispositivo. Confira a cobrança no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
@@ -197,7 +197,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 <small role="status" id="storage92"></small>
 <details><summary id="flagCount92">Conferência local</summary><small>Sem API. Confira possíveis variações de tratamento e nomes, omissões e acréscimos. A análise é parcial e não altera o texto.</small><div id="flags92"></div></details>
 <details id="sequence91"  hidden><summary>Conferir ordem de leitura</summary><small>Prévia local sem uso da API. A ordem recomeça a cada página. R identifica a região e os pontos indicam suas divisões.</small><div id="sequenceRows91" style="overflow-wrap:anywhere"></div></details>
-<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.9.93 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+<button type="button" id="languageGo">Revisar em duas etapas</button><button hidden id="stop88" type="button">Cancelar revisão</button><p id="languageStatus" role="status"></p><p id="meter88"></p><div id="languageResults"></div></details><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></section><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.9.94 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -217,7 +217,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.9.93']){
+  for(const path of [src,src+'?v=0.9.94']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -282,7 +282,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
 </script>
 <script>
 (()=>{
- const current='0.9.93',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.9.94',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -315,7 +315,7 @@ html.readingNow,html.readingNow body{overflow:hidden;touch-action:pan-x pan-y pi
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.9.93" integrity="sha256-BvOqOgQ1Rha5wk+R7xNQbtagVC6DLqKCvqplVQc4M/I=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.9.94" integrity="sha256-Y38SEVxKsRaRlLp0m/v5nKtuxk5/AzgNkAWKUV8G5qo=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

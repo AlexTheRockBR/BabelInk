@@ -2,6 +2,13 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.9.94 · Otimização e estabilização
+
+- Modo econômico experimental no Gemini 3.8 Flash e síntese com instruções mais curtas.
+- Eliminação de avisos locais repetidos no TXT, com preservação dos estados de conferência.
+- Projeções pelo histórico local por obra, modelo, modo e seleção. Detalhes de consumo com identificação do modo nas novas revisões.
+- Mantidos o padrão baixo/médio e o formato do progresso da obra.
+
 ## 0.9.93 · Consolidação editorial
 
 - Orientações de fidelidade nas duas etapas e conferência local de possíveis mudanças de tempo narrativo e perda de metáforas em francês.
