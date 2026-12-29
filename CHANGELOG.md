@@ -2,6 +2,10 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.4 · Estante visual
+
+Miniaturas locais, dimensões da capa, busca por título, favoritos, filtros, ordenação e indicadores separados de leitura e tradução.
+
 ## 0.10.3 · Biblioteca pessoal
 
 Importação com cópia local, acesso por ordem de uso, retomada opcional da última obra, troca pelo cabeçalho e remoção da cópia sem apagar o projeto.

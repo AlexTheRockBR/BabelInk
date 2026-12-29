@@ -221,16 +221,36 @@ html:has(#desk102[open]){overflow:hidden}
 #shelf103 p,#shelf103 label,#tool8 .resume103{font-size:.88rem;line-height:1.4}
 .resume103{display:flex;align-items:center;gap:9px;min-height:44px}
 .resume103 input{width:20px;height:20px;accent-color:var(--gold)}
-#recent103{display:grid;gap:10px;color:var(--muted);max-height:46vh;overflow:auto}
-#recent103 article{background:var(--bg);border:1px solid var(--muted);border-radius:14px;display:flex;align-items:center;padding:4px}
-#recent103 button{border:0;box-shadow:none;background:transparent;text-align:left;padding:10px;min-height:48px}
-#recent103 button:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
-#recent103 small{display:block;font-size:.8rem;color:var(--gold);margin-top:6px}
-#recent103 button+button{width:80px;font-size:.76rem;color:var(--muted)}
+#dialog103{box-sizing:border-box;width:min(97vw,760px);padding:12px;max-height:93dvh}
+#shelf103{gap:9px;grid-template-columns:minmax(0,1fr)}
+#filters104{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+#filters104>*{box-sizing:border-box;min-width:0;width:100%;background:var(--bg);color:var(--fg);font-size:16px;border:1px solid var(--muted);border-radius:10px;padding:8px;min-height:44px}
+#filters104 input,.empty104{grid-column:1/-1}
+#recent103{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 8px;color:var(--muted);max-height:49dvh;overflow:auto;align-items:start;padding:4px 2px}
+@media(min-width:650px){#recent103{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#recent103 article{position:relative;min-width:0;overflow-wrap:anywhere}
+#recent103 .book104{display:grid;gap:4px;width:100%;background:transparent;color:var(--fg);padding:0;border:0;box-shadow:none;text-align:left;min-width:0;grid-template-columns:minmax(0,1fr)}
+.cover104{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:7px;background:var(--bg);font-size:.8rem;color:var(--muted);overflow:hidden;box-shadow:0 3px 5px #0004}
+.cover104 img{width:100%;height:100%;min-height:0;object-fit:contain}
+.active104 .cover104{outline:2px solid var(--gold)}
+#recent103 strong{font-size:.88rem;line-height:1.23;min-height:2.46em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#recent103 small,#recent103 details p{font-size:.74rem;line-height:1.35;color:var(--muted)}
+#recent103 progress{width:100%;height:5px;margin:1px 0;accent-color:var(--gold)}
+#recent103 .star104{position:absolute;top:0;right:0;min-height:44px;width:44px;padding:0;border:0;border-radius:0 7px 0 14px;background:#16141ccc;color:#edcc87;font-size:1.45rem;box-shadow:none}
+#recent103 details{border:0;background:transparent;padding:0;margin:0}
+#recent103 summary{padding:10px 0;color:var(--gold);font-size:.76rem;cursor:pointer}
+#recent103 details button{font-size:.78rem;padding:5px;min-height:44px;width:100%;white-space:normal}
+#size104{color:var(--muted);font-size:.8rem}
+#shelf103 #add103{margin:0;min-height:44px}
+#recent103 .cover104{position:relative}
+#recent103 .cover104 img{position:absolute;inset:0;display:block}
+#recent103 .book104{white-space:normal}
+#shelf103 .controls{flex-wrap:wrap}
+#dialog103 #recent103{max-height:42dvh}
 </style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="dialog103" aria-label="Biblioteca"></dialog>
 <dialog id="finder77" aria-label="Localizar cópias" style="width:min(94vw,700px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:8px">
 <button id="dismiss77" style="width:100%">Voltar ao BabelInk</button>
-<iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o BabelInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><div id="home103"><div id="shelf103"><div class="controls"><h2>Minha biblioteca</h2><button id="back103" hidden>Voltar</button></div><input id="file" type="file" hidden><button class="pick" id="add103">＋ Importar quadrinho</button><div id="recent103"></div><label class="resume103"><input type="checkbox" id="resume103">Reabrir a última obra ao iniciar</label><p>Este app guarda uma cópia neste ambiente. Mantenha o original e o backup JSON. Fechar a obra interrompe a retomada automática.</p></div></div><p><a href="./recuperacao.html" class="lookup77">Localizar cópias neste ambiente</a></p><label class="opt84"><input id="auto84" type="checkbox" autocomplete="off"> Identificar automaticamente o perfil da obra</label><p class="opt84">Se o álbum ainda não tiver perfil, envia até 5 imagens reduzidas ao Gemini na próxima importação. Pode gerar custos.</p><p id="status" role="status" aria-live="polite">CBZ / CBR · arquivo original preservado</p></section><section id="reviewCenter" hidden><div class="controls"><strong id="name"></strong><button id="close" aria-label="Fechar obra">Fechar</button></div>
+<iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o BabelInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><div id="home103"><div id="shelf103"><div class="controls"><h2>Minha biblioteca</h2><button id="back103" hidden>Voltar</button></div><input id="file" type="file" hidden><button class="pick" id="add103">＋ Importar quadrinho</button><div id="filters104"><input type="search" id="find104" placeholder="Buscar por título" aria-label="Buscar por título"><select id="filter104" aria-label="Filtrar obras"><option value="all">Todas</option><option value="star">Favoritos</option><option value="new">Sem marcador</option><option value="reading">Lendo</option><option value="end">Última página</option><option value="complete">Tradução concluída</option><option value="partial">Tradução pendente</option></select><select id="sort104" aria-label="Ordenar obras"><option value="recent">Recentes</option><option value="title">Título</option><option value="added">Importação</option></select></div><small id="size104" aria-live="polite"></small><div id="recent103"></div><label class="resume103"><input type="checkbox" id="resume103">Reabrir a última obra ao iniciar</label><p>Este app guarda uma cópia neste ambiente. Mantenha o original e o backup JSON. Fechar a obra interrompe a retomada automática.</p></div></div><p><a href="./recuperacao.html" class="lookup77">Localizar cópias neste ambiente</a></p><label class="opt84"><input id="auto84" type="checkbox" autocomplete="off"> Identificar automaticamente o perfil da obra</label><p class="opt84">Se o álbum ainda não tiver perfil, envia até 5 imagens reduzidas ao Gemini na próxima importação. Pode gerar custos.</p><p id="status" role="status" aria-live="polite">CBZ / CBR · arquivo original preservado</p></section><section id="reviewCenter" hidden><div class="controls"><strong id="name"></strong><button id="close" aria-label="Fechar obra">Fechar</button></div>
 <p id="readySummary" aria-live="polite"></p><progress id="readyBar" max="1" value="0" aria-label="Progresso da obra"></progress>
 <button class="pick" id="openReading">Ler quadrinho</button>
 <nav id="grid102" aria-label="Ferramentas da obra"><button type="button" id="jumpTranslate" data-tool="0" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11M8 2v3M5 9l6 6M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6"/></svg>Traduzir</button><button type="button" id="jumpReview" data-tool="1" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l4 4 7-8M21 12a9 9 0 1 1-5-8"/></svg>Revisar</button><button type="button" id="edit102" data-tool="2" aria-controls="editBody102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>Editar</button><button type="button" id="memory102" data-tool="3" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 5v15q5-3 10 1 5-4 10-1V5q-5-3-10 1v15M6 9h2m-2 4h2m8-4h2m-2 4h2"/></svg>Memória<span id="badge3" hidden></span></button><button type="button" id="profile102" data-tool="4" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>Perfil</button><button type="button" id="queue102" data-tool="5" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l1 1 2-3m4 2h11M3 12l1 1 2-3m4 2h11M3 18h3m4 0h11"/></svg>Pendências<span id="badge5" hidden></span></button><button type="button" id="jumpExport" data-tool="6" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M4 11v10h16V11"/></svg>Exportar</button><button type="button" id="backup102" data-tool="7" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M12 12v10m-4-4 4 4 4-4"/></svg>Backup</button><button type="button" id="settings102" data-tool="8" aria-controls="desk102"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10M8 4h4v4H8zM14 10h4v4h-4zM7 16h4v4H7z"/></svg>Ajustes</button></nav>
@@ -289,7 +309,7 @@ html:has(#desk102[open]){overflow:hidden}
 <p>Para substituir a estimativa automática, preencha ambas as tarifas abaixo para o modelo selecionado. Apague ambas para voltar ao automático. Valores salvos neste dispositivo. Confira a cobrança no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
 <label>Saída, incluindo raciocínio (R$/milhão)<input id="priceOut88" inputmode="decimal" placeholder="Opcional"></label></details>
-</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.3 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.4 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -309,7 +329,7 @@ html:has(#desk102[open]){overflow:hidden}
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.10.3']){
+  for(const path of [src,src+'?v=0.10.4']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -374,7 +394,7 @@ html:has(#desk102[open]){overflow:hidden}
 </script>
 <script>
 (()=>{
- const current='0.10.3',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.10.4',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -407,7 +427,7 @@ html:has(#desk102[open]){overflow:hidden}
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.10.3" integrity="sha256-3iHYDNJOC44W2kWjc+q4XOlx+BIXoBWgti97f44amO0=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.10.4" integrity="sha256-aNT+inDm1B7mvpGZra087Zx0AlJPvyMA+6eWYjsvQgQ=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

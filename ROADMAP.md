@@ -1,7 +1,7 @@
 # BabelInk · Roadmap de produto
 
-**Same Art. New Language.** · Atualizado em 28 de dezembro de 2026  
-Base testada em desenvolvimento · 0.10.2  |  Em validação · 0.10.3
+**Same Art. New Language.** · Atualizado em 29 de dezembro de 2026  
+Base testada em desenvolvimento · 0.10.2  |  Em validação · 0.10.4
 
 O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinhos em português brasileiro, preservando a arte, a voz dos personagens e a continuidade da história. O usuário controla o texto final e mantém acesso ao trabalho já feito. A ferramenta trabalha com os arquivos do usuário, sem oferecer catálogo de obras para distribuição.
 
@@ -15,8 +15,13 @@ Biblioteca estritamente pessoal de arquivos importados pelo leitor, sem catálog
 |---|---|---|
 | 0.10.3 | Biblioteca local e reabertura automática opcional | Alternar duas obras, recarregar e conferir marcador, tradução e memória. Fechar deve manter a biblioteca visível na próxima sessão. |
 | 0.10.4 | Capas, pesquisa, favoritos e filtros | Localizar obras e manter favoritos após reiniciar. |
-| 0.10.5 | Gerenciamento de armazenamento e recuperação | Conferir espaço, reimportação e restauração. Distinguir liberar espaço de excluir dados. |
-| 0.10.6 | Refinamentos da experiência de leitura | Validar zoom, navegação, tela cheia e retomada no iPhone e no tablet. |
+| 0.10.5 | Busca e gerenciamento de capas em alta resolução | Avaliar a solução do Minha Estante para reaproveitamento pontual. Comparar edição e resolução, confirmar a troca e permitir restauração sem alterar o original. |
+| 0.10.6 | Gerenciamento de armazenamento e recuperação | Conferir espaço, reimportação e restauração. Distinguir liberar espaço de excluir dados. |
+| 0.10.7 | Refinamentos da experiência de leitura | Validar zoom, navegação, tela cheia e retomada no iPhone e no tablet. |
+
+**Teste da 0.10.3 no iPhone em 29/12/2026** — A reabertura automática retomou Casanova na página 42, com 61/61 concluídas ou preservadas e 60/60 auditadas. Falta validar alternância entre várias obras.
+
+A prioridade é a experiência do colecionador no BabelInk. Avaliar componentes internos apenas quando atenderem à entrega em curso. Integração entre aplicativos e motores compartilhados permanecem em estudo, sem dependência para a 1.0.
 
 ## Interface 0.10.2
 

@@ -1,8 +1,14 @@
-# BabelInk 0.10.3 — Biblioteca pessoal
+# BabelInk 0.10.4 — Biblioteca pessoal
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.3 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.4 do app e do exportador.
+
+## Estante visual
+
+A estrela salva favoritos locais. Busque com ou sem acentos, filtre por marcador ou tradução e ordene por título, acesso ou importação. Para obras antigas, a ordem de importação usa o último acesso conhecido até a migração. A barra acompanha a página marcada. Chegar à última página não comprova a leitura integral.
+
+O contador de tradução inclui páginas preservadas e sem texto confirmado. O traço indica progresso desconhecido até abrir a obra. Detalhes mostra dimensões da primeira imagem, tamanho do arquivo, data de acesso e a opção de liberar espaço. A miniatura é reduzida localmente. Para obras anteriores, abra o álbum se a capa não aparecer, especialmente em CBR. Nenhuma pesquisa de imagens ocorre nesta versão.
 
 ## Minha biblioteca
 
@@ -148,7 +154,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.3 — Add a local library and resume the last open book
+BabelInk 0.10.4 — Add a visual library with covers, favorites and filters
 ```
 
 ## Histórico das versões anteriores
