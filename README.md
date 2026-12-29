@@ -1,8 +1,16 @@
-# BabelInk 0.10.2 — Painel unificado da obra
+# BabelInk 0.10.3 — Biblioteca pessoal
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.2 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.3 do app e do exportador.
+
+## Minha biblioteca
+
+Abra cada arquivo anterior uma vez no mesmo ambiente. A biblioteca guarda o CBZ ou CBR no IndexedDB e consulta o progresso pelo identificador já usado pelo app. A lista mostra primeiro os últimos acessos. Use Biblioteca no cabeçalho para trocar de álbum. A troca descarta propostas não aplicadas. A retomada não ativa análise automática nem consulta o Gemini.
+
+Fechar retorna à lista e cancela a retomada até a próxima abertura. Desmarque a opção na biblioteca ou em Ajustes para iniciar sempre na lista. Liberar espaço remove apenas a cópia do arquivo e sua linha na lista. Reimporte o original para recuperar o progresso disponível.
+
+Mantenha o arquivo original e o JSON separados. A cópia local ocupa espaço e pode ser perdida se os dados do site forem removidos. O JSON não contém o quadrinho. O Safari e o app instalado podem ter bibliotecas separadas. A abertura pode precisar de conexão para carregar o descompactador. CBR permanece experimental.
 
 ## Ferramentas da obra
 
@@ -140,7 +148,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.2 — Unify book tools and synchronize the active page
+BabelInk 0.10.3 — Add a local library and resume the last open book
 ```
 
 ## Histórico das versões anteriores

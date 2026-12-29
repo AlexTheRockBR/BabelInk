@@ -2,6 +2,10 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.3 · Biblioteca pessoal
+
+Importação com cópia local, acesso por ordem de uso, retomada opcional da última obra, troca pelo cabeçalho e remoção da cópia sem apagar o projeto.
+
 ## 0.10.2 · Painel unificado da obra
 
 - Nove atalhos, progresso compacto, contadores de referências e páginas pendentes, ajuda recolhível e retorno às ferramentas.

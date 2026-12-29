@@ -1,11 +1,22 @@
 # BabelInk · Roadmap de produto
 
 **Same Art. New Language.** · Atualizado em 28 de dezembro de 2026  
-Base testada em desenvolvimento · 0.10.0  |  Em validação · 0.10.2
+Base testada em desenvolvimento · 0.10.2  |  Em validação · 0.10.3
 
 O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinhos em português brasileiro, preservando a arte, a voz dos personagens e a continuidade da história. O usuário controla o texto final e mantém acesso ao trabalho já feito. A ferramenta trabalha com os arquivos do usuário, sem oferecer catálogo de obras para distribuição.
 
 **Fluxo do produto** — Importar → Compreender → Traduzir → Revisar → Ler → Exportar.
+
+## BabelInk Library · Requisito da 1.0
+
+Biblioteca estritamente pessoal de arquivos importados pelo leitor, sem catálogo de distribuição. Preservar a grade de nove ferramentas e o acesso pelo cabeçalho.
+
+| Versão | Entrega | Validação |
+|---|---|---|
+| 0.10.3 | Biblioteca local e reabertura automática opcional | Alternar duas obras, recarregar e conferir marcador, tradução e memória. Fechar deve manter a biblioteca visível na próxima sessão. |
+| 0.10.4 | Capas, pesquisa, favoritos e filtros | Localizar obras e manter favoritos após reiniciar. |
+| 0.10.5 | Gerenciamento de armazenamento e recuperação | Conferir espaço, reimportação e restauração. Distinguir liberar espaço de excluir dados. |
+| 0.10.6 | Refinamentos da experiência de leitura | Validar zoom, navegação, tela cheia e retomada no iPhone e no tablet. |
 
 ## Interface 0.10.2
 
@@ -16,9 +27,9 @@ Validar no iPhone a retomada do marcador, os nove atalhos, a edição junto à i
 | Horizonte | Entrega ou investigação | Critério de decisão |
 |---|---|---|
 | 0.10.0 | Memória narrativa local por obra, independente do provedor | Recuperar decisões confirmadas depois de fechar o álbum, trocar de sessão e restaurar o JSON. |
-| Obrigatório para 1.0 | Seis requisitos do Narrative Engine™, BabelInk Manual, proteção do progresso, obras longas e exportação fiel | Validar o percurso completo em obras e dispositivos distintos. Registrar erros, custos e limitações. |
+| Obrigatório para 1.0 | Seis requisitos do Narrative Engine™, BabelInk Manual, biblioteca pessoal, proteção do progresso, obras longas e exportação fiel | Validar o percurso completo em obras e dispositivos distintos. Registrar erros, custos e limitações. |
 | Candidatos antes da 1.0 | OpenRouter como segunda integração e sincronização opcional pela nuvem do usuário | Entram se passarem pelos testes abaixo sem comprometer o núcleo. A ausência de um deles não bloqueia o lançamento. |
-| Após a 1.0 | Avaliar integrações diretas com OpenAI e Anthropic, modelos locais via Ollama, etiquetas, filtros e estatísticas | Priorizar apenas demandas observadas que melhorem tradução, organização ou leitura. |
+| Após a 1.0 | Avaliar integrações diretas com OpenAI e Anthropic, modelos locais via Ollama, etiquetas avançadas e estatísticas | Priorizar apenas demandas observadas que melhorem tradução, organização ou leitura. |
 | Após a 1.0 | **BabelInk Community Lexicon** · glossários comunitários opcionais | Validar a curadoria, o uso offline e a prioridade das escolhas individuais. |
 | Pesquisa futura | Universe Memory e Canon Intelligence | Explorar relações entre séries, spin-offs, cronologias e continuidades alternativas com escopo explícito e origem verificável. |
 
@@ -79,7 +90,7 @@ A cada atualização relevante, identificar o problema do leitor, verificar se e
 | Versão 2.4.8 anuncia melhoria em quadrinhos longos | Priorizar recuperação e continuidade no Safari | Interromper um lote, reabrir e medir páginas perdidas, duplicadas ou cobradas novamente. |
 | Versão 2.4.8 anuncia sincronização em nuvem própria | Investigar continuidade do projeto entre dispositivos | Retomar na mesma página com textos, máscaras, glossário, memória e decisões preservados. |
 | Guia de tradução apresenta Gemini e OpenRouter | Avaliar provedores por função e qualidade em PT-BR | Comparar erros de sentido, intervenções humanas, tempo e custo por página aprovada. |
-| Versão 2.4.8 anuncia etiquetas, filtros e estatísticas | Adiar até identificar dificuldades de organização ou retomada | Observar quanto tempo o leitor leva para localizar e continuar uma obra. |
+| Versão 2.4.8 anuncia etiquetas, filtros e estatísticas | Implementar filtros pessoais na 0.10.4 e avaliar estatísticas depois | Observar quanto tempo o leitor leva para localizar e continuar uma obra. |
 
 Calendários de estudo, sequências de dias e métricas de aprendizagem de idiomas ficam fora do foco atual. As capturas documentam recursos anunciados. Não permitem concluir como o concorrente processa narrativas ou qual qualidade alcança.
 
