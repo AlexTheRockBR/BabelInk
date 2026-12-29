@@ -267,13 +267,37 @@ html:has(#desk102[open]){overflow:hidden}
 #hits105 button{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;text-align:left}
 #hits105 img{width:56px;max-height:88px;object-fit:contain}
 #manager105 :disabled{opacity:.55}
-</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="manager105" aria-labelledby="head105">
+#manager105 #target106{font:inherit;font-size:16px;box-sizing:border-box;width:100%;border:1px dashed var(--gold);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px;user-select:text;-webkit-user-select:text}
+#crop106{background:var(--card);color:var(--fg);border:1px solid var(--gold);border-radius:18px;width:min(96vw,540px);max-height:94dvh;padding:16px;box-sizing:border-box;overflow:auto}
+#crop106::backdrop{background:#000c}
+#crop106 p{font-size:.9rem;margin:10px 0}
+#crop106 h2{font-size:1.2rem}
+#frame106{position:relative;overflow:hidden;margin:16px auto;touch-action:none;background:#111;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#surface106{position:absolute;inset:0;transform-origin:0 0}
+#source106{width:100%;height:100%;display:block;pointer-events:none}
+#box106{position:absolute;box-sizing:border-box;outline:2px solid var(--gold);outline-offset:-2px;box-shadow:0 0 0 200vmax #000a;cursor:move;touch-action:none}
+#box106 span{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%) scale(var(--inv106,1));display:grid;place-items:center;touch-action:none}
+#box106 span:after{content:"";width:23px;height:23px;border-radius:50%;background:var(--gold);border:2px solid #17151d}
+#box106 [data-corner^=l]{left:0}#box106 [data-corner^=r]{left:100%}
+#box106 [data-corner$=t]{top:0}#box106 [data-corner$=b]{top:100%}
+#crop106 .controls{flex-wrap:wrap}#crop106 .pick{margin:0}#error106{color:var(--gold)}
+</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="crop106" aria-labelledby="title106"><div class="controls"><h2 id="title106">Editar capa</h2><button id="cancel106">Cancelar</button></div>
+<p>Arraste os cantos para recortar e o centro para mover a seleção.</p>
+<div id="frame106"><div id="surface106"><img alt="Capa em edição" draggable="false" id="source106"><div id="box106">
+<span data-corner="lt"></span><span data-corner="rt"></span><span data-corner="lb"></span><span data-corner="rb"></span></div></div></div>
+<div class="controls"><label class="resume103"><input id="zoom106" type="checkbox" checked> Zoom automático</label><small id="pixels106"></small></div>
+<div class="choice105"><button id="redo106">Reiniciar</button><button id="finish106" class="pick">Usar recorte</button></div>
+<p role="status" id="error106"></p></dialog>
+<dialog id="manager105" aria-labelledby="head105">
 <div class="controls"><h2 id="head105">Gerenciar capa</h2><button id="exit105">Voltar</button></div>
 <p id="name105"></p>
 <div class="pair105"><div><strong>Original</strong><img id="old105" alt="Capa original"><small id="dim105"></small></div>
 <div><strong id="kind105">Na estante</strong><img id="new105" alt="Capa selecionada"><small id="size105"></small></div></div>
 <p id="msg105" role="status"></p>
 <button id="use105" class="pick" disabled>Aplicar à estante</button>
+<div class="choice105"><button id="paste106">Colar imagem</button><button id="edit106">Editar capa</button></div>
+<div id="manual106" hidden><p>Toque e segure no campo e escolha Colar. Prefira copiar a imagem em vez do link.</p>
+<textarea rows="1" id="target106" aria-label="Colar imagem ou endereço direto" placeholder="Cole aqui" autocapitalize="off" spellcheck="false"></textarea></div>
 <div class="choice105"><button id="local105">Fotos ou arquivos</button><button id="reset105">Restaurar original</button></div>
 <input id="image105" type="file" accept="image/*" hidden>
 <div class="choice105"><input id="num105" type="number" inputmode="numeric" aria-label="Número da página original" min="1" value="1"><button id="page105">Usar página</button></div>
@@ -281,7 +305,7 @@ html:has(#desk102[open]){overflow:hidden}
 <h3>Buscar na internet</h3>
 <input type="search" id="query105" aria-label="Título, autor ou ISBN" placeholder="Título, autor ou ISBN">
 <div class="choice105"><button id="search105">Open Library</button><a target="_blank" rel="noopener noreferrer" id="web105">Google Imagens ↗</a></div>
-<p>Ao buscar, você compartilha a consulta com o serviço escolhido. Confira a edição e use imagens autorizadas. No Google, salve a imagem e escolha Fotos ou arquivos.</p>
+<p>Ao buscar, você compartilha a consulta com o serviço escolhido. Confira a edição e use imagens autorizadas. No Google, copie a imagem e toque em Colar imagem.</p>
 <div id="hits105"></div>
 <p>A troca fica nesta biblioteca. Para substituir a primeira página de uma cópia, marque a opção em Exportar. O original e o backup JSON permanecem intactos.</p>
 </dialog>
@@ -347,7 +371,7 @@ html:has(#desk102[open]){overflow:hidden}
 <p>Para substituir a estimativa automática, preencha ambas as tarifas abaixo para o modelo selecionado. Apague ambas para voltar ao automático. Valores salvos neste dispositivo. Confira a cobrança no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
 <label>Saída, incluindo raciocínio (R$/milhão)<input id="priceOut88" inputmode="decimal" placeholder="Opcional"></label></details>
-</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.5 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.6 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -367,7 +391,7 @@ html:has(#desk102[open]){overflow:hidden}
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.10.5']){
+  for(const path of [src,src+'?v=0.10.6']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -432,7 +456,7 @@ html:has(#desk102[open]){overflow:hidden}
 </script>
 <script>
 (()=>{
- const current='0.10.5',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.10.6',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -465,7 +489,7 @@ html:has(#desk102[open]){overflow:hidden}
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.10.5" integrity="sha256-tbTpZjPB40tK5GfbTZKwMQhzdw8e46sfG5c6+ZU2m1I=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.10.6" integrity="sha256-cmnBOLidjsgXCVZNfhYumm0HMns7DLWT7nY0g2AHSkU=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

@@ -1,8 +1,14 @@
-# BabelInk 0.10.5 — Biblioteca pessoal
+# BabelInk 0.10.6 — Biblioteca pessoal
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.5 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.6 do app e do exportador.
+
+## Colar e editar
+
+Abra Biblioteca → Capa. Copie a imagem e toque em **Colar imagem**. Se necessário, mantenha o dedo no campo e escolha Colar. Também é possível colar pelo teclado. Links diretos HTTPS pedem confirmação e dependem das permissões da origem. Se o Google copiar apenas o endereço da página, abra a imagem e copie a própria imagem.
+
+**Editar capa** abre a proposta ou, na ausência dela, a capa atual em resolução completa. Arraste os cantos e o centro. O zoom automático ajuda no ajuste fino. Reiniciar recupera o enquadramento inteiro. Cancelar mantém a proposta anterior. **Usar recorte** gera uma prévia PNG sem ampliar os pixels. Confirme em **Aplicar à estante**. Limites do recorte de 32 px por lado, 15 megapixels e 24 MB. Restaurar original volta à primeira página do álbum. A personalizada anterior é substituída ao aplicar.
 
 ## Gerenciamento de capas
 
@@ -162,7 +168,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.5 — Add reversible cover management and optional CBZ cover replacement
+BabelInk 0.10.6 — Paste and crop covers directly in the library
 ```
 
 ## Histórico das versões anteriores

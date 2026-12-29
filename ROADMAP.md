@@ -1,7 +1,7 @@
 # BabelInk · Roadmap de produto
 
 **Same Art. New Language.** · Atualizado em 29 de dezembro de 2026  
-Base testada em desenvolvimento · 0.10.2  |  Em validação · 0.10.5
+Base testada em desenvolvimento · 0.10.2  |  Em validação · 0.10.6
 
 O BabelInk ajuda leitores, colecionadores e tradutores a ler e traduzir quadrinhos em português brasileiro, preservando a arte, a voz dos personagens e a continuidade da história. O usuário controla o texto final e mantém acesso ao trabalho já feito. A ferramenta trabalha com os arquivos do usuário, sem oferecer catálogo de obras para distribuição.
 
@@ -16,10 +16,11 @@ Biblioteca estritamente pessoal de arquivos importados pelo leitor, sem catálog
 | 0.10.3 | Biblioteca local e reabertura automática opcional | Alternar duas obras, recarregar e conferir marcador, tradução e memória. Fechar deve manter a biblioteca visível na próxima sessão. |
 | 0.10.4 | Capas, pesquisa, favoritos e filtros | Localizar obras e manter favoritos após reiniciar. |
 | 0.10.5 | Busca e gerenciamento de capas em alta resolução | Avaliar a solução do Minha Estante para reaproveitamento pontual. Comparar edição e resolução, confirmar a troca e permitir restauração sem alterar o original. |
-| 0.10.6 | Gerenciamento de armazenamento e recuperação | Conferir espaço, reimportação e restauração. Distinguir liberar espaço de excluir dados. |
-| 0.10.7 | Refinamentos da experiência de leitura | Validar zoom, navegação, tela cheia e retomada no iPhone e no tablet. |
+| 0.10.6 | Colar e recortar capas | Testar colagem nativa, zoom, edição da capa salva e cancelamento no iPhone. |
+| 0.10.7 | Gerenciamento de armazenamento e recuperação | Conferir espaço, reimportação e restauração. Distinguir liberar espaço de excluir dados. |
+| 0.10.8 | Refinamentos da experiência de leitura | Validar zoom, navegação, tela cheia e retomada no iPhone e no tablet. |
 
-**0.10.5 em validação** — O teste da 0.10.4 no iPhone confirmou a capa original de Casanova com 243 × 325 px. Validar a regra de resolução reaproveitada de cover-audit.js do Minha Estante, comparação de edições, persistência, restauração e exportação com e sem troca da primeira página. A entrega seguinte continua sendo armazenamento e recuperação.
+**0.10.5** — O teste em Casanova mostrou a capa personalizada de 500 × 667 px após importação pelo Fotos. A 0.10.6 complementa o fluxo com colagem e recorte. **Histórico** — O teste da 0.10.4 no iPhone confirmou a capa original de Casanova com 243 × 325 px. Validar a regra de resolução reaproveitada de cover-audit.js do Minha Estante, comparação de edições, persistência, restauração e exportação com e sem troca da primeira página. A entrega seguinte continua sendo armazenamento e recuperação.
 
 **Teste da 0.10.3 no iPhone em 29/12/2026** — A reabertura automática retomou Casanova na página 42, com 61/61 concluídas ou preservadas e 60/60 auditadas. Falta validar alternância entre várias obras.
 
