@@ -247,7 +247,45 @@ html:has(#desk102[open]){overflow:hidden}
 #recent103 .book104{white-space:normal}
 #shelf103 .controls{flex-wrap:wrap}
 #dialog103 #recent103{max-height:42dvh}
-</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="dialog103" aria-label="Biblioteca"></dialog>
+#recent103 .star104{position:static;background:transparent;color:var(--gold);min-height:44px;width:44px;font-size:1.5rem;border-radius:10px}
+#recent103 .actions105{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#recent103 .actions105 button:not(.star104){font-size:.85rem;padding:4px;min-width:44px;min-height:44px;color:var(--gold);box-shadow:none;background:transparent;border:0}
+#recent103 .low105{color:var(--gold);font-size:.76rem}
+#manager105{box-sizing:border-box;width:min(96vw,530px);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:var(--fg);background:var(--card);border-radius:18px;border:1px solid var(--gold);padding:15px}
+#manager105::backdrop{background:#000b}
+#manager105 p,#manager105 small{font-size:.88rem;line-height:1.4;overflow-wrap:anywhere;margin:.6rem 0}
+#manager105 .controls{position:sticky;top:-15px;background:var(--card);padding:8px 0;flex-wrap:wrap;z-index:1}
+#manager105 h2{font-size:1.16rem}
+#manager105 h3{margin:15px 0 8px}
+.pair105,.choice105{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.pair105 img{display:block;width:100%;height:clamp(120px,23vh,265px);object-fit:contain;background:var(--bg);border-radius:9px;margin:6px 0}
+#manager105 input,#manager105 button,#manager105 a{box-sizing:border-box;min-width:0;min-height:44px;font-size:1rem;padding:9px;overflow-wrap:anywhere}
+#manager105 a{display:grid;place-items:center;color:var(--gold);text-align:center}
+#manager105 input{width:100%;color:var(--fg);border:1px solid var(--muted);border-radius:12px;background:var(--bg)}
+#manager105 .pick{width:100%;margin:6px 0}
+#manager105 #msg105{color:var(--gold)}
+#hits105 button{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;text-align:left}
+#hits105 img{width:56px;max-height:88px;object-fit:contain}
+#manager105 :disabled{opacity:.55}
+</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="manager105" aria-labelledby="head105">
+<div class="controls"><h2 id="head105">Gerenciar capa</h2><button id="exit105">Voltar</button></div>
+<p id="name105"></p>
+<div class="pair105"><div><strong>Original</strong><img id="old105" alt="Capa original"><small id="dim105"></small></div>
+<div><strong id="kind105">Na estante</strong><img id="new105" alt="Capa selecionada"><small id="size105"></small></div></div>
+<p id="msg105" role="status"></p>
+<button id="use105" class="pick" disabled>Aplicar à estante</button>
+<div class="choice105"><button id="local105">Fotos ou arquivos</button><button id="reset105">Restaurar original</button></div>
+<input id="image105" type="file" accept="image/*" hidden>
+<div class="choice105"><input id="num105" type="number" inputmode="numeric" aria-label="Número da página original" min="1" value="1"><button id="page105">Usar página</button></div>
+<p id="range105"></p>
+<h3>Buscar na internet</h3>
+<input type="search" id="query105" aria-label="Título, autor ou ISBN" placeholder="Título, autor ou ISBN">
+<div class="choice105"><button id="search105">Open Library</button><a target="_blank" rel="noopener noreferrer" id="web105">Google Imagens ↗</a></div>
+<p>Ao buscar, você compartilha a consulta com o serviço escolhido. Confira a edição e use imagens autorizadas. No Google, salve a imagem e escolha Fotos ou arquivos.</p>
+<div id="hits105"></div>
+<p>A troca fica nesta biblioteca. Para substituir a primeira página de uma cópia, marque a opção em Exportar. O original e o backup JSON permanecem intactos.</p>
+</dialog>
+<dialog id="dialog103" aria-label="Biblioteca"></dialog>
 <dialog id="finder77" aria-label="Localizar cópias" style="width:min(94vw,700px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:8px">
 <button id="dismiss77" style="width:100%">Voltar ao BabelInk</button>
 <iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o BabelInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><div id="home103"><div id="shelf103"><div class="controls"><h2>Minha biblioteca</h2><button id="back103" hidden>Voltar</button></div><input id="file" type="file" hidden><button class="pick" id="add103">＋ Importar quadrinho</button><div id="filters104"><input type="search" id="find104" placeholder="Buscar por título" aria-label="Buscar por título"><select id="filter104" aria-label="Filtrar obras"><option value="all">Todas</option><option value="star">Favoritos</option><option value="new">Sem marcador</option><option value="reading">Lendo</option><option value="end">Última página</option><option value="complete">Tradução concluída</option><option value="partial">Tradução pendente</option></select><select id="sort104" aria-label="Ordenar obras"><option value="recent">Recentes</option><option value="title">Título</option><option value="added">Importação</option></select></div><small id="size104" aria-live="polite"></small><div id="recent103"></div><label class="resume103"><input type="checkbox" id="resume103">Reabrir a última obra ao iniciar</label><p>Este app guarda uma cópia neste ambiente. Mantenha o original e o backup JSON. Fechar a obra interrompe a retomada automática.</p></div></div><p><a href="./recuperacao.html" class="lookup77">Localizar cópias neste ambiente</a></p><label class="opt84"><input id="auto84" type="checkbox" autocomplete="off"> Identificar automaticamente o perfil da obra</label><p class="opt84">Se o álbum ainda não tiver perfil, envia até 5 imagens reduzidas ao Gemini na próxima importação. Pode gerar custos.</p><p id="status" role="status" aria-live="polite">CBZ / CBR · arquivo original preservado</p></section><section id="reviewCenter" hidden><div class="controls"><strong id="name"></strong><button id="close" aria-label="Fechar obra">Fechar</button></div>
@@ -298,7 +336,7 @@ html:has(#desk102[open]){overflow:hidden}
 <div id="actions84" hidden><fieldset id="fields84" hidden><legend>Perfil editorial</legend></fieldset>
 <p>Os campos manuais têm prioridade. O perfil aceito acompanha os próximos pedidos de tradução e revisão enviados ao Gemini. Textos já traduzidos ficam intactos.</p>
 <button id="save84">Salvar perfil</button><button id="reset84">Descartar alterações</button></div></details>
-</div><div id="tool5" hidden><button id="localReview62" hidden>Revisar álbum sem usar IA</button><p hidden id="previewStatus68" role="status"></p><details id="pageQueue"><summary id="queueTitle">Pendências por página</summary><p id="queueHint"></p><div id="reviewQueue"></div></details><details><summary>Status por página</summary><select id="statusFilter" aria-label="Filtrar páginas"><option value="all">Todas</option><option value="review">Somente revisão e falhas</option></select><div id="pageStatuses" style="display:grid;gap:6px;max-height:320px;overflow:auto"></div></details></div><div id="tool6" hidden><h2 id="exportStep">Exportar CBZ</h2><p>Inclui todas as páginas na ordem de leitura. Regiões pendentes permanecem originais.</p><button id="exportGo" class="pick" style="width:100%">Preparar CBZ traduzido</button><progress id="exportProgress" max="1" value="0"></progress><p style="overflow-wrap:anywhere" id="exportStatus" role="status"></p><button id="exportCancel" hidden>Cancelar exportação</button><a id="exportSave" class="pick" hidden>Baixar CBZ</a><button id="exportShare" hidden>Compartilhar / Salvar em Arquivos</button></div><div id="tool7" hidden><details id="recoveryPanel"><summary>Recuperação e backup</summary>
+</div><div id="tool5" hidden><button id="localReview62" hidden>Revisar álbum sem usar IA</button><p hidden id="previewStatus68" role="status"></p><details id="pageQueue"><summary id="queueTitle">Pendências por página</summary><p id="queueHint"></p><div id="reviewQueue"></div></details><details><summary>Status por página</summary><select id="statusFilter" aria-label="Filtrar páginas"><option value="all">Todas</option><option value="review">Somente revisão e falhas</option></select><div id="pageStatuses" style="display:grid;gap:6px;max-height:320px;overflow:auto"></div></details></div><div id="tool6" hidden><h2 id="exportStep">Exportar CBZ</h2><p>Inclui todas as páginas na ordem de leitura. Regiões pendentes permanecem originais.</p><div id="coverExport105" hidden><label class="resume103"><input type="checkbox" autocomplete="off" id="include105">Substituir a página 1 pela capa personalizada neste CBZ</label><p>A página 1 e suas traduções serão omitidas nesta cópia. A quantidade de páginas não muda.</p></div><button id="exportGo" class="pick" style="width:100%">Preparar CBZ traduzido</button><progress id="exportProgress" max="1" value="0"></progress><p style="overflow-wrap:anywhere" id="exportStatus" role="status"></p><button id="exportCancel" hidden>Cancelar exportação</button><a id="exportSave" class="pick" hidden>Baixar CBZ</a><button id="exportShare" hidden>Compartilhar / Salvar em Arquivos</button></div><div id="tool7" hidden><details id="recoveryPanel"><summary>Recuperação e backup</summary>
 <p id="where77" style="color:var(--gold)"></p>
 <details><summary>Transferir progresso entre ambientes</summary>
 <p>No iPhone, o Safari e o app instalado mantêm cópias separadas. As alterações não são sincronizadas automaticamente.</p>
@@ -309,7 +347,7 @@ html:has(#desk102[open]){overflow:hidden}
 <p>Para substituir a estimativa automática, preencha ambas as tarifas abaixo para o modelo selecionado. Apague ambas para voltar ao automático. Valores salvos neste dispositivo. Confira a cobrança no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
 <label>Saída, incluindo raciocínio (R$/milhão)<input id="priceOut88" inputmode="decimal" placeholder="Opcional"></label></details>
-</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.4 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
+</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.5 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
  <div class="biStack">
   <svg viewBox="0 0 512 512" aria-hidden="true">
    <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
@@ -329,7 +367,7 @@ html:has(#desk102[open]){overflow:hidden}
  async function engineLogo78(){
   const slots=document.querySelectorAll('.engine78');
   const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.10.4']){
+  for(const path of [src,src+'?v=0.10.5']){
    try{
     const img=new Image();
     img.alt='';img.width=2172;img.height=724;
@@ -394,7 +432,7 @@ html:has(#desk102[open]){overflow:hidden}
 </script>
 <script>
 (()=>{
- const current='0.10.4',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.10.5',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -427,7 +465,7 @@ html:has(#desk102[open]){overflow:hidden}
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.10.4" integrity="sha256-aNT+inDm1B7mvpGZra087Zx0AlJPvyMA+6eWYjsvQgQ=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.10.5" integrity="sha256-tbTpZjPB40tK5GfbTZKwMQhzdw8e46sfG5c6+ZU2m1I=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

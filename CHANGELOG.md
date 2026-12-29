@@ -2,6 +2,10 @@
 
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
+## 0.10.5 · Capas personalizadas
+
+Aviso de baixa resolução, favoritos fora da arte, busca opcional, comparação, escolha de foto ou página, restauração e substituição opcional da primeira página no CBZ exportado.
+
 ## 0.10.4 · Estante visual
 
 Miniaturas locais, dimensões da capa, busca por título, favoritos, filtros, ordenação e indicadores separados de leitura e tradução.

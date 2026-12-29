@@ -1,14 +1,22 @@
-# BabelInk 0.10.4 — Biblioteca pessoal
+# BabelInk 0.10.5 — Biblioteca pessoal
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.4 do app e do exportador.
+Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.5 do app e do exportador.
+
+## Gerenciamento de capas
+
+Em Biblioteca, toque em **Capa**. A estante sinaliza imagens com lado menor abaixo de 300 px ou maior abaixo de 450 px. O aviso considera dimensões, sem avaliar nitidez. Compare a primeira página com a proposta antes de aplicar. A comparação mostra miniaturas e as dimensões reais.
+
+Use **Fotos ou arquivos**, uma página original ou pesquise por título, autor ou ISBN na Open Library. A busca externa recebe a consulta e os identificadores das capas solicitadas. Verifique edição, idioma e permissão de uso. A disponibilidade de imagens maiores depende da fonte e das permissões de acesso do navegador. Google Imagens abre em outra aba para seleção manual. Não há chamada ao Gemini.
+
+Prefira JPEG ou PNG até 24 MB. A capa personalizada fica neste ambiente e pode ser restaurada para a original. Liberar espaço remove a cópia local do álbum e sua capa personalizada. Guarde a imagem separadamente do backup JSON. A leitura mantém a primeira página original. Ao exportar, a substituição da página 1 é opcional e começa desmarcada.
 
 ## Estante visual
 
 A estrela salva favoritos locais. Busque com ou sem acentos, filtre por marcador ou tradução e ordene por título, acesso ou importação. Para obras antigas, a ordem de importação usa o último acesso conhecido até a migração. A barra acompanha a página marcada. Chegar à última página não comprova a leitura integral.
 
-O contador de tradução inclui páginas preservadas e sem texto confirmado. O traço indica progresso desconhecido até abrir a obra. Detalhes mostra dimensões da primeira imagem, tamanho do arquivo, data de acesso e a opção de liberar espaço. A miniatura é reduzida localmente. Para obras anteriores, abra o álbum se a capa não aparecer, especialmente em CBR. Nenhuma pesquisa de imagens ocorre nesta versão.
+O contador de tradução inclui páginas preservadas e sem texto confirmado. O traço indica progresso desconhecido até abrir a obra. Detalhes mostra dimensões da primeira imagem, tamanho do arquivo, data de acesso e a opção de liberar espaço. A miniatura é reduzida localmente. Para obras anteriores, abra o álbum se a capa não aparecer, especialmente em CBR. A pesquisa externa só começa por solicitação.
 
 ## Minha biblioteca
 
@@ -154,7 +162,7 @@ A versão atual é destacada em relação à síntese. A independente é destaca
 ## GitHub
 
 ```text
-BabelInk 0.10.4 — Add a visual library with covers, favorites and filters
+BabelInk 0.10.5 — Add reversible cover management and optional CBZ cover replacement
 ```
 
 ## Histórico das versões anteriores
