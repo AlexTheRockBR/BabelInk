@@ -2,7 +2,13 @@
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
-Publique os 11 arquivos na raiz do repositório. Com o álbum fechado, toque em **Verificar atualizações** e confira a versão 0.10.6 do app e do exportador.
+## Atualizações pelo GitHub
+
+As atualizações são enviadas diretamente para [main](https://github.com/AlexTheRockBR/BabelInk/commits/main/). O [GitHub Pages](https://github.com/AlexTheRockBR/BabelInk/actions) publica a raiz do repositório. O upload manual dos arquivos é dispensável.
+
+Após a publicação, salve o trabalho, feche o álbum e toque em **Verificar atualizações** no [BabelInk](https://alextherockbr.github.io/BabelInk/). Confira a versão do app e do exportador. Preserve os dados do site.
+
+Para preparar uma nova versão, use Node 20 ou superior e execute `node .github/release.mjs --prepare X.Y.Z` na raiz, substituindo X.Y.Z pelo número da versão. O comando atualiza as referências de versão e os hashes de integridade. Execute `node .github/release.mjs` para conferir os arquivos sem modificá-los. A verificação é local e o envio pelo GitHub é uma etapa separada. As instruções de upload nas notas históricas se referem ao processo anterior.
 
 ## Colar e editar
 
