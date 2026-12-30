@@ -1,4 +1,4 @@
-# BabelInk 0.10.6 — Biblioteca pessoal
+# BabelInk 0.10.7 — Biblioteca pessoal
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 
@@ -9,6 +9,12 @@ As atualizações são enviadas diretamente para [main](https://github.com/AlexT
 Após a publicação, salve o trabalho, feche o álbum e toque em **Verificar atualizações** no [BabelInk](https://alextherockbr.github.io/BabelInk/). Confira a versão do app e do exportador. Preserve os dados do site.
 
 Para preparar uma nova versão, use Node 20 ou superior e execute `node .github/release.mjs --prepare X.Y.Z` na raiz, substituindo X.Y.Z pelo número da versão. O comando atualiza as referências de versão e os hashes de integridade. Execute `node .github/release.mjs` para conferir os arquivos sem modificá-los. A verificação é local e o envio pelo GitHub é uma etapa separada. As instruções de upload nas notas históricas se referem ao processo anterior.
+
+## Biblioteca · 0.10.7
+
+Abra **Armazenamento e recuperação**. O total soma os tamanhos dos arquivos de quadrinhos presentes, sem capas, cache ou progresso. A estimativa do navegador inclui outros dados do site e pode variar. Ordene por **Maior arquivo** e use **Detalhes → Liberar espaço**. A obra aberta continua disponível em memória até ser fechada.
+
+Em **Sem arquivo**, use **Reimportar** com o mesmo original. A identificação compara tamanho e amostras do início e do fim, sem validar o conteúdo integral. A recuperação não aciona IA nem substitui o progresso. Para fichas removidas em versões anteriores ou após limpeza do navegador, use **Importar quadrinho** e, se necessário, **Backup → Comparar backup JSON sem gravar**. Mantenha uma cópia externa do original, da capa personalizada e do JSON.
 
 ## Colar e editar
 

@@ -1,5 +1,10 @@
 # BabelInk · Histórico de alterações
 
+## 0.10.7 · 30/12/2026
+
+- Biblioteca com total de arquivos, estimativa de cota, filtros de disponibilidade e ordenação por tamanho.
+- Liberar espaço mantém a ficha e a capa personalizada. Reimportar confere a identidade da obra e recupera o arquivo sem trocar a leitura ativa ou iniciar uma tradução.
+
 As versões aparecem da mais recente para a mais antiga. Os números identificam pacotes de desenvolvimento. O [roadmap](ROADMAP.md) reúne o trabalho futuro.
 
 ## 0.10.6 · Colagem e recorte de capas
