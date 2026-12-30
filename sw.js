@@ -1,6 +1,6 @@
-const version='0.10.7',cache='babelink-'+version;
-const scripts=new Map([['app.js','sha256-QtGdT4JXtvZXIzIiN9ZoX1uf9OSOJMZh3T1hH1wd+t0='],['review-worker.js','sha256-i7CeJmk6WszjXqfwKEMNCHwD7w3eODtk0foak/IopTA=']]);
-const logo='./BabelInk-Narrative-Engine.png';
+const version='0.10.8',cache='babelink-'+version;
+const scripts=new Map([['app.js','sha256-EGGcC4RJvV7qi4WriAcyk1fK2KpB4hjieiFv2ZuDnVI='],['review-worker.js','sha256-i7CeJmk6WszjXqfwKEMNCHwD7w3eODtk0foak/IopTA=']]);
+const brand=['brand/NE-022-horizontal-dark.svg', 'brand/NE-022-horizontal-light.svg', 'brand/ShinarInk-Abertura-NE022.mp4', 'brand/ShinarInk-compact-dark.svg', 'brand/ShinarInk-compact-light.svg', 'brand/ShinarInk-master-dark.svg', 'brand/ShinarInk-master-light.svg'];
 const home=new URL('./',self.location.href);
 const index=new URL('index.html',home);
 const shell=new URL('index.html?v='+version,home);
@@ -19,7 +19,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await c.addAll(['./recuperacao.html','./manifest.webmanifest','./icon.png'].map(path=>new Request(new URL(path,home),{cache:'reload'})));
  for(const [url,response] of verified)await c.put(url,response);
  await c.put(index.href,page);
- await c.add(logo).catch(()=>{});
+ await Promise.all(brand.map(path=>c.add(new Request(new URL(path,home),{cache:'reload'})).catch(()=>{})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -49,7 +49,7 @@ self.addEventListener('fetch',e=>{
    return;
   }
  }
- if(url.href===new URL(logo,self.location.href).href){
+ if(brand.some(path=>url.href===new URL(path,home).href)&&!e.request.headers.has('Range')){
   e.respondWith(caches.open(cache).then(c=>c.match(e.request)).catch(()=>null).then(hit=>hit||fetch(e.request)));return;
  }
  e.respondWith(fetch(e.request).catch(async()=>{const c=await caches.open(cache);return (await c.match(e.request))||Response.error();}));

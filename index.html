@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>BabelInk</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><title>ShinarInk</title><style>
 :root{color-scheme:dark;--bg:#17151d;--card:#25222e;--fg:#f5f0e8;--muted:#b9b1c1;--gold:#d7ba85}body.light{color-scheme:light;--bg:#f7f4ee;--card:#fff;--fg:#25222e;--muted:#625b69;--gold:#805b27}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}main{max-width:850px;margin:auto}header{display:flex;align-items:center;gap:12px;padding:22px 0}h1,h2,p{margin:0}h1{font-size:27px}small,p{color:var(--muted)}button,.pick{font:inherit;border:0;border-radius:12px;padding:13px;background:var(--card);color:var(--fg);cursor:pointer}button:disabled{opacity:.4} .pick{display:block;text-align:center;background:var(--gold);color:var(--bg);font-weight:700;margin:20px 0}section{background:var(--card);border-radius:18px;padding:18px;margin:12px 0}#reader{padding:8px}#page{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#111;border-radius:8px}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.controls button{background:var(--bg)}input[type=range]{width:100%;accent-color:var(--gold)}#status{overflow-wrap:anywhere;white-space:pre-wrap}#name{overflow-wrap:anywhere}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}header button{margin-left:auto} [hidden]{display:none!important} .logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:28px}
 #stage{position:relative}#page{max-height:none}#regions{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#regions rect{fill:#d7ba8520;stroke:#d7ba85;stroke-width:2;vector-effect:non-scaling-stroke}select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:10px;padding:10px;width:100%;margin:8px 0}textarea{min-height:70px}progress{width:100%;accent-color:var(--gold)}#ocr .pick{width:100%}#results article{border-top:1px solid var(--muted);padding:12px 0}#ocrStatus{white-space:pre-wrap}header{padding-top: max(22px,env(safe-area-inset-top))}#stage.marking{touch-action:none}#regions rect.manual{stroke:#72d9ac;fill:#72d9ac22}#results textarea{min-height:100px;resize:vertical;overflow-y:auto}#regions polygon{fill:#d7ba8520;stroke:#d7ba85;stroke-width:2;vector-effect:non-scaling-stroke}#regions .target{pointer-events:auto;cursor:pointer}#stage.marking #regions .target{pointer-events:none}#regions .selected{stroke:#72d9ac;stroke-width:3}#regions text{font:bold 22px system-ui;fill:#fff;stroke:#17151d;stroke-width:3;paint-order:stroke;pointer-events:none}#stage.masks #regions .target{fill:#72d9ac88}#results textarea{max-height:none;height:auto;overflow:hidden;resize:none;display:block}#results article.active{outline:2px solid var(--gold);border-radius:8px}#results article button{margin:4px 4px 4px 0;background:var(--bg)}#translatedPage{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;pointer-events:none}#stage.translated #regions{visibility:hidden}#viewControls{flex-wrap:wrap}#previewStatus{font-size:13px}#viewControls{background:var(--bg);padding:4px;border-radius:14px;flex-wrap:nowrap}#viewControls button{flex:1}#viewControls button[aria-pressed="true"]{background:#d7ba85;color:#17151d;font-weight:700}#viewControls button[aria-pressed="true"]::before{content:"✓ ";}#viewState{text-align:center;font-size:13px}#exportSave{display:block;text-decoration:none}#stage.proposalAdjust{outline:3px solid #72d9ac;touch-action:none}#stage.proposalAdjust::after{content:"Arraste para delimitar o balão";position:absolute;top:0;left:0;background:#17151d;color:#72d9ac;padding:5px;pointer-events:none}details>summary{cursor:pointer;padding:12px 0;font-weight:600}details[open]>summary{margin-bottom:8px}#batch h2{font-size:20px;margin-top:12px}#ocr h2{font-size:20px}#batch hr{opacity:.25}button{min-height:44px} #reviewCenter h3{font-size:16px;margin:16px 0 6px}.workflow{display:flex;gap:6px;margin:12px 0}.workflow button{flex:1;background:var(--bg);padding:10px 4px;font-size:14px}#reviewQueue{display:grid;gap:6px;max-height:240px;overflow:auto;margin:8px 0}#reviewQueue button,#nextIssue{background:var(--bg);text-align:left}#nextIssue{width:100%;text-align:center;color:var(--gold)}#currentReview{margin:8px 0}#coverageDetails article button{background:var(--bg);margin:4px 4px 4px 0}#reviewCenter h2{font-size:20px} 
 html,body{max-width:100%;overflow-x:clip}button,summary,.pick{touch-action:manipulation}input,select,textarea{font-size:16px!important;max-width:100%;box-sizing:border-box}button[aria-busy=true]{opacity:.75;pointer-events:none}#actionFeedback{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;background:var(--bg);color:var(--fg);border:1px solid var(--gold);border-radius:12px;padding:12px;pointer-events:none}#guidedReview{border:1px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}#guidedReview canvas{width:100%;height:auto;display:block;border-radius:8px}.guidedActions{display:flex;flex-wrap:wrap;gap:6px}.guidedActions button{flex:1 1 40%}#readerViewport{overflow:auto;max-width:100%;touch-action:pan-x pan-y}#readerZoomControls{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}#readerZoomControls button{padding:8px}#guidedReview[hidden],#actionFeedback[hidden]{display:none}
@@ -59,36 +59,29 @@ button:not(:disabled),.pick{border:1px solid var(--muted);box-shadow:0 2px 0 #00
 #splitBody{touch-action:pan-y}
 @media(max-height:480px){#reviewTabs{clear:none;margin-right:84px}#reviewTabs button{font-size:12px;padding:4px}#splitDialog #splitSummary{margin:0!important;font-size:12px}}
 footer .engine-brand{margin:0 auto 14px;max-width:288px}
-.engine78{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:3/1;overflow:hidden;border-radius:12px;background:#14121d;color:#fff1d2;text-align:center;font:750 clamp(17px,6vw,27px)/1.15 system-ui}
-.engine78 small{display:block;color:#dfc287;font:650 .43em/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase}
-.engine78 img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 #importPanel .lookup77{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 #importPanel #status{font-size:.88rem;line-height:1.45}
 #mode77{font-size:.85rem;color:var(--gold);margin:-.3rem 0 .9rem;line-height:1.45}
 footer .engine-brand figcaption{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.5}
 #brandOpening[hidden]{display:none!important}
 #brandOpening{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;color:#f5f0e8;background:radial-gradient(ellipse at 50% 35%,#292331,#15141c 66%);animation:biOut .32s 2.56s both}
-.biStack{text-align:center;display:grid;justify-items:center;gap:clamp(8px,2vh,18px)}
-.biStack svg{width:min(36vw,21vh,152px);overflow:visible}
-.biFrame{animation:biIn .45s .53s both}
-.biSeal{animation:biIn .15s 1.13s both}
-.biName{font:750 min(13vw,8vh,60px)/1.12 -apple-system,system-ui,sans-serif;letter-spacing:-.045em;animation:biLift .47s .97s both}
-.biTech{display:grid;justify-items:center;gap:3px;color:#c5becb;font:400 min(3.6vw,2.6vh,14px)/1.3 system-ui;animation:biLift .46s 1.36s both;margin-top:2vh}
-.biMotto{color:var(--gold);font:500 min(4.2vw,3vh,18px)/1.3 system-ui;animation:biLift .47s .97s both}.biTech .engine78{width:min(53vw,29vh,215px);border-radius:9px;font-size:min(6vw,5vh,24px)}
-.biSeal{clip-path:inset(6% round 17%)}
+#brandOpening{background:#17151d}
+#movie108{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#still108{display:grid;justify-items:center;gap:16px;width:min(74vw,46vh,340px);color:#d7ba85}
+#still108 img{width:100%}
+#still108 img:last-child{width:62%;margin-top:4vh}
+header>div{min-width:0;text-align:center}
+header h1{margin:0;line-height:1}
+header h1 img{display:block;width:clamp(130px,44vw,190px);max-width:100%;height:auto;margin:auto}
+header small{font-size:clamp(11px,3.1vw,14px);white-space:nowrap}
+footer .engine-brand img{display:block;width:min(220px,70vw);margin:auto}
+body:not(.light) .sig-light,body.light .sig-dark{display:none}
+header h1 img{aspect-ratio:526/136}
+
 #biSkip{position:absolute;top:calc(8px + env(safe-area-inset-top));right:14px;width:auto;min-height:44px;background:transparent;color:#ddd4c3;border:0;box-shadow:none;font-size:14px}
 #biReplay{display:block;width:auto;margin:8px auto 0;padding:10px 14px;background:transparent;color:var(--gold);font-size:13px;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
-@keyframes biIn{from{opacity:0}to{opacity:1}}
-@keyframes biLift{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes biOut{from{opacity:1}to{opacity:0}}
-@media(prefers-reduced-motion:reduce){#brandOpening,#brandOpening *{animation:none!important}}
 #missingList textarea{display:block;box-sizing:border-box;width:100%;font:16px/1.45 system-ui;background:var(--bg);color:var(--fg);border:1px solid var(--muted);border-radius:10px;padding:10px;margin:6px 0;resize:vertical}
 #missingList textarea+button{width:100%;margin-bottom:8px}
-.biPair{display:inline-block;position:relative;width:.81em;height:.74em;vertical-align:baseline;margin:0 .04em 0 .035em;letter-spacing:0;line-height:1}
-.biPair span{position:absolute;inset:0;opacity:0}
-.biPair::before,.biPair::after{content:"";position:absolute;box-sizing:border-box;bottom:0;height:100%}
-.biPair::before{left:0;width:.26em;border-left:.147em solid currentColor;border-bottom:.124em solid currentColor;border-bottom-left-radius:.15em}
-.biPair::after{right:0;width:.39em;height:97%;border-block:.115em solid currentColor;background:linear-gradient(currentColor,currentColor) center/ .147em 100% no-repeat}
 #reviewCenter #openReading{width:100%;margin-top:14px}
 #reviewCenter .workflow{margin:4px 0 10px}
 #reviewCenter details{margin-block:8px}
@@ -286,7 +279,8 @@ html:has(#desk102[open]){overflow:hidden}
 #box106 [data-corner^=l]{left:0}#box106 [data-corner^=r]{left:100%}
 #box106 [data-corner$=t]{top:0}#box106 [data-corner$=b]{top:100%}
 #crop106 .controls{flex-wrap:wrap}#crop106 .pick{margin:0}#error106{color:var(--gold)}
-</style></head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="crop106" aria-labelledby="title106"><div class="controls"><h2 id="title106">Editar capa</h2><button id="cancel106">Cancelar</button></div>
+</style><!-- BabelInk 0.10.8 · Prévia de desenvolvimento -->
+</head><body><main><header><img class="logo" src="icon.png" alt=""><div><h1 aria-label="ShinarInk"><picture class="sig-dark"><source media="(max-width:440px)" srcset="brand/ShinarInk-compact-dark.svg"><img src="brand/ShinarInk-master-dark.svg" alt="ShinarInk"></picture><picture class="sig-light"><source media="(max-width:440px)" srcset="brand/ShinarInk-compact-light.svg"><img src="brand/ShinarInk-master-light.svg" alt="ShinarInk"></picture></h1><small>Same Art. New Language.</small></div><button id="theme" aria-label="Alternar tema">◐</button></header><div id="bar103"><div id="mode77"></div><button id="library103"><svg aria-hidden="true" width="19" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1z"/></svg>Biblioteca</button></div><p id="notice103" hidden role="status"></p><dialog id="crop106" aria-labelledby="title106"><div class="controls"><h2 id="title106">Editar capa</h2><button id="cancel106">Cancelar</button></div>
 <p>Arraste os cantos para recortar e o centro para mover a seleção.</p>
 <div id="frame106"><div id="surface106"><img alt="Capa em edição" draggable="false" id="source106"><div id="box106">
 <span data-corner="lt"></span><span data-corner="rt"></span><span data-corner="lb"></span><span data-corner="rb"></span></div></div></div>
@@ -316,8 +310,8 @@ html:has(#desk102[open]){overflow:hidden}
 </dialog>
 <dialog id="dialog103" aria-label="Biblioteca"></dialog>
 <dialog id="finder77" aria-label="Localizar cópias" style="width:min(94vw,700px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:8px">
-<button id="dismiss77" style="width:100%">Voltar ao BabelInk</button>
-<iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o BabelInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><div id="home103"><div id="shelf103"><div class="controls"><h2>Minha biblioteca</h2><button id="back103" hidden>Voltar</button></div><input id="file" type="file" hidden><button class="pick" id="add103">＋ Importar quadrinho</button><details id="storage107"><summary>Armazenamento e recuperação</summary>
+<button id="dismiss77" style="width:100%">Voltar ao ShinarInk</button>
+<iframe title="Busca local de cópias" id="frame77" style="display:block;border:0;width:100%;height:72vh;height:72dvh"></iframe></dialog><section id="bootError81" hidden role="alert"><h2>Falha ao carregar o ShinarInk</h2><p>Confira a conexão e tente novamente. Mantenha os dados do app.</p><button type="button" onclick="location.reload()">Tentar novamente</button></section><section id="importPanel"><div id="home103"><div id="shelf103"><div class="controls"><h2>Minha biblioteca</h2><button id="back103" hidden>Voltar</button></div><input id="file" type="file" hidden><button class="pick" id="add103">＋ Importar quadrinho</button><details id="storage107"><summary>Armazenamento e recuperação</summary>
 <strong id="total107"></strong><p id="quota107"></p>
 <p>Liberar espaço remove só o arquivo local. A capa, o favorito, o marcador e o trabalho editorial ficam neste ambiente. Guarde o original e o backup JSON fora do app antes de liberar espaço.</p>
 <p>Para recuperar, toque em Reimportar e escolha o mesmo arquivo. Se faltar progresso, abra Backup na obra e use Comparar backup JSON sem gravar antes de restaurar.</p>
@@ -329,9 +323,9 @@ html:has(#desk102[open]){overflow:hidden}
 <details id="help102"><summary>Ajuda e próximo passo</summary><p id="nextAction"></p><p>Os atalhos usam a página exibida abaixo. Para trabalhar em lote, confira o intervalo antes de iniciar. O editor fica junto à imagem. A memória e o perfil pertencem à obra.</p></details>
 <button id="notice102" hidden></button></section>
 <section id="reader" hidden><div id="readerZoomControls"><button id="readerZoomOut">−</button><span id="readerZoomValue">100%</span><button id="readerZoomIn">+</button><button id="readerZoomReset">Ajustar à tela</button></div><div id="readerViewport"><div id="stage"><img id="page" alt="Página do quadrinho"><canvas id="translatedPage" hidden></canvas><svg id="regions" aria-hidden="true"></svg></div></div><div class="controls"><button id="prev">‹ Anterior</button><span id="count"></span><button id="next">Próxima ›</button></div><div class="controls" id="viewControls"><button id="originalView" aria-pressed="true">Original</button><button id="translatedView" aria-pressed="false" disabled>Traduzida</button></div><p id="viewState" role="status">Exibindo página original</p><input id="seek" type="range" min="1" value="1" aria-label="Ir para página"><button id="returnTools102">Voltar às ferramentas ↑</button></section>
-<section id="ocr"><div id="editBody102" hidden><div class="top102"><strong id="editTitle102">Editar</strong><button id="closeEdit102">Fechar editor</button></div><section id="guidedReview" hidden></section><p id="currentReview"></p><p>Use as ferramentas abaixo somente se precisar corrigir esta página.</p><details id="pageTools"><summary>OCR, máscaras e ordem de leitura</summary><label for="lang">Idioma original</label><select id="lang"><option value="auto">Automático (experimental)</option><option value="fra">Francês</option><option value="eng">Inglês</option><option value="spa">Espanhol</option><option value="ita">Italiano</option><option value="por">Português</option></select><p>Detecte regiões claras automaticamente ou marque os balões na imagem.</p><div class="controls"><button id="mark">Marcar balão</button><button id="erase">Limpar regiões</button></div><button id="maskToggle">Visualizar máscaras</button><p id="hint"></p><label for="dir91">Ordem de leitura da obra</label><select id="dir91"><option value="ltr">Esquerda para a direita</option><option value="rtl">Direita para a esquerda</option></select><button id="analyze" class="pick" disabled>Analisar regiões</button><button id="cancelOCR" hidden>Cancelar análise</button><progress id="progress" max="1" value="0" hidden></progress><p id="ocrStatus" role="status"></p></details><button id="preservePage" type="button">Preservar página original (capa ou arte)</button><details id="lettering"><summary>Ajustes de lettering</summary><label for="letterFont">Estilo</label><select id="letterFont"><option value="auto">Automático (quando identificado)</option><option value="ink" selected>BabelInk Traço · caixa alta</option><option value="comic">Quadrinhos (se disponível)</option><option value="clean">Editorial regular</option><option value="classic">Clássico itálico</option></select><label for="letterScale">Tamanho máximo da fonte</label><input id="letterScale" type="range" min="70" max="100" value="100"><output id="letterValue">100%</output><label><input type="checkbox" id="letterUpper" checked> Caixa alta</label></details><p id="previewStatus" role="status"></p><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></div></section>
+<section id="ocr"><div id="editBody102" hidden><div class="top102"><strong id="editTitle102">Editar</strong><button id="closeEdit102">Fechar editor</button></div><section id="guidedReview" hidden></section><p id="currentReview"></p><p>Use as ferramentas abaixo somente se precisar corrigir esta página.</p><details id="pageTools"><summary>OCR, máscaras e ordem de leitura</summary><label for="lang">Idioma original</label><select id="lang"><option value="auto">Automático (experimental)</option><option value="fra">Francês</option><option value="eng">Inglês</option><option value="spa">Espanhol</option><option value="ita">Italiano</option><option value="por">Português</option></select><p>Detecte regiões claras automaticamente ou marque os balões na imagem.</p><div class="controls"><button id="mark">Marcar balão</button><button id="erase">Limpar regiões</button></div><button id="maskToggle">Visualizar máscaras</button><p id="hint"></p><label for="dir91">Ordem de leitura da obra</label><select id="dir91"><option value="ltr">Esquerda para a direita</option><option value="rtl">Direita para a esquerda</option></select><button id="analyze" class="pick" disabled>Analisar regiões</button><button id="cancelOCR" hidden>Cancelar análise</button><progress id="progress" max="1" value="0" hidden></progress><p id="ocrStatus" role="status"></p></details><button id="preservePage" type="button">Preservar página original (capa ou arte)</button><details id="lettering"><summary>Ajustes de lettering</summary><label for="letterFont">Estilo</label><select id="letterFont"><option value="auto">Automático (quando identificado)</option><option value="ink" selected>ShinarInk Traço · caixa alta</option><option value="comic">Quadrinhos (se disponível)</option><option value="clean">Editorial regular</option><option value="classic">Clássico itálico</option></select><label for="letterScale">Tamanho máximo da fonte</label><input id="letterScale" type="range" min="70" max="100" value="100"><output id="letterValue">100%</output><label><input type="checkbox" id="letterUpper" checked> Caixa alta</label></details><p id="previewStatus" role="status"></p><details><summary>Propostas de cobertura desta página</summary><div id="coverageDetails"></div></details><details id="regionTools"><summary>Editar textos e regiões</summary><div id="results"></div></details></div></section>
 <dialog id="desk102" aria-labelledby="title102"><div class="top102"><strong id="title102"></strong><button id="back102">Voltar</button></div>
-<section id="batch" hidden><div id="shared102"><progress id="translationProgress" hidden aria-label="Tradução em andamento"></progress><button id="cancelTranslation" hidden>Cancelar tradução</button><p id="translationStatus" role="status"></p><div id="batchInfo102"><div class="controls"><button id="batchPause" disabled>Pausar</button><button id="batchCancel" disabled>Cancelar</button></div><progress id="batchProgress" max="1" value="0"></progress><p id="batchStatus" role="status"></p><p id="batchSummary"></p></div></div><div id="tool0" hidden><button id="translate" class="pick" disabled>Traduzir regiões pendentes para PT-BR</button><button id="settingsLink102">Configurar API e modelos</button><button id="ocr102">Reconhecer texto e ajustar regiões</button><h2>Tradução em lote</h2><p>Traduza todas as páginas ou retome de onde parou.</p><details><summary>Opções de processamento</summary><label><input type="checkbox" id="keepAwake" checked> Manter tela ligada durante processamento</label><p id="wakeStatus" role="status">Proteção em espera.</p><details><summary>Histórico de processamento</summary><div id="runHistory"></div></details><p>Escolha o intervalo. Mantenha o Safari aberto e a tela ativa. Páginas traduzidas são ignoradas ao retomar.</p><label>De <input id="batchStart" type="number" min="1" value="1" style="width:80px"></label> <label>Até <input id="batchEnd" type="number" min="1" value="1" style="width:80px"></label></details><button id="batchGo" class="pick" style="width:100%">Iniciar / retomar tradução</button></div><div id="tool1" hidden><details id="languagePanel"><summary id="languageTitle">Revisão linguística da página</summary><p>BabelInk Narrative Engine™</p><p>Primeiro o Gemini traduz os originais. Depois compara as versões. Enviamos textos do bloco e até 60 trechos das quatro páginas anteriores, com traduções só na segunda etapa. Cada tentativa pode gerar custos. As propostas ficam disponíveis ao navegar com o álbum aberto. Fechar ou recarregar descarta as pendências. Só Aplicar alteração muda o texto.</p><label for="span88">Páginas por revisão</label>
+<section id="batch" hidden><div id="shared102"><progress id="translationProgress" hidden aria-label="Tradução em andamento"></progress><button id="cancelTranslation" hidden>Cancelar tradução</button><p id="translationStatus" role="status"></p><div id="batchInfo102"><div class="controls"><button id="batchPause" disabled>Pausar</button><button id="batchCancel" disabled>Cancelar</button></div><progress id="batchProgress" max="1" value="0"></progress><p id="batchStatus" role="status"></p><p id="batchSummary"></p></div></div><div id="tool0" hidden><button id="translate" class="pick" disabled>Traduzir regiões pendentes para PT-BR</button><button id="settingsLink102">Configurar API e modelos</button><button id="ocr102">Reconhecer texto e ajustar regiões</button><h2>Tradução em lote</h2><p>Traduza todas as páginas ou retome de onde parou.</p><details><summary>Opções de processamento</summary><label><input type="checkbox" id="keepAwake" checked> Manter tela ligada durante processamento</label><p id="wakeStatus" role="status">Proteção em espera.</p><details><summary>Histórico de processamento</summary><div id="runHistory"></div></details><p>Escolha o intervalo. Mantenha o Safari aberto e a tela ativa. Páginas traduzidas são ignoradas ao retomar.</p><label>De <input id="batchStart" type="number" min="1" value="1" style="width:80px"></label> <label>Até <input id="batchEnd" type="number" min="1" value="1" style="width:80px"></label></details><button id="batchGo" class="pick" style="width:100%">Iniciar / retomar tradução</button></div><div id="tool1" hidden><details id="languagePanel"><summary id="languageTitle">Revisão linguística da página</summary><p>ShinarInk Narrative Engine™</p><p>Primeiro o Gemini traduz os originais. Depois compara as versões. Enviamos textos do bloco e até 60 trechos das quatro páginas anteriores, com traduções só na segunda etapa. Cada tentativa pode gerar custos. As propostas ficam disponíveis ao navegar com o álbum aberto. Fechar ou recarregar descarta as pendências. Só Aplicar alteração muda o texto.</p><label for="span88">Páginas por revisão</label>
 <select id="span88"><option value="1">Página atual</option><option value="2">Atual e próxima</option><option value="3">Atual e duas seguintes</option></select>
 <label for="scope88">Trechos a revisar</label>
 <select id="scope88"><option value="all">Todos os traduzidos</option><option value="risk">Seletiva · só com indícios de problema</option></select>
@@ -381,52 +375,21 @@ html:has(#desk102[open]){overflow:hidden}
 <p>Para substituir a estimativa automática, preencha ambas as tarifas abaixo para o modelo selecionado. Apague ambas para voltar ao automático. Valores salvos neste dispositivo. Confira a cobrança no AI Studio.</p>
 <label>Entrada (R$/milhão)<input id="priceIn88" inputmode="decimal" placeholder="Opcional"></label>
 <label>Saída, incluindo raciocínio (R$/milhão)<input id="priceOut88" inputmode="decimal" placeholder="Opcional"></label></details>
-</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span><figcaption>Tecnologia em desenvolvimento</figcaption></figure>BabelInk 0.10.7 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do BabelInk" aria-modal="true">
- <div class="biStack">
-  <svg viewBox="0 0 512 512" aria-hidden="true">
-   <rect x="39" y="39" width="434" height="434" rx="82" fill="#25222e" stroke="#d7ba85" stroke-width="8" class="biFrame"/>
-   <path id="biBubble" d="M330 320 H414 V123 H98 V385 L153 318 H98" fill="none" stroke="#d7ba85" stroke-width="9" stroke-linejoin="round"/>
-   <g id="biNib"><path fill="#d7ba85" d="M256 75 L366 220 L263 420 V258 A27 27 0 1 0 249 258 V420 L147 220 Z"/></g>
-   <image href="icon.png" width="512" height="512" class="biSeal"/>
-  </svg>
-  <div class="biName" aria-label="BabelInk">Babe<span class="biPair"><span>lI</span></span>nk</div>
-  <div class="biMotto">Same Art. New Language.</div>
-  <div class="biTech"><span class="engine78" role="img" aria-label="BabelInk Narrative Engine™"><span aria-hidden="true">BabelInk<small>Narrative Engine™</small></span></span></div>
- </div>
+</div></section></dialog><section id="intro" hidden><h2>Reconhecimento de texto</h2><p>Extraia e revise os diálogos localmente. Traduza os textos com Gemini. Visualize a tradução sobre a arte. Exporte o quadrinho em CBZ.</p></section><footer><figure class="engine-brand"><img class="sig-dark" src="brand/NE-022-horizontal-dark.svg" alt="Narrative Engine"><img class="sig-light" src="brand/NE-022-horizontal-light.svg" alt="Narrative Engine"><figcaption>Tecnologia em desenvolvimento</figcaption></figure>ShinarInk 0.10.8 · Prévia de desenvolvimento<div id="engine81" role="status">Carregando exportador…</div><div><button id="check79" type="button" style="margin-top:12px;color:var(--gold);background:var(--bg);font-size:14px">Verificar atualizações</button><p id="release79" role="status"></p></div><button id="biReplay" type="button">Rever abertura</button></footer></main><div id="brandOpening" hidden role="dialog" aria-label="Abertura do ShinarInk" aria-modal="true">
+ <div id="still108"><img src="brand/ShinarInk-master-dark.svg" alt="ShinarInk">Same Art. New Language.<img src="brand/NE-022-horizontal-dark.svg" alt="Narrative Engine"></div>
+ <video id="movie108" muted playsinline preload="none" aria-hidden="true" hidden></video>
  <button type="button" id="biSkip">Pular</button>
 </div>
 <script>
 (()=>{
- // Share one decoded logo across the opening and footer. Failed images stay detached.
- async function engineLogo78(){
-  const slots=document.querySelectorAll('.engine78');
-  const src='BabelInk-Narrative-Engine.png';
-  for(const path of [src,src+'?v=0.10.7']){
-   try{
-    const img=new Image();
-    img.alt='';img.width=2172;img.height=724;
-    await new Promise((resolve,reject)=>{
-     img.onload=resolve;img.onerror=reject;img.src=path;
-    });
-    if(img.decode)await img.decode();
-    if(!img.naturalWidth||!img.naturalHeight)continue;
-    const copy=img.cloneNode();
-    if(copy.decode)await copy.decode();
-    else if(!copy.complete||!copy.naturalWidth)continue;
-    slots[0].replaceChildren(copy);
-    slots[1].replaceChildren(img);
-    return;
-   }catch{}
-  }
- }
- if(document.querySelectorAll)void engineLogo78();
+ const movie=document.getElementById('movie108'),still=document.getElementById('still108');
  const el=document.getElementById('brandOpening'),skip=document.getElementById('biSkip');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const key='babelink-opening-session';
- let frame,timeout,previous;
+ let cycle=0,timeout,previous;
  function finish(){
   if(el.hidden)return;
-  el.hidden=true;cancelAnimationFrame(frame);clearTimeout(timeout);
+  el.hidden=true;cycle++;movie.pause();movie.hidden=true;still.style.visibility="visible";clearTimeout(timeout);
   document.querySelector('main').inert=false;
   document.removeEventListener('keydown',keys);
   if(previous?.isConnected)previous.focus({preventScroll:true});
@@ -435,25 +398,21 @@ html:has(#desk102[open]){overflow:hidden}
  function play(replay){
   if(!el.hidden||(!replay&&reduced.matches))return;
   try{if(!replay&&sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch{}
-  const path=document.getElementById('biBubble'),pen=document.getElementById('biNib');
-  const length=path.getTotalLength(),start=performance.now();
-  const clamp=v=>Math.max(0,Math.min(1,v));
-  function draw(now){
-   if(el.hidden)return;
-   const t=now-start;
-   if(t>=2900||reduced.matches&&!replay){finish();return;}
-   const a=reduced.matches?1:clamp(t/820),p=path.getPointAtLength(length*a);
-   const b=reduced.matches?1:clamp((t-820)/360),s=b*b*(3-2*b);
-   path.style.strokeDasharray=length+' '+length;
-   path.style.strokeDashoffset=length*(1-a);
-   pen.setAttribute('transform','translate('+(p.x+(256-p.x)*s)+' '+(p.y+(420-p.y)*s)+') rotate('+(24*(1-s))+') scale('+(.34+.66*s)+') translate(-256 -420)');
-   frame=requestAnimationFrame(draw);
-  }
   previous=document.activeElement;el.hidden=false;
-  timeout=setTimeout(finish,3200);
   document.querySelector('main').inert=true;
   document.addEventListener('keydown',keys);skip.focus({preventScroll:true});
-  draw(start);
+  const run=++cycle;
+  function fallback(){
+   if(run!==cycle)return;
+   movie.hidden=true;still.style.visibility='visible';clearTimeout(timeout);timeout=setTimeout(finish,2200);
+  }
+  if(reduced.matches){fallback();return}
+  still.style.visibility='hidden';
+  movie.onplaying=()=>{if(run===cycle){movie.hidden=false;clearTimeout(timeout);timeout=setTimeout(finish,7500)}};
+  movie.onended=finish;movie.onerror=fallback;
+  timeout=setTimeout(finish,8000);
+  movie.muted=true;movie.src='brand/ShinarInk-Abertura-NE022.mp4';
+  movie.play().catch(fallback);
  }
  el.onclick=finish;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();});
@@ -466,7 +425,7 @@ html:has(#desk102[open]){overflow:hidden}
 </script>
 <script>
 (()=>{
- const current='0.10.7',button=document.getElementById('check79'),status=document.getElementById('release79');
+ const current='0.10.8',button=document.getElementById('check79'),status=document.getElementById('release79');
  const newer=version=>{
   const base=current.split('.').map(Number);
   return version.split('.').map((n,i)=>Number(n)-base[i]).find(n=>n!==0)>0;
@@ -477,7 +436,7 @@ html:has(#desk102[open]){overflow:hidden}
   if(button.disabled)return;
   if(manual&&target){
    if(!idle()){status.textContent='Feche o quadrinho antes de atualizar.';return;}
-   if(confirm('Reabrir o BabelInk na versão '+target+'?'))location.replace('./index.html?v='+target);
+   if(confirm('Reabrir o ShinarInk na versão '+target+'?'))location.replace('./index.html?v='+target);
    return;
   }
   button.disabled=true;
@@ -487,7 +446,7 @@ html:has(#desk102[open]){overflow:hidden}
    const r=await fetch('./index.html?check='+Date.now(),{cache:'no-store',signal:abort.signal});
    if(!r.ok)throw Error();
    const html=await r.text(),v=html.match(/src="app\.js\?v=(\d+\.\d+\.\d+)"/)?.[1];
-   if(!v||!html.includes('BabelInk '+v+' · Prévia de desenvolvimento'))throw Error();
+   if(!v||!html.includes('ShinarInk '+v+' · Prévia de desenvolvimento'))throw Error();
    if(newer(v)){
     target=v;button.textContent='Abrir versão '+v;
     status.textContent='Disponível · '+v+' · Em uso · '+current;
@@ -499,7 +458,7 @@ html:has(#desk102[open]){overflow:hidden}
  if(navigator.onLine!==false)check(false);
 })();
 </script>
-<script type="module" src="app.js?v=0.10.7" integrity="sha256-QtGdT4JXtvZXIzIiN9ZoX1uf9OSOJMZh3T1hH1wd+t0=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
+<script type="module" src="app.js?v=0.10.8" integrity="sha256-EGGcC4RJvV7qi4WriAcyk1fK2KpB4hjieiFv2ZuDnVI=" onerror="document.getElementById('bootError81').hidden=false;document.getElementById('importPanel').hidden=true;document.getElementById('engine81').textContent='Exportador indisponível'"></script><div id="actionFeedback" role="status" aria-live="polite" hidden></div><dialog id="diagDialog" aria-labelledby="diagTitle">
  <button id="diagClose">Fechar</button>
  <h2 id="diagTitle">Balões diagonais</h2>
  <p id="diagNote" role="status"></p>

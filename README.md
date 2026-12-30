@@ -1,4 +1,8 @@
-# BabelInk 0.10.7 — Biblioteca pessoal
+# ShinarInk 0.10.8 — Biblioteca pessoal
+
+Same Art. New Language.
+
+A identidade ShinarInk usa a assinatura B2.2, o selo Narrative Engine 02.2 e a abertura integrada. Para manter o acervo, atualize na instalação atual. O endereço, os bancos locais e o formato dos backups do BabelInk permanecem iguais.
 
 [Histórico](CHANGELOG.md) · [Evolução do Narrative Engine](ROADMAP.md)
 

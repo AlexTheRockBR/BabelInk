@@ -1,6 +1,6 @@
-# Publicação do BabelInk
+# Publicação do ShinarInk
 
-O código de referência está em AlexTheRockBR/BabelInk, na branch main. O GitHub Pages publica a raiz dessa branch. Preserve o endereço de instalação e as chaves de armazenamento local.
+O código de referência está em AlexTheRockBR/BabelInk, na branch main. O GitHub Pages publica a raiz dessa branch. Mantenha o marcador legado BabelInk para atualizar instalações antigas. Preserve o endereço de instalação e as chaves de armazenamento local.
 
 Para atualizações solicitadas pelo responsável, use a integração GitHub para entregar o código direto no repositório. O ZIP é opcional. Não solicite upload manual nem inclua tokens de publicação no aplicativo.
 

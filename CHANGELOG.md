@@ -1,4 +1,8 @@
-# BabelInk · Histórico de alterações
+# ShinarInk · Histórico de alterações
+
+## 0.10.8 · Identidade ShinarInk
+
+Assinatura B2.2 nos dois temas, abertura integrada de 5,8 segundos e selo Narrative Engine 02.2. A instalação existente mantém a biblioteca e a compatibilidade com backups anteriores.
 
 ## 0.10.7 · 30/12/2026
 

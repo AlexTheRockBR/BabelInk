@@ -35,10 +35,10 @@ for (const file of ['app.js','review-worker.js']) {
 for (const file of files.filter(f => f.endsWith('.js'))) {
   execFileSync(process.execPath, ['--input-type=module','--check'], {input: next[file]});
 }
-for (const [file, marker] of [['index.html',"current='"+version+"'"],['app.js','Exportador '+version+' carregado'],['app.js','sw.js?v='+version+"'"],['app.js','review-worker.js?v='+version+"'"],['recuperacao.html','BabelInk · '+version+'<']]) {
+for (const [file, marker] of [['index.html',"current='"+version+"'"],['app.js','Exportador '+version+' carregado'],['app.js','sw.js?v='+version+"'"],['app.js','review-worker.js?v='+version+"'"],['recuperacao.html','ShinarInk · '+version+'<']]) {
   assert(next[file].includes(marker), 'Versão divergente em '+file+' para '+marker);
 }
 JSON.parse(read('manifest.webmanifest'));
-for (const file of ['icon.png','BabelInk-Narrative-Engine.png']) assert(readFileSync(file).length, file);
+for (const file of ['icon.png','brand/NE-022-horizontal-dark.svg','brand/NE-022-horizontal-light.svg','brand/ShinarInk-Abertura-NE022.mp4','brand/ShinarInk-compact-dark.svg','brand/ShinarInk-compact-light.svg','brand/ShinarInk-master-dark.svg','brand/ShinarInk-master-light.svg']) assert(readFileSync(file).length, file);
 if (prepare) for (const file of files) if (source[file] !== next[file]) writeFileSync(file,next[file]);
-console.log('BabelInk '+version+' · sintaxe, versões, integridade e recursos conferidos.');
+console.log('ShinarInk '+version+' · sintaxe, versões, integridade e recursos conferidos.');
